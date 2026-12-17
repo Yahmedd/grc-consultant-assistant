@@ -1,0 +1,66 @@
+﻿priority;id;requirement;status;action;owner;target_date
+P1;4.1;Comprendre le contexte et le rôle de l'entreprise vis-à-vis de l'IA (développeur, fournisseur, utilisateur);non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-02-14
+P1;4.2;Savoir qui attend quoi de votre IA (clients, utilisateurs, autorités);documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-02-14
+P1;4.3;Définir le périmètre du système de management de l'IA;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-02-14
+P1;4.4;Mettre en place et faire vivre le système de management de l'IA;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-02-14
+P1;5.1;La direction porte une IA responsable;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-02-14
+P1;5.2;Une politique IA approuvée;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-02-14
+P1;5.3;Rôles et responsabilités IA attribués;en cours;Terminer le travail et le faire approuver;à désigner;2027-02-14
+P1;6.1.1;Prévoir les actions face aux risques et opportunités de l'IA;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-02-14
+P1;6.1.2;Une méthode définie d'appréciation des risques IA;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-02-14
+P1;6.1.3;Traitement des risques IA et déclaration d'applicabilité;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-02-14
+P1;6.1.4;Une méthode d'évaluation de l'impact des systèmes d'IA sur les personnes et la société;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-02-14
+P1;6.2;Des objectifs IA mesurables;en cours;Terminer le travail et le faire approuver;à désigner;2027-02-14
+P1;6.3;Planifier les changements du système de management de l'IA;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-02-14
+P1;7.1;Des ressources pour la gouvernance de l'IA;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-02-14
+P1;7.2;Compétence des personnes qui travaillent sur l'IA;en cours;Terminer le travail et le faire approuver;à désigner;2027-02-14
+P1;7.3;Le personnel connaît la politique IA et son rôle (culture IA);non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-02-14
+P1;7.4;Planifier la communication sur l'IA;en cours;Terminer le travail et le faire approuver;à désigner;2027-02-14
+P1;7.5;Maîtriser les documents et enregistrements IA;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-02-14
+P1;8.1;Planifier et maîtriser les opérations IA;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-02-14
+P1;8.2;Réaliser les appréciations des risques IA prévues;en cours;Terminer le travail et le faire approuver;à désigner;2027-02-14
+P1;8.3;Mettre en œuvre le plan de traitement des risques IA;en cours;Terminer le travail et le faire approuver;à désigner;2027-02-14
+P1;8.4;Réaliser les évaluations d'impact IA;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-02-14
+P1;9.1;Surveiller et mesurer la performance de l'IA;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-02-14
+P1;9.2;Audit interne du système de management de l'IA;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-02-14
+P1;9.3;Revue de direction de l'IA;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-02-14
+P1;10.1;Amélioration continue;en cours;Terminer le travail et le faire approuver;à désigner;2027-02-14
+P1;10.2;Traiter les non-conformités et actions correctives;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-02-14
+P2;A.2.2;Une politique IA écrite;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.2.3;Politique IA cohérente avec les autres politiques;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.3.2;Rôles et responsabilités pour l'IA;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.3.3;Un moyen de signaler des inquiétudes sur l'IA;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.4.2;Ressources de chaque système d'IA documentées;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.4.3;Ressources de données documentées;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.6.1.2;Objectifs de développement responsable;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.6.1.3;Processus de conception et développement responsables;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.6.2.2;Exigences écrites pour chaque système d'IA;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.6.2.3;Conception et développement documentés;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.6.2.4;Vérification et validation avant mise en service;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.6.2.6;Exploitation et surveillance après mise en service;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.6.2.7;Documentation technique tenue à jour;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.7.2;Règles pour les données utilisées pour développer l'IA;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.8.2;Documentation et instructions pour les utilisateurs;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.9.3;Objectifs d'utilisation responsable;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.9.4;IA utilisée uniquement pour l'usage prévu;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.10.2;Responsabilités réparties avec partenaires et fournisseurs;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P2;A.10.3;Fournisseurs de composants IA maîtrisés;non commencé;Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable;à désigner;2027-03-16
+P3;A.2.4;Politique IA revue à intervalles prévus;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-04-15
+P3;A.4.4;Outils et frameworks documentés;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-04-15
+P3;A.4.5;Ressources de calcul documentées;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-04-15
+P3;A.4.6;Personnes et compétences IA documentées;en cours;Terminer le travail et le faire approuver;à désigner;2027-04-15
+P3;A.5.2;Un processus d'évaluation d'impact de l'IA;en cours;Terminer le travail et le faire approuver;à désigner;2027-04-15
+P3;A.5.3;Évaluations d'impact documentées et conservées;en cours;Terminer le travail et le faire approuver;à désigner;2027-04-15
+P3;A.5.4;Impact sur les personnes et les groupes évalué;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-04-15
+P3;A.5.5;Impact sur la société évalué;en cours;Terminer le travail et le faire approuver;à désigner;2027-04-15
+P3;A.7.3;Origine et mode d'acquisition des données documentés;en cours;Terminer le travail et le faire approuver;à désigner;2027-04-15
+P3;A.7.4;Qualité des données définie et vérifiée;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-04-15
+P3;A.7.5;Provenance des données enregistrée;en cours;Terminer le travail et le faire approuver;à désigner;2027-04-15
+P3;A.7.6;Préparation des données documentée;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-04-15
+P3;A.8.3;Un canal pour les signalements externes sur l'IA;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-04-15
+P3;A.8.4;Plan pour informer les utilisateurs des incidents IA;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-04-15
+P3;A.8.5;Informations dues aux parties intéressées;en cours;Terminer le travail et le faire approuver;à désigner;2027-04-15
+P3;A.9.2;Processus d'utilisation responsable;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-04-15
+P3;A.10.4;Besoins et attentes des clients pris en compte;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-04-15
+P4;A.6.2.5;Déploiement maîtrisé;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-04-15
+P4;A.6.2.8;Journaux d'événements enregistrés;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-04-15

@@ -1,0 +1,8 @@
+id,name,description,role,prohibited_practice,annex_i_product,annex_iii_area,art6_3_exception,profiles_people,interacts_with_people,generates_synthetic_content,emotion_or_biometric_categorisation,deepfake,gpai_model_provider,owner,notes
+AI-1,Defect detection,Vision model finding defects on factory parts for industrial clients,provider,none,none,none,none,no,no,no,no,no,no,CTO,
+AI-2,Support chatbot,Website chatbot answering client questions,both,none,none,none,none,no,yes,yes,no,no,no,Head of support,
+AI-3,CV screening,Vendor tool ranking job applicants for HR,deployer,none,none,4,none,yes,no,no,no,no,no,HR lead,
+AI-4,X-ray triage,Model flagging urgent X-rays for a hospital client,provider,none,medical devices (MDR),none,none,no,no,no,no,no,no,CTO,
+AI-5,HR ticket sorter,Sorts HR requests into categories,provider,none,none,4,narrow procedural task,no,no,no,no,no,no,CTO,
+AI-6,Performance insights,Scores employee productivity from activity data,provider,none,none,4,detects patterns,yes,no,no,no,no,no,CTO,
+AI-7,Mood monitor pilot,Webcam emotion recognition of staff during work,deployer,emotion recognition at work,none,none,none,no,no,no,yes,no,no,COO,Pilot only

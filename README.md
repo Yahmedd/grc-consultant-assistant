@@ -44,6 +44,22 @@ py assistant.py gap brightlane 2027-01-15 --fr   # same, in French
 
 Demo on Brightlane AI, a fictional 30-person AI startup: maturity 31.1 % over 110 applicable requirements, 1 of 13 required documents written, 108 actions (26 P1). The figures were checked against an independent calculation. See `workspaces/brightlane/output/`.
 
+## EU AI Act screening and ISO 42001 gap check
+
+```
+py assistant.py ai brightlane init          # ai_systems.csv (inventory), aims_gap.csv, interview sheet
+py assistant.py ai brightlane 2027-01-15    # add --fr for French
+```
+
+- **Inventory:** one row per AI system with yes/no answers (role, banned practice, regulated product, Annex III area, exception, profiling, chatbot, generated content, emotion recognition, deepfake, general-purpose model).
+- **Classification:** prohibited, high-risk (Annex I product or Annex III area, with the Article 6(3) exception refused when the system profiles people), transparency duties or minimal risk, with the reason written out.
+- **Obligations and dates** per system and role (provider or deployer), using the dates of the AI Act as amended by the Digital Omnibus (Regulation (EU) 2026/1744): banned practices and AI literacy since 2 Feb 2025, general-purpose models since 2 Aug 2025, transparency since 2 Aug 2026, Annex III high-risk from 2 Dec 2027, high-risk in regulated products from 2 Aug 2028.
+- **ISO/IEC 42001:** clauses 4 to 10 and the 38 Annex A controls in my own words, scored like the ISO 27001 gap analysis. Each AI Act obligation shows the ISO 42001 items that would prove it, and the report lists the ISO 42001 controls that build on ISO 27001 work the client has already done.
+
+Demo on Brightlane AI (fictional), 7 systems chosen to hit every rule: 1 prohibited (emotion recognition at work), 3 high-risk (CV screening as deployer, X-ray triage under medical device rules, employee scoring that profiles people), 1 with transparency duties (chatbot), 2 minimal (one through the narrow-task exception). ISO 42001 maturity 23.5 %, 8 of 29 linked controls reuse existing ISO 27001 work; figures checked against an independent calculation.
+
+This is a first screening to confirm with legal counsel, not legal advice.
+
 ## Fill the customer's own Excel questionnaire
 
 Customers send questionnaires as Excel files with their own layout. `fill` works on a copy of that file:

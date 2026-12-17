@@ -1,0 +1,66 @@
+﻿priority,id,requirement,status,action,owner,target_date
+P1,4.1,"Understand the context and the company's role with AI (developer, provider, user)",not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-02-14
+P1,4.2,"Know who expects what about your AI (clients, users, regulators)",documented,Put it in place and start keeping records,to assign,2027-02-14
+P1,4.3,Define the scope of the AI management system,documented,Put it in place and start keeping records,to assign,2027-02-14
+P1,4.4,Set up and run the AI management system,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-02-14
+P1,5.1,Management leads responsible AI,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-02-14
+P1,5.2,An approved AI policy,documented,Put it in place and start keeping records,to assign,2027-02-14
+P1,5.3,AI roles and responsibilities assigned,in progress,Finish the work and get it approved,to assign,2027-02-14
+P1,6.1.1,Plan actions for AI risks and opportunities,documented,Put it in place and start keeping records,to assign,2027-02-14
+P1,6.1.2,A defined method to assess AI risks,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-02-14
+P1,6.1.3,AI risk treatment and statement of applicability,documented,Put it in place and start keeping records,to assign,2027-02-14
+P1,6.1.4,A method to assess the impact of AI systems on people and society,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-02-14
+P1,6.2,Measurable AI objectives,in progress,Finish the work and get it approved,to assign,2027-02-14
+P1,6.3,Plan changes to the AI management system,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-02-14
+P1,7.1,Resources for AI governance,documented,Put it in place and start keeping records,to assign,2027-02-14
+P1,7.2,Competence of the people working on AI,in progress,Finish the work and get it approved,to assign,2027-02-14
+P1,7.3,Staff know the AI policy and their role (AI literacy),not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-02-14
+P1,7.4,Plan communication about AI,in progress,Finish the work and get it approved,to assign,2027-02-14
+P1,7.5,Control AI documents and records,documented,Put it in place and start keeping records,to assign,2027-02-14
+P1,8.1,Plan and control AI operations,documented,Put it in place and start keeping records,to assign,2027-02-14
+P1,8.2,Run AI risk assessments at planned times,in progress,Finish the work and get it approved,to assign,2027-02-14
+P1,8.3,Carry out the AI risk treatment plan,in progress,Finish the work and get it approved,to assign,2027-02-14
+P1,8.4,Run AI impact assessments,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-02-14
+P1,9.1,Monitor and measure AI performance,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-02-14
+P1,9.2,Internal audit of the AI management system,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-02-14
+P1,9.3,Management review of AI,documented,Put it in place and start keeping records,to assign,2027-02-14
+P1,10.1,Continual improvement,in progress,Finish the work and get it approved,to assign,2027-02-14
+P1,10.2,Handle nonconformities and corrective actions,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-02-14
+P2,A.2.2,A written AI policy,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.2.3,AI policy consistent with other company policies,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.3.2,Roles and responsibilities for AI,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.3.3,A way to report concerns about AI,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.4.2,Resources of each AI system documented,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.4.3,Data resources documented,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.6.1.2,Objectives for responsible development,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.6.1.3,Processes for responsible design and development,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.6.2.2,Requirements written for each AI system,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.6.2.3,Design and development documented,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.6.2.4,Verification and validation before release,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.6.2.6,Operation and monitoring after release,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.6.2.7,Technical documentation kept up to date,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.7.2,Rules for data used to develop AI,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.8.2,Documentation and instructions for users,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.9.3,Objectives for responsible use,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.9.4,AI used only for its intended purpose,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.10.2,Responsibilities shared with partners and suppliers,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P2,A.10.3,Suppliers of AI components managed,not started,"Decide how to cover it, write the rule or procedure and name an owner",to assign,2027-03-16
+P3,A.2.4,AI policy reviewed at planned times,documented,Put it in place and start keeping records,to assign,2027-04-15
+P3,A.4.4,Tools and frameworks documented,documented,Put it in place and start keeping records,to assign,2027-04-15
+P3,A.4.5,Computing resources documented,documented,Put it in place and start keeping records,to assign,2027-04-15
+P3,A.4.6,People and skills for AI documented,in progress,Finish the work and get it approved,to assign,2027-04-15
+P3,A.5.2,A process to assess AI impact,in progress,Finish the work and get it approved,to assign,2027-04-15
+P3,A.5.3,Impact assessments documented and kept,in progress,Finish the work and get it approved,to assign,2027-04-15
+P3,A.5.4,Impact on individuals and groups assessed,documented,Put it in place and start keeping records,to assign,2027-04-15
+P3,A.5.5,Impact on society assessed,in progress,Finish the work and get it approved,to assign,2027-04-15
+P3,A.7.3,How data is acquired is documented,in progress,Finish the work and get it approved,to assign,2027-04-15
+P3,A.7.4,Data quality defined and checked,documented,Put it in place and start keeping records,to assign,2027-04-15
+P3,A.7.5,Data provenance recorded,in progress,Finish the work and get it approved,to assign,2027-04-15
+P3,A.7.6,Data preparation documented,documented,Put it in place and start keeping records,to assign,2027-04-15
+P3,A.8.3,A channel for external reports about the AI,documented,Put it in place and start keeping records,to assign,2027-04-15
+P3,A.8.4,Plan to tell users about AI incidents,documented,Put it in place and start keeping records,to assign,2027-04-15
+P3,A.8.5,Information owed to interested parties,in progress,Finish the work and get it approved,to assign,2027-04-15
+P3,A.9.2,Processes for responsible use,documented,Put it in place and start keeping records,to assign,2027-04-15
+P3,A.10.4,Customer needs and expectations considered,documented,Put it in place and start keeping records,to assign,2027-04-15
+P4,A.6.2.5,Controlled deployment,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-04-15
+P4,A.6.2.8,Event logs recorded,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-04-15

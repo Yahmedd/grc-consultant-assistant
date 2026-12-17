@@ -6,6 +6,8 @@
   py assistant.py supplier <slug> [supplier]             third-party assessment, risk register, PCI check
   py assistant.py gap <slug> init [--fr]                 ISO 27001 gap analysis: template + interview sheet
   py assistant.py gap <slug> [YYYY-MM-DD] [--fr]         score gap.csv: report, dated action plan, draft SoA
+  py assistant.py ai <slug> init [--fr]                  AI Act + ISO 42001: inventory, gap template, interview sheet
+  py assistant.py ai <slug> [YYYY-MM-DD] [--fr]          AI Act category and obligations per system, ISO 42001 gap
   py assistant.py kb <slug>                              (re)build the client's knowledge base
   py assistant.py answer <slug> <questionnaire.csv>      draft answers to a customer questionnaire
   py assistant.py fill <slug> <questionnaire.xlsx>       fill the customer's own Excel file (copy in output/)
@@ -62,6 +64,14 @@ def main(argv):
             print(gap.init(ws, lang))
         else:
             print(gap.analyse(ws, rest[0] if rest else None, lang))
+    elif cmd == "ai":
+        from grc_assistant import ai
+        lang = "fr" if "--fr" in args else "en" if "--en" in args else None
+        rest = [a for a in args[1:] if a not in ("--fr", "--en")]
+        if rest and rest[0] == "init":
+            print(ai.init(ws, lang))
+        else:
+            print(ai.analyse(ws, rest[0] if rest else None, lang))
     elif cmd == "fill":
         from grc_assistant import excel
         if len(args) < 2:
