@@ -1,0 +1,119 @@
+id,type,theme,requirement,mandatory_document,interview_question
+4.1,clause,Clauses 4-10,Understand the company's context and the security issues it faces,,"What does the company do, for whom, and what could go wrong with its information?"
+4.2,clause,Clauses 4-10,"Know who expects what on security (clients, regulators, partners)",,"Which clients, laws or contracts ask you for security? What exactly do they ask?"
+4.3,clause,Clauses 4-10,Define the scope of the ISMS,Scope statement,"Which activities, sites, teams and systems are inside the ISMS? What is outside, and why?"
+4.4,clause,Clauses 4-10,Set up and run the ISMS as a working system,,"Who runs security day to day, and how are decisions tracked?"
+5.1,clause,Clauses 4-10,Management leads and supports security,,"How does management show it supports security (time, budget, decisions)?"
+5.2,clause,Clauses 4-10,An approved information security policy,Information security policy,"Is there a security policy? Who approved it, when, and did staff receive it?"
+5.3,clause,Clauses 4-10,Security roles and responsibilities are assigned,,"Who is responsible for security, and is it written down?"
+6.1.1,clause,Clauses 4-10,Plan actions for risks and opportunities,,How do you decide which security issues to work on first?
+6.1.2,clause,Clauses 4-10,A defined risk assessment method,Risk assessment process,"How do you rate risks (impact, likelihood)? Who accepts the remaining risk?"
+6.1.3,clause,Clauses 4-10,Risk treatment and the Statement of Applicability,Risk treatment process and Statement of Applicability,"For each main risk, what was decided? Which Annex A controls apply, and which do not?"
+6.2,clause,Clauses 4-10,Measurable security objectives,Security objectives,"What security goals do you have for this year, and how do you measure them?"
+6.3,clause,Clauses 4-10,Plan changes to the ISMS,,How are changes to security rules or tools planned and approved?
+7.1,clause,Clauses 4-10,Resources for security,,How much time and budget go to security?
+7.2,clause,Clauses 4-10,Competence of the people doing security work,Evidence of competence,"Who does security work, and what training or experience do they have?"
+7.3,clause,Clauses 4-10,Staff know the policy and their role,,Do staff know the security rules? How do you check?
+7.4,clause,Clauses 4-10,Plan security communication,,"What is communicated about security, to whom, and how often?"
+7.5,clause,Clauses 4-10,Control documents and records,,Where are security documents kept? How are versions and approvals handled?
+8.1,clause,Clauses 4-10,Plan and control security operations,Operational planning and control,How are security tasks planned and followed up?
+8.2,clause,Clauses 4-10,Run risk assessments at planned times,Risk assessment results,When was the last risk assessment? When is the next one?
+8.3,clause,Clauses 4-10,Carry out the risk treatment plan,Risk treatment results,How far along is the risk treatment plan?
+9.1,clause,Clauses 4-10,Monitor and measure security,Monitoring and measurement results,"Which security indicators do you follow, and who looks at them?"
+9.2,clause,Clauses 4-10,Internal audit,Audit programme and audit results,"Has the ISMS been audited internally? By whom, and what was found?"
+9.3,clause,Clauses 4-10,Management review,Management review results,Does management review security at planned times? Is there a record?
+10.1,clause,Clauses 4-10,Continual improvement,,"How do you improve security after incidents, audits or reviews?"
+10.2,clause,Clauses 4-10,Handle nonconformities and corrective actions,Nonconformities and corrective actions,"When something goes wrong, how is it recorded, fixed and checked?"
+A.5.1,control,A.5 Organisational,Written security policies approved and shared with staff,,How do you handle this today: written security policies approved and shared with staff? What can you show as proof?
+A.5.2,control,A.5 Organisational,Who is responsible for what in security,,How do you handle this today: who is responsible for what in security? What can you show as proof?
+A.5.3,control,A.5 Organisational,No single person controls a sensitive task end to end,,How do you handle this today: no single person controls a sensitive task end to end? What can you show as proof?
+A.5.4,control,A.5 Organisational,Managers make sure staff follow the security rules,,How do you handle this today: managers make sure staff follow the security rules? What can you show as proof?
+A.5.5,control,A.5 Organisational,"Known contacts at regulators and authorities (police, data protection, CERT)",,"How do you handle this today: known contacts at regulators and authorities (police, data protection, CERT)? What can you show as proof?"
+A.5.6,control,A.5 Organisational,Staying in touch with security communities and forums,,How do you handle this today: staying in touch with security communities and forums? What can you show as proof?
+A.5.7,control,A.5 Organisational,Collecting and using information about current threats,,How do you handle this today: collecting and using information about current threats? What can you show as proof?
+A.5.8,control,A.5 Organisational,Security built into project management,,How do you handle this today: security built into project management? What can you show as proof?
+A.5.9,control,A.5 Organisational,"List of assets (data, systems, devices) with an owner for each",,"How do you handle this today: list of assets (data, systems, devices) with an owner for each? What can you show as proof?"
+A.5.10,control,A.5 Organisational,Rules on how staff may use company data and equipment,,How do you handle this today: rules on how staff may use company data and equipment? What can you show as proof?
+A.5.11,control,A.5 Organisational,Getting company assets back when people leave,,How do you handle this today: getting company assets back when people leave? What can you show as proof?
+A.5.12,control,A.5 Organisational,Sorting data by sensitivity level,,How do you handle this today: sorting data by sensitivity level? What can you show as proof?
+A.5.13,control,A.5 Organisational,Marking documents and data with their sensitivity level,,How do you handle this today: marking documents and data with their sensitivity level? What can you show as proof?
+A.5.14,control,A.5 Organisational,Rules for sending or sharing data inside and outside the company,,How do you handle this today: rules for sending or sharing data inside and outside the company? What can you show as proof?
+A.5.15,control,A.5 Organisational,"Rules for who can access what, based on need",,"How do you handle this today: rules for who can access what, based on need? What can you show as proof?"
+A.5.16,control,A.5 Organisational,Managing user identities from creation to removal,,How do you handle this today: managing user identities from creation to removal? What can you show as proof?
+A.5.17,control,A.5 Organisational,"Protecting login secrets (passwords, keys, tokens)",,"How do you handle this today: protecting login secrets (passwords, keys, tokens)? What can you show as proof?"
+A.5.18,control,A.5 Organisational,"Granting, reviewing and removing access rights",,"How do you handle this today: granting, reviewing and removing access rights? What can you show as proof?"
+A.5.19,control,A.5 Organisational,Managing security risks from suppliers,,How do you handle this today: managing security risks from suppliers? What can you show as proof?
+A.5.20,control,A.5 Organisational,Security clauses in supplier contracts,,How do you handle this today: security clauses in supplier contracts? What can you show as proof?
+A.5.21,control,A.5 Organisational,Security of the hardware and software supply chain,,How do you handle this today: security of the hardware and software supply chain? What can you show as proof?
+A.5.22,control,A.5 Organisational,Checking suppliers over time and handling changes to their service,,How do you handle this today: checking suppliers over time and handling changes to their service? What can you show as proof?
+A.5.23,control,A.5 Organisational,Security of cloud services used by the company,,How do you handle this today: security of cloud services used by the company? What can you show as proof?
+A.5.24,control,A.5 Organisational,"Getting ready to handle security incidents (plan, roles)",,"How do you handle this today: getting ready to handle security incidents (plan, roles)? What can you show as proof?"
+A.5.25,control,A.5 Organisational,Deciding whether a security event is an incident,,How do you handle this today: deciding whether a security event is an incident? What can you show as proof?
+A.5.26,control,A.5 Organisational,Responding to security incidents,,How do you handle this today: responding to security incidents? What can you show as proof?
+A.5.27,control,A.5 Organisational,Lessons learned after incidents,,How do you handle this today: lessons learned after incidents? What can you show as proof?
+A.5.28,control,A.5 Organisational,Keeping evidence after an incident,,How do you handle this today: keeping evidence after an incident? What can you show as proof?
+A.5.29,control,A.5 Organisational,Keeping security in place during a crisis or outage,,How do you handle this today: keeping security in place during a crisis or outage? What can you show as proof?
+A.5.30,control,A.5 Organisational,IT ready to keep the business running after a disruption,,How do you handle this today: iT ready to keep the business running after a disruption? What can you show as proof?
+A.5.31,control,A.5 Organisational,"Knowing the laws, regulations and contract terms that apply",,"How do you handle this today: knowing the laws, regulations and contract terms that apply? What can you show as proof?"
+A.5.32,control,A.5 Organisational,Respecting software licences and intellectual property,,How do you handle this today: respecting software licences and intellectual property? What can you show as proof?
+A.5.33,control,A.5 Organisational,"Protecting records (integrity, retention, deletion)",,"How do you handle this today: protecting records (integrity, retention, deletion)? What can you show as proof?"
+A.5.34,control,A.5 Organisational,Protecting personal data and privacy (GDPR),,How do you handle this today: protecting personal data and privacy (GDPR)? What can you show as proof?
+A.5.35,control,A.5 Organisational,Independent review or audit of security,,How do you handle this today: independent review or audit of security? What can you show as proof?
+A.5.36,control,A.5 Organisational,Checking that security policies and rules are followed,,How do you handle this today: checking that security policies and rules are followed? What can you show as proof?
+A.5.37,control,A.5 Organisational,Written procedures for running systems,,How do you handle this today: written procedures for running systems? What can you show as proof?
+A.6.1,control,A.6 People,Background checks before hiring,,How do you handle this today: background checks before hiring? What can you show as proof?
+A.6.2,control,A.6 People,Security duties written in employment contracts,,How do you handle this today: security duties written in employment contracts? What can you show as proof?
+A.6.3,control,A.6 People,Security awareness and training for staff,,How do you handle this today: security awareness and training for staff? What can you show as proof?
+A.6.4,control,A.6 People,Consequences for breaking security rules,,How do you handle this today: consequences for breaking security rules? What can you show as proof?
+A.6.5,control,A.6 People,Security duties that continue after someone leaves or changes role,,How do you handle this today: security duties that continue after someone leaves or changes role? What can you show as proof?
+A.6.6,control,A.6 People,Confidentiality agreements (NDAs) with staff and partners,,How do you handle this today: confidentiality agreements (NDAs) with staff and partners? What can you show as proof?
+A.6.7,control,A.6 People,Security rules for remote work,,How do you handle this today: security rules for remote work? What can you show as proof?
+A.6.8,control,A.6 People,How staff report security events,,How do you handle this today: how staff report security events? What can you show as proof?
+A.7.1,control,A.7 Physical,Physical boundaries around sensitive areas,,How do you handle this today: physical boundaries around sensitive areas? What can you show as proof?
+A.7.2,control,A.7 Physical,Controlling who enters buildings and rooms,,How do you handle this today: controlling who enters buildings and rooms? What can you show as proof?
+A.7.3,control,A.7 Physical,Securing offices and rooms,,How do you handle this today: securing offices and rooms? What can you show as proof?
+A.7.4,control,A.7 Physical,"Watching premises (alarms, cameras)",,"How do you handle this today: watching premises (alarms, cameras)? What can you show as proof?"
+A.7.5,control,A.7 Physical,"Protection against fire, flood and other physical threats",,"How do you handle this today: protection against fire, flood and other physical threats? What can you show as proof?"
+A.7.6,control,A.7 Physical,Rules for working in secure areas,,How do you handle this today: rules for working in secure areas? What can you show as proof?
+A.7.7,control,A.7 Physical,Clear desk and clear screen,,How do you handle this today: clear desk and clear screen? What can you show as proof?
+A.7.8,control,A.7 Physical,Placing and protecting equipment,,How do you handle this today: placing and protecting equipment? What can you show as proof?
+A.7.9,control,A.7 Physical,Security of devices used outside the office,,How do you handle this today: security of devices used outside the office? What can you show as proof?
+A.7.10,control,A.7 Physical,"Handling and protecting storage media (USB, disks)",,"How do you handle this today: handling and protecting storage media (USB, disks)? What can you show as proof?"
+A.7.11,control,A.7 Physical,"Power, cooling and other utilities",,"How do you handle this today: power, cooling and other utilities? What can you show as proof?"
+A.7.12,control,A.7 Physical,Protecting network and power cables,,How do you handle this today: protecting network and power cables? What can you show as proof?
+A.7.13,control,A.7 Physical,Maintaining equipment,,How do you handle this today: maintaining equipment? What can you show as proof?
+A.7.14,control,A.7 Physical,Wiping or destroying equipment before disposal or reuse,,How do you handle this today: wiping or destroying equipment before disposal or reuse? What can you show as proof?
+A.8.1,control,A.8 Technological,"Securing laptops, phones and other user devices",,"How do you handle this today: securing laptops, phones and other user devices? What can you show as proof?"
+A.8.2,control,A.8 Technological,Limiting and controlling admin rights,,How do you handle this today: limiting and controlling admin rights? What can you show as proof?
+A.8.3,control,A.8 Technological,Restricting access to data to the people who need it,,How do you handle this today: restricting access to data to the people who need it? What can you show as proof?
+A.8.4,control,A.8 Technological,Controlling access to source code,,How do you handle this today: controlling access to source code? What can you show as proof?
+A.8.5,control,A.8 Technological,"Strong login methods (MFA, passwords, keys)",,"How do you handle this today: strong login methods (MFA, passwords, keys)? What can you show as proof?"
+A.8.6,control,A.8 Technological,Making sure systems have enough capacity,,How do you handle this today: making sure systems have enough capacity? What can you show as proof?
+A.8.7,control,A.8 Technological,Protection against malware,,How do you handle this today: protection against malware? What can you show as proof?
+A.8.8,control,A.8 Technological,Finding and fixing technical vulnerabilities (patching),,How do you handle this today: finding and fixing technical vulnerabilities (patching)? What can you show as proof?
+A.8.9,control,A.8 Technological,"Secure, documented system configurations",,"How do you handle this today: secure, documented system configurations? What can you show as proof?"
+A.8.10,control,A.8 Technological,Deleting data when it is no longer needed,,How do you handle this today: deleting data when it is no longer needed? What can you show as proof?
+A.8.11,control,A.8 Technological,Hiding or anonymising sensitive data (masking),,How do you handle this today: hiding or anonymising sensitive data (masking)? What can you show as proof?
+A.8.12,control,A.8 Technological,Preventing data leaks,,How do you handle this today: preventing data leaks? What can you show as proof?
+A.8.13,control,A.8 Technological,Backups and restore tests,,How do you handle this today: backups and restore tests? What can you show as proof?
+A.8.14,control,A.8 Technological,Redundant systems to avoid a single point of failure,,How do you handle this today: redundant systems to avoid a single point of failure? What can you show as proof?
+A.8.15,control,A.8 Technological,Recording events in logs,,How do you handle this today: recording events in logs? What can you show as proof?
+A.8.16,control,A.8 Technological,Watching systems and networks for unusual activity,,How do you handle this today: watching systems and networks for unusual activity? What can you show as proof?
+A.8.17,control,A.8 Technological,Synchronised clocks on all systems,,How do you handle this today: synchronised clocks on all systems? What can you show as proof?
+A.8.18,control,A.8 Technological,Limiting powerful admin tools and utilities,,How do you handle this today: limiting powerful admin tools and utilities? What can you show as proof?
+A.8.19,control,A.8 Technological,Controlling software installed on production systems,,How do you handle this today: controlling software installed on production systems? What can you show as proof?
+A.8.20,control,A.8 Technological,Securing networks,,How do you handle this today: securing networks? What can you show as proof?
+A.8.21,control,A.8 Technological,"Security of network services (firewalls, VPN, providers)",,"How do you handle this today: security of network services (firewalls, VPN, providers)? What can you show as proof?"
+A.8.22,control,A.8 Technological,Separating networks into zones,,How do you handle this today: separating networks into zones? What can you show as proof?
+A.8.23,control,A.8 Technological,Filtering access to websites,,How do you handle this today: filtering access to websites? What can you show as proof?
+A.8.24,control,A.8 Technological,Using encryption and managing keys,,How do you handle this today: using encryption and managing keys? What can you show as proof?
+A.8.25,control,A.8 Technological,Security built into every step of development,,How do you handle this today: security built into every step of development? What can you show as proof?
+A.8.26,control,A.8 Technological,Security requirements for applications,,How do you handle this today: security requirements for applications? What can you show as proof?
+A.8.27,control,A.8 Technological,Secure design principles for systems,,How do you handle this today: secure design principles for systems? What can you show as proof?
+A.8.28,control,A.8 Technological,Writing secure code,,How do you handle this today: writing secure code? What can you show as proof?
+A.8.29,control,A.8 Technological,Security testing before release,,How do you handle this today: security testing before release? What can you show as proof?
+A.8.30,control,A.8 Technological,Security of outsourced development,,How do you handle this today: security of outsourced development? What can you show as proof?
+A.8.31,control,A.8 Technological,"Keeping development, test and production apart",,"How do you handle this today: keeping development, test and production apart? What can you show as proof?"
+A.8.32,control,A.8 Technological,Controlling changes to systems,,How do you handle this today: controlling changes to systems? What can you show as proof?
+A.8.33,control,A.8 Technological,Protecting test data,,How do you handle this today: protecting test data? What can you show as proof?
+A.8.34,control,A.8 Technological,Protecting systems during audits and tests,,How do you handle this today: protecting systems during audits and tests? What can you show as proof?

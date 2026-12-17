@@ -25,6 +25,23 @@ Reports go to `workspaces/<client>/output/`. See [`workspaces/velmora/output`](w
 - **Answers come from evidence only.** No language model writes the answers, so the assistant cannot claim a control the client does not have. It answers "Yes", "Partially" or "Not yet" from the recorded status and flags anything not fully implemented, close calls, and questions that ask for a number the evidence does not give.
 - **A human reviews before anything is sent.** Flagged answers are listed for review in every output.
 
+## ISO 27001 gap analysis
+
+My method for a readiness assessment, in three steps:
+
+```
+py assistant.py gap brightlane init          # gap.csv (118 requirements) + interview sheet
+# interview the client, then set one status per line in gap.csv
+py assistant.py gap brightlane 2027-01-15    # report, dated action plan, draft SoA
+```
+
+- **Scope:** clauses 4 to 10 and all 93 Annex A controls, described in my own words, each with an interview question (`knowledge/iso27001_requirements.csv`).
+- **Scale:** not started 0, in progress 25, documented 50, implemented 75, evidenced 100 (proof an auditor would accept); `n/a` needs a written reason because it goes into the Statement of Applicability.
+- **Priorities:** P1 = any clause gap (certification needs all of them) or an `n/a` without a reason, 30 days; P2 = control not started, 60 days; P3 = in progress or documented, 90 days; P4 = done but no proof yet, 90 days.
+- **Outputs:** `gap_report.md` (maturity by theme, required documents, actions by priority), `gap_action_plan.csv` (owner and target date per action, opens in Excel), `soa_draft.csv`.
+
+Demo on Brightlane AI, a fictional 30-person AI startup: maturity 31.1 % over 110 applicable requirements, 1 of 13 required documents written, 108 actions (26 P1). The figures were checked against an independent calculation. See `workspaces/brightlane/output/`.
+
 ## Fill the customer's own Excel questionnaire
 
 Customers send questionnaires as Excel files with their own layout. `fill` works on a copy of that file:
