@@ -1,6 +1,6 @@
 # GRC consultant assistant
 
-**Demo (1 min):** [docs/demo.mp4](docs/demo.mp4): a client's Excel questionnaire filled offline, an ISO 27001 gap analysis in French, and an AI Act screening. Every screen comes from real command output on the fictional demo clients (`tests/make_demo_video.py`).
+**Demo videos:** [English (1 min 25)](docs/demo.mp4) · [Français (1 min 32)](docs/demo_fr.mp4). A client's Excel questionnaire filled offline, an ISO 27001 gap analysis in French, and an AI Act screening. Every screen comes from real command output on the fictional demo clients; the voice-over is an AI voice (Microsoft neural voices through edge-tts), and the script is mine (`tests/make_demo_video.py`).
 
 A command-line assistant for day-to-day GRC work: ISO 27001 maturity reports, supplier assessments, and draft answers to customer security questionnaires. It brings my earlier portfolio projects together in one tool, with one folder per client.
 
