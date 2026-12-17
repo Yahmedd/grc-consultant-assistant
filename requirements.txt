@@ -4,3 +4,4 @@ chromadb>=1.0
 sentence-transformers>=3.0
 # CPU build of PyTorch is enough:
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
+openpyxl>=3.1

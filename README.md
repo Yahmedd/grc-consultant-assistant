@@ -25,6 +25,29 @@ Reports go to `workspaces/<client>/output/`. See [`workspaces/velmora/output`](w
 - **Answers come from evidence only.** No language model writes the answers, so the assistant cannot claim a control the client does not have. It answers "Yes", "Partially" or "Not yet" from the recorded status and flags anything not fully implemented, close calls, and questions that ask for a number the evidence does not give.
 - **A human reviews before anything is sent.** Flagged answers are listed for review in every output.
 
+## Fill the customer's own Excel questionnaire
+
+Customers send questionnaires as Excel files with their own layout. `fill` works on a copy of that file:
+
+```
+py assistant.py fill velmora bank_security_review.xlsx
+```
+
+- finds the question and answer columns on every sheet from the headers (French or English, title rows skipped);
+- writes a draft answer only where the answer cell is empty, and keeps answers already written;
+- French questions are matched with a multilingual model and answered with "Oui / Partiellement / Pas encore";
+- adds three review columns (ISO 27001 control, evidence status, what to check) and colours each answer: green = ready, yellow = check before sending;
+- never changes the original file. The result is `output/<file>_filled.xlsx`.
+
+Test on a fictional bank questionnaire (one French sheet, one English sheet, `tests/build_demo_excel.py`):
+
+| Sheet | Correct control |
+|---|---|
+| English (20 questions) | 19/20 |
+| French (10 questions) | 8/10 |
+
+The two French misses: data encryption matched information transfer (A.5.14 instead of A.8.24), and central logs matched event reporting (A.6.8 instead of A.8.15). Both land in yellow for review because French answers always need a translation check of the English evidence.
+
 ## Questionnaire accuracy
 
 Each test questionnaire records the correct control for every question, so the tool scores itself. Two of the three sets were written as held-out tests and not used to tune anything.

@@ -6,6 +6,7 @@
   py assistant.py supplier <slug> [supplier]             third-party assessment, risk register, PCI check
   py assistant.py kb <slug>                              (re)build the client's knowledge base
   py assistant.py answer <slug> <questionnaire.csv>      draft answers to a customer questionnaire
+  py assistant.py fill <slug> <questionnaire.xlsx>       fill the customer's own Excel file (copy in output/)
   py assistant.py ask <slug> "question"                  find the controls and evidence that answer a question
 
 Every client lives in workspaces/<slug>/. Only the fictional demo (velmora) is
@@ -51,6 +52,11 @@ def main(argv):
         if len(args) < 2:
             raise SystemExit("Usage: assistant.py answer <workspace> <questionnaire.csv>")
         print(questionnaire.answer(ws, args[1]))
+    elif cmd == "fill":
+        from grc_assistant import excel
+        if len(args) < 2:
+            raise SystemExit("Usage: assistant.py fill <workspace> <questionnaire.xlsx>")
+        print(excel.fill(ws, args[1]))
     elif cmd == "ask":
         from grc_assistant import questionnaire
         if len(args) < 2:

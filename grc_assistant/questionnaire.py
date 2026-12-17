@@ -18,6 +18,8 @@ from collections import defaultdict
 from .workspace import KNOWLEDGE
 
 MODEL = os.environ.get("KB_MODEL", "BAAI/bge-base-en-v1.5")
+# English-only model above; French questions use this multilingual one.
+MODEL_FR = os.environ.get("KB_MODEL_FR", "sentence-transformers/paraphrase-multilingual-mpnet-base-v2")
 FRAMEWORKS = {"nis2_to_iso27001.csv": ("NIS2", "nis2_ref"),
               "dora_to_iso27001.csv": ("DORA", "dora_ref"),
               "soc2_to_iso27001.csv": ("SOC 2", "tsc_ref")}
@@ -68,27 +70,32 @@ def documents(ws):
     return docs
 
 
-def _collection(ws, rebuild):
+def _collection(ws, rebuild, model_name=MODEL):
     import chromadb
     from chromadb.config import Settings
     from sentence_transformers import SentenceTransformer
 
-    db = ws.dir / "chroma_db" / MODEL.replace("/", "__")
+    db = ws.dir / "chroma_db" / model_name.replace("/", "__")
     if rebuild and db.exists():
         shutil.rmtree(db)
-    model = SentenceTransformer(MODEL)
+    model = SentenceTransformer(model_name)
     client = chromadb.PersistentClient(path=str(db), settings=Settings(anonymized_telemetry=False))
     col = client.get_or_create_collection("controls", metadata={"hnsw:space": "cosine"})
     return model, col
 
 
-def build(ws):
+def _index(ws, model, col):
     docs = documents(ws)
-    model, col = _collection(ws, rebuild=True)
     ids = list(docs)
     texts = [docs[i] for i in ids]
     col.add(ids=ids, documents=texts, embeddings=model.encode(texts).tolist())
-    return f"Knowledge base for {ws.label}: {len(ids)} controls indexed with {MODEL}."
+    return ids
+
+
+def build(ws, model_name=MODEL):
+    model, col = _collection(ws, rebuild=True, model_name=model_name)
+    ids = _index(ws, model, col)
+    return f"Knowledge base for {ws.label}: {len(ids)} controls indexed with {model_name}."
 
 
 def _parse(text):
@@ -114,20 +121,28 @@ def _draft(question, hits):
             "needs_review": "yes" if flags else "no", "review_reason": "; ".join(flags)}
 
 
+def ready_collection(ws, model_name=MODEL):
+    model, col = _collection(ws, rebuild=False, model_name=model_name)
+    if col.count() == 0:
+        _index(ws, model, col)  # fill in place: Windows cannot delete an open store
+    return model, col
+
+
+def draft_all(ws, questions, model_name=MODEL):
+    """Draft one answer per question text, using the given embedding model."""
+    model, col = ready_collection(ws, model_name)
+    res = col.query(query_embeddings=model.encode(questions).tolist(), n_results=2)
+    return [_draft(q, [(d, 1 - dist) for d, dist in zip(docs, dists)])
+            for q, docs, dists in zip(questions, res["documents"], res["distances"])]
+
+
 def answer(ws, questionnaire_name):
     path = ws.dir / "questionnaires" / questionnaire_name
     if not path.exists():
         raise SystemExit(f"No questionnaire {questionnaire_name} in workspace '{ws.slug}'.")
-    model, col = _collection(ws, rebuild=False)
-    if col.count() == 0:
-        build(ws)
-        model, col = _collection(ws, rebuild=False)
     questions = _read(path)
-    res = col.query(query_embeddings=model.encode([q["question"] for q in questions]).tolist(), n_results=2)
-    rows = []
-    for q, docs, dists in zip(questions, res["documents"], res["distances"]):
-        hits = [(d, 1 - dist) for d, dist in zip(docs, dists)]
-        rows.append({"id": q["id"], "question": q["question"], **_draft(q["question"], hits)})
+    drafts = draft_all(ws, [q["question"] for q in questions])
+    rows = [{"id": q["id"], "question": q["question"], **d} for q, d in zip(questions, drafts)]
 
     stem = path.stem.replace("questionnaire", "answers")
     with open(ws.output / f"{stem}.csv", "w", newline="", encoding="utf-8") as f:
@@ -151,10 +166,7 @@ def answer(ws, questionnaire_name):
 
 def ask(ws, question, k=3):
     """Free question: show the closest controls and their evidence."""
-    model, col = _collection(ws, rebuild=False)
-    if col.count() == 0:
-        build(ws)
-        model, col = _collection(ws, rebuild=False)
+    model, col = ready_collection(ws)
     res = col.query(query_embeddings=model.encode([question]).tolist(), n_results=k)
     out = []
     for i, (doc, dist) in enumerate(zip(res["documents"][0], res["distances"][0]), 1):
