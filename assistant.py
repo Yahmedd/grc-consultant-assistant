@@ -4,8 +4,8 @@
   py assistant.py new <slug> "Client name"               create a private client workspace
   py assistant.py maturity <slug>                        ISO 27001 maturity report from assessment.csv
   py assistant.py supplier <slug> [supplier]             third-party assessment, risk register, PCI check
-  py assistant.py gap <slug> init                        ISO 27001 gap analysis: template + interview sheet
-  py assistant.py gap <slug> [YYYY-MM-DD]                score gap.csv: report, dated action plan, draft SoA
+  py assistant.py gap <slug> init [--fr]                 ISO 27001 gap analysis: template + interview sheet
+  py assistant.py gap <slug> [YYYY-MM-DD] [--fr]         score gap.csv: report, dated action plan, draft SoA
   py assistant.py kb <slug>                              (re)build the client's knowledge base
   py assistant.py answer <slug> <questionnaire.csv>      draft answers to a customer questionnaire
   py assistant.py fill <slug> <questionnaire.xlsx>       fill the customer's own Excel file (copy in output/)
@@ -56,10 +56,12 @@ def main(argv):
         print(questionnaire.answer(ws, args[1]))
     elif cmd == "gap":
         from grc_assistant import gap
-        if len(args) > 1 and args[1] == "init":
-            print(gap.init(ws))
+        lang = "fr" if "--fr" in args else "en" if "--en" in args else None
+        rest = [a for a in args[1:] if a not in ("--fr", "--en")]
+        if rest and rest[0] == "init":
+            print(gap.init(ws, lang))
         else:
-            print(gap.analyse(ws, args[1] if len(args) > 1 else None))
+            print(gap.analyse(ws, rest[0] if rest else None, lang))
     elif cmd == "fill":
         from grc_assistant import excel
         if len(args) < 2:

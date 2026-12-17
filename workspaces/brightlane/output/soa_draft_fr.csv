@@ -1,0 +1,94 @@
+﻿mesure;description;applicable;justification;statut;preuve
+A.5.1;Politiques de sécurité écrites, approuvées et diffusées;oui;Retenue pour traiter les risques identifiés;en cours;
+A.5.2;Qui est responsable de quoi en sécurité;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.3;Personne ne maîtrise seul une tâche sensible de bout en bout;oui;Retenue pour traiter les risques identifiés;documenté;
+A.5.4;Les managers font respecter les règles de sécurité;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.5;Contacts connus auprès des autorités (police, CNIL, CERT);oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.6;Lien avec les communautés et forums de sécurité;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.5.7;Collecter et utiliser le renseignement sur les menaces;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.8;Sécurité intégrée à la gestion de projet;oui;Retenue pour traiter les risques identifiés;en cours;
+A.5.9;Inventaire des actifs (données, systèmes, matériels) avec un propriétaire;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.5.10;Règles d'usage des données et équipements de l'entreprise;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.11;Récupérer le matériel de l'entreprise au départ des personnes;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.5.12;Classer les données par niveau de sensibilité;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.13;Marquer documents et données avec leur niveau de sensibilité;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.14;Règles d'envoi et de partage de données en interne et à l'extérieur;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.15;Règles d'accès selon le besoin;oui;Retenue pour traiter les risques identifiés;mis en œuvre;Access by role in Google Workspace and AWS IAM
+A.5.16;Gérer les identités de la création à la suppression;oui;Retenue pour traiter les risques identifiés;documenté;
+A.5.17;Protéger les secrets d'authentification (mots de passe, clés, jetons);oui;Retenue pour traiter les risques identifiés;mis en œuvre;Password manager for all staff
+A.5.18;Attribuer, revoir et retirer les droits d'accès;oui;Retenue pour traiter les risques identifiés;documenté;
+A.5.19;Gérer les risques de sécurité liés aux fournisseurs;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.20;Clauses de sécurité dans les contrats fournisseurs;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.21;Sécurité de la chaîne d'approvisionnement matériel et logiciel;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.22;Suivre les fournisseurs dans le temps et gérer les changements de service;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.5.23;Sécurité des services cloud utilisés;oui;Retenue pour traiter les risques identifiés;documenté;
+A.5.24;Se préparer à gérer les incidents (plan, rôles);oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.25;Décider si un événement est un incident;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.26;Répondre aux incidents de sécurité;oui;Retenue pour traiter les risques identifiés;en cours;Slack channel #incidents
+A.5.27;Tirer les leçons des incidents;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.5.28;Conserver les preuves après un incident;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.29;Maintenir la sécurité pendant une crise ou une panne;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.30;Informatique prête à assurer la continuité après une perturbation;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.5.31;Connaître les lois, règlements et obligations contractuelles applicables;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.32;Respecter les licences logicielles et la propriété intellectuelle;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.5.33;Protéger les enregistrements (intégrité, conservation, suppression);oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.5.34;Protéger les données personnelles et la vie privée (RGPD);oui;Retenue pour traiter les risques identifiés;documenté;
+A.5.35;Revue ou audit indépendant de la sécurité;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.36;Vérifier le respect des politiques et règles de sécurité;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.5.37;Procédures d'exploitation écrites;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.6.1;Vérifications avant embauche;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.6.2;Obligations de sécurité dans les contrats de travail;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.6.3;Sensibilisation et formation du personnel;oui;Retenue pour traiter les risques identifiés;en cours;
+A.6.4;Sanctions en cas de non-respect des règles;oui;Retenue pour traiter les risques identifiés;documenté;
+A.6.5;Obligations qui continuent après un départ ou un changement de poste;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.6.6;Accords de confidentialité avec le personnel et les partenaires;oui;Retenue pour traiter les risques identifiés;prouvé;NDA in every employment contract
+A.6.7;Règles de sécurité du télétravail;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.6.8;Comment le personnel signale les événements de sécurité;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.7.1;Périmètres physiques autour des zones sensibles;non;Fully remote team, no office;non applicable;
+A.7.2;Contrôler qui entre dans les bâtiments et les salles;non;Fully remote team, no office;non applicable;
+A.7.3;Sécuriser bureaux et salles;non;Fully remote team, no office;non applicable;
+A.7.4;Surveiller les locaux (alarmes, caméras);non;Fully remote team, no office;non applicable;
+A.7.5;Protection contre l'incendie, l'inondation et autres menaces physiques;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.7.6;Règles de travail en zone sécurisée;non;No secure areas;non applicable;
+A.7.7;Bureau et écran propres;oui;Retenue pour traiter les risques identifiés;en cours;
+A.7.8;Emplacement et protection du matériel;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.7.9;Sécurité des appareils utilisés hors des locaux;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.7.10;Gérer et protéger les supports de stockage (clés USB, disques);oui;Retenue pour traiter les risques identifiés;non commencé;
+A.7.11;Électricité, climatisation et autres servitudes;non;Hosted on AWS, no own premises;non applicable;
+A.7.12;Protéger les câbles réseau et électriques;non;Hosted on AWS, no own premises;non applicable;
+A.7.13;Maintenance du matériel;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.7.14;Effacer ou détruire le matériel avant mise au rebut ou réemploi;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.8.1;Sécuriser ordinateurs portables, téléphones et autres terminaux;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.8.2;Limiter et contrôler les droits d'administration;oui;Retenue pour traiter les risques identifiés;en cours;
+A.8.3;Restreindre l'accès aux données à ceux qui en ont besoin;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.8.4;Contrôler l'accès au code source;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.8.5;Authentification forte (MFA, mots de passe, clés);oui;Retenue pour traiter les risques identifiés;prouvé;MFA enforced: admin console screenshot 2027-01-10
+A.8.6;S'assurer que les systèmes ont assez de capacité;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.8.7;Protection contre les logiciels malveillants;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.8.8;Détecter et corriger les vulnérabilités techniques (correctifs);oui;Retenue pour traiter les risques identifiés;en cours;"Dependabot on; no patch deadlines"
+A.8.9;Configurations sécurisées et documentées;oui;Retenue pour traiter les risques identifiés;documenté;Terraform for all infra
+A.8.10;Supprimer les données qui ne sont plus nécessaires;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.8.11;Masquer ou anonymiser les données sensibles;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.8.12;Prévenir les fuites de données;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.8.13;Sauvegardes et tests de restauration;oui;Retenue pour traiter les risques identifiés;prouvé;"Daily snapshots; restore test report 2026-12"
+A.8.14;Systèmes redondants pour éviter un point de défaillance unique;oui;Retenue pour traiter les risques identifiés;documenté;
+A.8.15;Enregistrer les événements dans des journaux;oui;Retenue pour traiter les risques identifiés;mis en œuvre;CloudWatch logs, 30 days
+A.8.16;Surveiller systèmes et réseaux pour détecter les anomalies;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.8.17;Horloges synchronisées sur tous les systèmes;oui;Retenue pour traiter les risques identifiés;documenté;
+A.8.18;Limiter les outils d'administration puissants;oui;Retenue pour traiter les risques identifiés;en cours;
+A.8.19;Contrôler les logiciels installés en production;oui;Retenue pour traiter les risques identifiés;documenté;
+A.8.20;Sécuriser les réseaux;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.8.21;Sécurité des services réseau (pare-feux, VPN, fournisseurs);oui;Retenue pour traiter les risques identifiés;documenté;
+A.8.22;Séparer les réseaux en zones;oui;Retenue pour traiter les risques identifiés;en cours;
+A.8.23;Filtrage de l'accès web;oui;Retenue pour traiter les risques identifiés;en cours;
+A.8.24;Utiliser le chiffrement et gérer les clés;oui;Retenue pour traiter les risques identifiés;mis en œuvre;"TLS everywhere; encrypted disks"
+A.8.25;Sécurité à chaque étape du développement;oui;Retenue pour traiter les risques identifiés;en cours;Code review on every merge
+A.8.26;Exigences de sécurité des applications;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.8.27;Principes de conception sécurisée des systèmes;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.8.28;Écrire du code sécurisé;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.8.29;Tests de sécurité avant mise en production;oui;Retenue pour traiter les risques identifiés;non commencé;
+A.8.30;Sécurité du développement externalisé;non;;non applicable;
+A.8.31;Séparer développement, test et production;oui;Retenue pour traiter les risques identifiés;mis en œuvre;
+A.8.32;Maîtriser les changements sur les systèmes;oui;Retenue pour traiter les risques identifiés;mis en œuvre;Pull requests + CI
+A.8.33;Protéger les données de test;oui;Retenue pour traiter les risques identifiés;en cours;
+A.8.34;Protéger les systèmes pendant les audits et tests;oui;Retenue pour traiter les risques identifiés;mis en œuvre;

@@ -33,11 +33,13 @@ My method for a readiness assessment, in three steps:
 py assistant.py gap brightlane init          # gap.csv (118 requirements) + interview sheet
 # interview the client, then set one status per line in gap.csv
 py assistant.py gap brightlane 2027-01-15    # report, dated action plan, draft SoA
+py assistant.py gap brightlane 2027-01-15 --fr   # same, in French
 ```
 
 - **Scope:** clauses 4 to 10 and all 93 Annex A controls, described in my own words, each with an interview question (`knowledge/iso27001_requirements.csv`).
 - **Scale:** not started 0, in progress 25, documented 50, implemented 75, evidenced 100 (proof an auditor would accept); `n/a` needs a written reason because it goes into the Statement of Applicability.
 - **Priorities:** P1 = any clause gap (certification needs all of them) or an `n/a` without a reason, 30 days; P2 = control not started, 60 days; P3 = in progress or documented, 90 days; P4 = done but no proof yet, 90 days.
+- **French or English:** add `--fr` (or set `"language": "fr"` in the client's `workspace.json`). The interview sheet, report, action plan and SoA come out in French (`*_fr` files, CSV with semicolons for French Excel), and statuses can be typed in French in `gap.csv` (non commencé, en cours, documenté, mis en œuvre, prouvé, non applicable). Same scores in both languages.
 - **Outputs:** `gap_report.md` (maturity by theme, required documents, actions by priority), `gap_action_plan.csv` (owner and target date per action, opens in Excel), `soa_draft.csv`.
 
 Demo on Brightlane AI, a fictional 30-person AI startup: maturity 31.1 % over 110 applicable requirements, 1 of 13 required documents written, 108 actions (26 P1). The figures were checked against an independent calculation. See `workspaces/brightlane/output/`.

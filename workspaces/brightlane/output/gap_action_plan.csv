@@ -1,4 +1,4 @@
-priority,id,requirement,status,action,document_required,owner,target_date,notes
+﻿priority,id,requirement,status,action,document_required,owner,target_date,notes
 P1,4.1,Understand the company's context and the security issues it faces,documented,Put it in place and start keeping records,,CTO,2027-02-14,
 P1,4.2,"Know who expects what on security (clients, regulators, partners)",in progress,Finish the work and get it approved,,CEO,2027-02-14,
 P1,4.3,Define the scope of the ISMS,in progress,Finish the work and get it approved,Scope statement,CTO,2027-02-14,
