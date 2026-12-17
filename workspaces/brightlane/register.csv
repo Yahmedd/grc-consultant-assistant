@@ -1,0 +1,184 @@
+﻿framework,id,requirement,status,evidence,owner,also_covers,source
+ISO 27001,4.1,Understand the company's context and the security issues it faces,documented,Context note in the security policy draft,CTO,,gap.csv
+ISO 27001,4.2,"Know who expects what on security (clients, regulators, partners)",in progress,Two client contracts with security clauses,CEO,,gap.csv
+ISO 27001,4.3,Define the scope of the ISMS,in progress,"Scope discussed, not written",CTO,,gap.csv
+ISO 27001,4.4,Set up and run the ISMS as a working system,not started,,,,gap.csv
+ISO 27001,5.1,Management leads and supports security,implemented,CEO funds security work; weekly point,CEO,,gap.csv
+ISO 27001,5.2,An approved information security policy,documented,"Policy v0.9 written, not approved",CTO,,gap.csv
+ISO 27001,5.3,Security roles and responsibilities are assigned,documented,RACI draft,CTO,,gap.csv
+ISO 27001,6.1.1,Plan actions for risks and opportunities,not started,,,,gap.csv
+ISO 27001,6.1.2,A defined risk assessment method,not started,,,,gap.csv
+ISO 27001,6.1.3,Risk treatment and the Statement of Applicability,not started,,,,gap.csv
+ISO 27001,6.2,Measurable security objectives,not started,,,,gap.csv
+ISO 27001,6.3,Plan changes to the ISMS,not started,,,,gap.csv
+ISO 27001,7.1,Resources for security,not started,,,,gap.csv
+ISO 27001,7.2,Competence of the people doing security work,in progress,CVs only,,,gap.csv
+ISO 27001,7.3,Staff know the policy and their role,not started,,,,gap.csv
+ISO 27001,7.4,Plan security communication,not started,,,,gap.csv
+ISO 27001,7.5,Control documents and records,in progress,"Shared drive, no version rule",,,gap.csv
+ISO 27001,8.1,Plan and control security operations,not started,,,,gap.csv
+ISO 27001,8.2,Run risk assessments at planned times,not started,,,,gap.csv
+ISO 27001,8.3,Carry out the risk treatment plan,not started,,,,gap.csv
+ISO 27001,9.1,Monitor and measure security,not started,,,,gap.csv
+ISO 27001,9.2,Internal audit,not started,,,,gap.csv
+ISO 27001,9.3,Management review,not started,,,,gap.csv
+ISO 27001,10.1,Continual improvement,not started,,,,gap.csv
+ISO 27001,10.2,Handle nonconformities and corrective actions,not started,,,,gap.csv
+ISO 27001,A.5.1,Written security policies approved and shared with staff,in progress,,,NIS2 Art. 20(1); NIS2 Art. 21(1); NIS2 Art. 21(2)(a); DORA Art. 5; DORA Art. 6; SOC 2 CC2.2; SOC 2 CC5.3,gap.csv
+ISO 27001,A.5.2,Who is responsible for what in security,not started,,,NIS2 Art. 20(1); DORA Art. 5; SOC 2 CC1.3,gap.csv
+ISO 27001,A.5.3,No single person controls a sensitive task end to end,documented,,,SOC 2 CC1.3; SOC 2 CC6.3,gap.csv
+ISO 27001,A.5.4,Managers make sure staff follow the security rules,not started,,,NIS2 Art. 20(1); DORA Art. 5; SOC 2 CC1.1; SOC 2 CC1.5,gap.csv
+ISO 27001,A.5.5,"Known contacts at regulators and authorities (police, data protection, CERT)",not started,,,SOC 2 CC2.3,gap.csv
+ISO 27001,A.5.6,Staying in touch with security communities and forums,implemented,,,DORA Art. 45; SOC 2 CC2.3,gap.csv
+ISO 27001,A.5.7,Collecting and using information about current threats,not started,,,DORA Art. 45,gap.csv
+ISO 27001,A.5.8,Security built into project management,in progress,,,,gap.csv
+ISO 27001,A.5.9,"List of assets (data, systems, devices) with an owner for each",implemented,,,NIS2 Art. 21(2)(i); DORA Art. 8,gap.csv
+ISO 27001,A.5.10,Rules on how staff may use company data and equipment,not started,,,NIS2 Art. 21(2)(i),gap.csv
+ISO 27001,A.5.11,Getting company assets back when people leave,implemented,,,,gap.csv
+ISO 27001,A.5.12,Sorting data by sensitivity level,not started,,,DORA Art. 8; SOC 2 C1.1,gap.csv
+ISO 27001,A.5.13,Marking documents and data with their sensitivity level,not started,,,SOC 2 C1.1,gap.csv
+ISO 27001,A.5.14,Rules for sending or sharing data inside and outside the company,not started,,,NIS2 Art. 21(2)(j); SOC 2 CC2.3; SOC 2 CC6.7,gap.csv
+ISO 27001,A.5.15,"Rules for who can access what, based on need",implemented,Access by role in Google Workspace and AWS IAM,CTO,NIS2 Art. 21(2)(i); DORA Art. 9; SOC 2 CC6.1,gap.csv
+ISO 27001,A.5.16,Managing user identities from creation to removal,documented,,,SOC 2 CC6.2,gap.csv
+ISO 27001,A.5.17,"Protecting login secrets (passwords, keys, tokens)",implemented,Password manager for all staff,CTO,,gap.csv
+ISO 27001,A.5.18,"Granting, reviewing and removing access rights",documented,,,NIS2 Art. 21(2)(i); SOC 2 CC6.2; SOC 2 CC6.3,gap.csv
+ISO 27001,A.5.19,Managing security risks from suppliers,not started,,,NIS2 Art. 21(2)(d); DORA Art. 28; SOC 2 CC9.2,gap.csv
+ISO 27001,A.5.20,Security clauses in supplier contracts,not started,,,NIS2 Art. 21(2)(d); NIS2 Art. 21(2)(e); DORA Art. 28; DORA Art. 30; SOC 2 CC9.2,gap.csv
+ISO 27001,A.5.21,Security of the hardware and software supply chain,not started,,,NIS2 Art. 21(2)(d); DORA Art. 28; SOC 2 CC9.2,gap.csv
+ISO 27001,A.5.22,Checking suppliers over time and handling changes to their service,implemented,,,NIS2 Art. 21(2)(d); DORA Art. 28; SOC 2 CC9.2,gap.csv
+ISO 27001,A.5.23,Security of cloud services used by the company,documented,,,NIS2 Art. 21(2)(d); DORA Art. 28; DORA Art. 30,gap.csv
+ISO 27001,A.5.24,"Getting ready to handle security incidents (plan, roles)",not started,,,NIS2 Art. 21(2)(b); NIS2 Art. 23(1)-(4); DORA Art. 17; DORA Art. 19; SOC 2 CC7.4,gap.csv
+ISO 27001,A.5.25,Deciding whether a security event is an incident,not started,,,NIS2 Art. 21(2)(b); DORA Art. 17; DORA Art. 18; SOC 2 CC7.3,gap.csv
+ISO 27001,A.5.26,Responding to security incidents,in progress,Slack channel #incidents,CTO,NIS2 Art. 21(2)(b); NIS2 Art. 23(1)-(4); DORA Art. 17; DORA Art. 19; SOC 2 CC7.4; SOC 2 CC7.5,gap.csv
+ISO 27001,A.5.27,Lessons learned after incidents,implemented,,,NIS2 Art. 21(2)(b); DORA Art. 13-14; DORA Art. 17; SOC 2 CC7.4,gap.csv
+ISO 27001,A.5.28,Keeping evidence after an incident,not started,,,NIS2 Art. 21(2)(b); DORA Art. 17; SOC 2 CC7.4,gap.csv
+ISO 27001,A.5.29,Keeping security in place during a crisis or outage,not started,,,NIS2 Art. 21(2)(c); NIS2 Art. 21(2)(j); DORA Art. 11; DORA Art. 13-14; SOC 2 CC7.5; SOC 2 CC9.1,gap.csv
+ISO 27001,A.5.30,IT ready to keep the business running after a disruption,implemented,,,NIS2 Art. 21(2)(c); DORA Art. 11; SOC 2 CC9.1; SOC 2 A1.3,gap.csv
+ISO 27001,A.5.31,"Knowing the laws, regulations and contract terms that apply",not started,,,NIS2 Art. 23(1)-(4); NIS2 Art. 21 + national law; DORA Art. 19,gap.csv
+ISO 27001,A.5.32,Respecting software licences and intellectual property,implemented,,,,gap.csv
+ISO 27001,A.5.33,"Protecting records (integrity, retention, deletion)",implemented,,,,gap.csv
+ISO 27001,A.5.34,Protecting personal data and privacy (GDPR),documented,,,SOC 2 P1-P8,gap.csv
+ISO 27001,A.5.35,Independent review or audit of security,not started,,,NIS2 Art. 21(2)(f); DORA Art. 24-25; SOC 2 CC4.1,gap.csv
+ISO 27001,A.5.36,Checking that security policies and rules are followed,not started,,,NIS2 Art. 21(2)(f); SOC 2 CC4.1,gap.csv
+ISO 27001,A.5.37,Written procedures for running systems,not started,,,SOC 2 CC5.3,gap.csv
+ISO 27001,A.6.1,Background checks before hiring,implemented,,,NIS2 Art. 21(2)(i); SOC 2 CC1.4,gap.csv
+ISO 27001,A.6.2,Security duties written in employment contracts,not started,,,NIS2 Art. 21(2)(i); SOC 2 CC1.4,gap.csv
+ISO 27001,A.6.3,Security awareness and training for staff,in progress,,,NIS2 Art. 20(2); NIS2 Art. 21(2)(g); SOC 2 CC1.4; SOC 2 CC2.2,gap.csv
+ISO 27001,A.6.4,Consequences for breaking security rules,documented,,,SOC 2 CC1.1; SOC 2 CC1.5,gap.csv
+ISO 27001,A.6.5,Security duties that continue after someone leaves or changes role,not started,,,NIS2 Art. 21(2)(i),gap.csv
+ISO 27001,A.6.6,Confidentiality agreements (NDAs) with staff and partners,evidenced,NDA in every employment contract,CEO,,gap.csv
+ISO 27001,A.6.7,Security rules for remote work,implemented,,,,gap.csv
+ISO 27001,A.6.8,How staff report security events,not started,,,NIS2 Art. 21(2)(b); DORA Art. 17; SOC 2 CC2.2,gap.csv
+ISO 27001,A.7.1,Physical boundaries around sensitive areas,n/a,,,SOC 2 CC6.4,gap.csv
+ISO 27001,A.7.2,Controlling who enters buildings and rooms,n/a,,,SOC 2 CC6.4,gap.csv
+ISO 27001,A.7.3,Securing offices and rooms,n/a,,,SOC 2 CC6.4,gap.csv
+ISO 27001,A.7.4,"Watching premises (alarms, cameras)",n/a,,,SOC 2 CC6.4,gap.csv
+ISO 27001,A.7.5,"Protection against fire, flood and other physical threats",implemented,,,SOC 2 A1.2,gap.csv
+ISO 27001,A.7.6,Rules for working in secure areas,n/a,,,,gap.csv
+ISO 27001,A.7.7,Clear desk and clear screen,in progress,,,,gap.csv
+ISO 27001,A.7.8,Placing and protecting equipment,implemented,,,,gap.csv
+ISO 27001,A.7.9,Security of devices used outside the office,not started,,,,gap.csv
+ISO 27001,A.7.10,"Handling and protecting storage media (USB, disks)",not started,,,SOC 2 CC6.7,gap.csv
+ISO 27001,A.7.11,"Power, cooling and other utilities",n/a,,,SOC 2 A1.2,gap.csv
+ISO 27001,A.7.12,Protecting network and power cables,n/a,,,,gap.csv
+ISO 27001,A.7.13,Maintaining equipment,implemented,,,,gap.csv
+ISO 27001,A.7.14,Wiping or destroying equipment before disposal or reuse,implemented,,,SOC 2 CC6.5; SOC 2 C1.2,gap.csv
+ISO 27001,A.8.1,"Securing laptops, phones and other user devices",not started,,,NIS2 Art. 21(2)(g),gap.csv
+ISO 27001,A.8.2,Limiting and controlling admin rights,in progress,,,NIS2 Art. 21(2)(i); DORA Art. 9; SOC 2 CC6.1; SOC 2 CC6.3,gap.csv
+ISO 27001,A.8.3,Restricting access to data to the people who need it,not started,,,SOC 2 CC6.1,gap.csv
+ISO 27001,A.8.4,Controlling access to source code,implemented,,,,gap.csv
+ISO 27001,A.8.5,"Strong login methods (MFA, passwords, keys)",evidenced,MFA enforced: admin console screenshot 2027-01-10,CTO,NIS2 Art. 21(2)(j); DORA Art. 9; SOC 2 CC6.1,gap.csv
+ISO 27001,A.8.6,Making sure systems have enough capacity,not started,,,SOC 2 A1.1,gap.csv
+ISO 27001,A.8.7,Protection against malware,implemented,,,NIS2 Art. 21(2)(g); SOC 2 CC6.8,gap.csv
+ISO 27001,A.8.8,Finding and fixing technical vulnerabilities (patching),in progress,Dependabot on; no patch deadlines,DevOps lead,NIS2 Art. 21(2)(e); DORA Art. 9; DORA Art. 24-25; SOC 2 CC7.1,gap.csv
+ISO 27001,A.8.9,"Secure, documented system configurations",documented,Terraform for all infra,DevOps lead,NIS2 Art. 21(2)(g); SOC 2 CC7.1,gap.csv
+ISO 27001,A.8.10,Deleting data when it is no longer needed,not started,,,SOC 2 CC6.5; SOC 2 C1.2,gap.csv
+ISO 27001,A.8.11,Hiding or anonymising sensitive data (masking),implemented,,,SOC 2 C1.1,gap.csv
+ISO 27001,A.8.12,Preventing data leaks,not started,,,,gap.csv
+ISO 27001,A.8.13,Backups and restore tests,evidenced,Daily snapshots; restore test report 2026-12,DevOps lead,NIS2 Art. 21(2)(c); DORA Art. 11; DORA Art. 12; SOC 2 CC7.5; SOC 2 A1.2,gap.csv
+ISO 27001,A.8.14,Redundant systems to avoid a single point of failure,documented,,,NIS2 Art. 21(2)(c); DORA Art. 11; DORA Art. 12; SOC 2 A1.2,gap.csv
+ISO 27001,A.8.15,Recording events in logs,implemented,"CloudWatch logs, 30 days",DevOps lead,DORA Art. 10; SOC 2 CC7.2,gap.csv
+ISO 27001,A.8.16,Watching systems and networks for unusual activity,implemented,,,DORA Art. 10; SOC 2 CC7.2,gap.csv
+ISO 27001,A.8.17,Synchronised clocks on all systems,documented,,,,gap.csv
+ISO 27001,A.8.18,Limiting powerful admin tools and utilities,in progress,,,,gap.csv
+ISO 27001,A.8.19,Controlling software installed on production systems,documented,,,NIS2 Art. 21(2)(g); SOC 2 CC6.8,gap.csv
+ISO 27001,A.8.20,Securing networks,implemented,,,DORA Art. 9; SOC 2 CC6.6,gap.csv
+ISO 27001,A.8.21,"Security of network services (firewalls, VPN, providers)",documented,,,SOC 2 CC6.6,gap.csv
+ISO 27001,A.8.22,Separating networks into zones,in progress,,,SOC 2 CC6.6,gap.csv
+ISO 27001,A.8.23,Filtering access to websites,in progress,,,SOC 2 CC6.6,gap.csv
+ISO 27001,A.8.24,Using encryption and managing keys,implemented,TLS everywhere; encrypted disks,DevOps lead,NIS2 Art. 21(2)(h); DORA Art. 9; SOC 2 CC6.1; SOC 2 CC6.7,gap.csv
+ISO 27001,A.8.25,Security built into every step of development,in progress,Code review on every merge,CTO,NIS2 Art. 21(2)(e); SOC 2 CC8.1,gap.csv
+ISO 27001,A.8.26,Security requirements for applications,not started,,,NIS2 Art. 21(2)(e),gap.csv
+ISO 27001,A.8.27,Secure design principles for systems,not started,,,NIS2 Art. 21(2)(e); SOC 2 CC8.1,gap.csv
+ISO 27001,A.8.28,Writing secure code,not started,,,NIS2 Art. 21(2)(e); SOC 2 PI1.1-PI1.5,gap.csv
+ISO 27001,A.8.29,Security testing before release,not started,,,NIS2 Art. 21(2)(e); DORA Art. 24-25; DORA Art. 26-27; SOC 2 CC8.1; SOC 2 PI1.1-PI1.5,gap.csv
+ISO 27001,A.8.30,Security of outsourced development,n/a,,,,gap.csv
+ISO 27001,A.8.31,"Keeping development, test and production apart",implemented,,,SOC 2 CC8.1,gap.csv
+ISO 27001,A.8.32,Controlling changes to systems,implemented,Pull requests + CI,CTO,NIS2 Art. 21(2)(e); DORA Art. 9; SOC 2 CC8.1,gap.csv
+ISO 27001,A.8.33,Protecting test data,in progress,,,,gap.csv
+ISO 27001,A.8.34,Protecting systems during audits and tests,implemented,,,,gap.csv
+ISO 42001,4.1,"Understand the context and the company's role with AI (developer, provider, user)",not started,,,"AI Act Art. 3, 6; ISO 27001 4.1",aims_gap.csv
+ISO 42001,4.2,"Know who expects what about your AI (clients, users, regulators)",documented,,,ISO 27001 4.2,aims_gap.csv
+ISO 42001,4.3,Define the scope of the AI management system,documented,,,ISO 27001 4.3,aims_gap.csv
+ISO 42001,4.4,Set up and run the AI management system,not started,,,AI Act Art. 17; ISO 27001 4.4,aims_gap.csv
+ISO 42001,5.1,Management leads responsible AI,implemented,,,ISO 27001 5.1,aims_gap.csv
+ISO 42001,5.2,An approved AI policy,documented,,,AI Act Art. 17; ISO 27001 5.2,aims_gap.csv
+ISO 42001,5.3,AI roles and responsibilities assigned,in progress,,,AI Act Art. 26; ISO 27001 5.3,aims_gap.csv
+ISO 42001,6.1.1,Plan actions for AI risks and opportunities,documented,,,AI Act Art. 9; ISO 27001 6.1.1,aims_gap.csv
+ISO 42001,6.1.2,A defined method to assess AI risks,not started,,,AI Act Art. 9; ISO 27001 6.1.2,aims_gap.csv
+ISO 42001,6.1.3,AI risk treatment and statement of applicability,documented,,,AI Act Art. 9; ISO 27001 6.1.3,aims_gap.csv
+ISO 42001,6.1.4,A method to assess the impact of AI systems on people and society,not started,,,AI Act Art. 27,aims_gap.csv
+ISO 42001,6.2,Measurable AI objectives,in progress,,,ISO 27001 6.2,aims_gap.csv
+ISO 42001,6.3,Plan changes to the AI management system,not started,,,ISO 27001 6.3,aims_gap.csv
+ISO 42001,7.1,Resources for AI governance,documented,,,ISO 27001 7.1,aims_gap.csv
+ISO 42001,7.2,Competence of the people working on AI,in progress,,,AI Act Art. 4; ISO 27001 7.2,aims_gap.csv
+ISO 42001,7.3,Staff know the AI policy and their role (AI literacy),not started,,,AI Act Art. 4; ISO 27001 7.3,aims_gap.csv
+ISO 42001,7.4,Plan communication about AI,in progress,,,AI Act Art. 50; ISO 27001 7.4,aims_gap.csv
+ISO 42001,7.5,Control AI documents and records,documented,,,"AI Act Art. 11, 18; ISO 27001 7.5",aims_gap.csv
+ISO 42001,8.1,Plan and control AI operations,documented,,,AI Act Art. 17; ISO 27001 8.1,aims_gap.csv
+ISO 42001,8.2,Run AI risk assessments at planned times,in progress,,,AI Act Art. 9; ISO 27001 8.2,aims_gap.csv
+ISO 42001,8.3,Carry out the AI risk treatment plan,in progress,,,AI Act Art. 9; ISO 27001 8.3,aims_gap.csv
+ISO 42001,8.4,Run AI impact assessments,not started,,,AI Act Art. 27,aims_gap.csv
+ISO 42001,9.1,Monitor and measure AI performance,not started,,,AI Act Art. 72; ISO 27001 9.1,aims_gap.csv
+ISO 42001,9.2,Internal audit of the AI management system,not started,,,ISO 27001 9.2,aims_gap.csv
+ISO 42001,9.3,Management review of AI,documented,,,ISO 27001 9.3,aims_gap.csv
+ISO 42001,10.1,Continual improvement,in progress,,,ISO 27001 10.1,aims_gap.csv
+ISO 42001,10.2,Handle nonconformities and corrective actions,not started,,,"AI Act Art. 20, 73; ISO 27001 10.2",aims_gap.csv
+ISO 42001,A.2.2,A written AI policy,not started,,,AI Act Art. 17; ISO 27001 A.5.1,aims_gap.csv
+ISO 42001,A.2.3,AI policy consistent with other company policies,not started,,,ISO 27001 A.5.1,aims_gap.csv
+ISO 42001,A.2.4,AI policy reviewed at planned times,documented,,,ISO 27001 A.5.1,aims_gap.csv
+ISO 42001,A.3.2,Roles and responsibilities for AI,not started,,,AI Act Art. 26; ISO 27001 A.5.2,aims_gap.csv
+ISO 42001,A.3.3,A way to report concerns about AI,not started,,,AI Act Art. 73; ISO 27001 A.6.8,aims_gap.csv
+ISO 42001,A.4.2,Resources of each AI system documented,not started,,,AI Act Art. 11; ISO 27001 A.5.9,aims_gap.csv
+ISO 42001,A.4.3,Data resources documented,not started,,,AI Act Art. 10; ISO 27001 A.5.9,aims_gap.csv
+ISO 42001,A.4.4,Tools and frameworks documented,documented,,,AI Act Art. 11; ISO 27001 A.5.9,aims_gap.csv
+ISO 42001,A.4.5,Computing resources documented,documented,,,AI Act Art. 11; ISO 27001 A.8.6,aims_gap.csv
+ISO 42001,A.4.6,People and skills for AI documented,in progress,,,AI Act Art. 4; ISO 27001 A.6.3,aims_gap.csv
+ISO 42001,A.5.2,A process to assess AI impact,in progress,,,AI Act Art. 27,aims_gap.csv
+ISO 42001,A.5.3,Impact assessments documented and kept,in progress,,,AI Act Art. 27,aims_gap.csv
+ISO 42001,A.5.4,Impact on individuals and groups assessed,documented,,,"AI Act Art. 9, 27",aims_gap.csv
+ISO 42001,A.5.5,Impact on society assessed,in progress,,,AI Act Art. 9,aims_gap.csv
+ISO 42001,A.6.1.2,Objectives for responsible development,not started,,,AI Act Art. 9; ISO 27001 A.8.25,aims_gap.csv
+ISO 42001,A.6.1.3,Processes for responsible design and development,not started,,,AI Act Art. 17; ISO 27001 A.8.25,aims_gap.csv
+ISO 42001,A.6.2.2,Requirements written for each AI system,not started,,,"AI Act Art. 9, 15; ISO 27001 A.8.26",aims_gap.csv
+ISO 42001,A.6.2.3,Design and development documented,not started,,,AI Act Art. 11; ISO 27001 A.8.27,aims_gap.csv
+ISO 42001,A.6.2.4,Verification and validation before release,not started,,,"AI Act Art. 9, 15; ISO 27001 A.8.29",aims_gap.csv
+ISO 42001,A.6.2.5,Controlled deployment,implemented,,,AI Act Art. 16; ISO 27001 A.8.32,aims_gap.csv
+ISO 42001,A.6.2.6,Operation and monitoring after release,not started,,,AI Act Art. 72; ISO 27001 A.8.16,aims_gap.csv
+ISO 42001,A.6.2.7,Technical documentation kept up to date,not started,,,AI Act Art. 11; ISO 27001 A.5.37,aims_gap.csv
+ISO 42001,A.6.2.8,Event logs recorded,implemented,,,"AI Act Art. 12, 19; ISO 27001 A.8.15",aims_gap.csv
+ISO 42001,A.7.2,Rules for data used to develop AI,not started,,,AI Act Art. 10; ISO 27001 A.5.12,aims_gap.csv
+ISO 42001,A.7.3,How data is acquired is documented,in progress,,,AI Act Art. 10; ISO 27001 A.5.33,aims_gap.csv
+ISO 42001,A.7.4,Data quality defined and checked,documented,,,AI Act Art. 10,aims_gap.csv
+ISO 42001,A.7.5,Data provenance recorded,in progress,,,AI Act Art. 10; ISO 27001 A.5.33,aims_gap.csv
+ISO 42001,A.7.6,Data preparation documented,documented,,,AI Act Art. 10,aims_gap.csv
+ISO 42001,A.8.2,Documentation and instructions for users,not started,,,AI Act Art. 13,aims_gap.csv
+ISO 42001,A.8.3,A channel for external reports about the AI,documented,,,AI Act Art. 73; ISO 27001 A.6.8,aims_gap.csv
+ISO 42001,A.8.4,Plan to tell users about AI incidents,documented,,,AI Act Art. 73; ISO 27001 A.5.26,aims_gap.csv
+ISO 42001,A.8.5,Information owed to interested parties,in progress,,,AI Act Art. 50; ISO 27001 A.5.31,aims_gap.csv
+ISO 42001,A.9.2,Processes for responsible use,documented,,,AI Act Art. 26; ISO 27001 A.5.10,aims_gap.csv
+ISO 42001,A.9.3,Objectives for responsible use,not started,,,AI Act Art. 26,aims_gap.csv
+ISO 42001,A.9.4,AI used only for its intended purpose,not started,,,"AI Act Art. 13, 26; ISO 27001 A.5.10",aims_gap.csv
+ISO 42001,A.10.2,Responsibilities shared with partners and suppliers,not started,,,AI Act Art. 25; ISO 27001 A.5.20,aims_gap.csv
+ISO 42001,A.10.3,Suppliers of AI components managed,not started,,,AI Act Art. 25; ISO 27001 A.5.19,aims_gap.csv
+ISO 42001,A.10.4,Customer needs and expectations considered,documented,,,AI Act Art. 13,aims_gap.csv

@@ -46,6 +46,18 @@ py assistant.py gap brightlane 2027-01-15 --fr   # same, in French
 
 Demo on Brightlane AI, a fictional 30-person AI startup: maturity 31.1 % over 110 applicable requirements, 1 of 13 required documents written, 108 actions (26 P1). The figures were checked against an independent calculation. See `workspaces/brightlane/output/`.
 
+## Evidence register and client dashboard
+
+```
+py assistant.py dashboard brightlane 2027-01-15         # add --fr for French
+```
+
+- **One register per client** (`register.csv`): ISO 27001 lines from the gap analysis (or the older evidence list), ISO 42001 lines, and for each ISO 27001 control the NIS2, DORA and SOC 2 requirements it also covers. Every module reads it: update the gap analysis and the questionnaire answers change with it (the knowledge base re-indexes itself when the evidence changes).
+- **One-page dashboard** (`output/dashboard.html`): readiness, certification blockers, required documents, ISO 27001 and ISO 42001 status by theme, NIS2 / DORA / SOC 2 coverage derived from the same evidence, AI Act categories, suppliers, questionnaires, a filterable action plan and a searchable evidence register.
+- A single offline HTML file (no external scripts or fonts), so it can be emailed to a client or printed to PDF. Light and dark themes; the status colours are a single-hue ordered ramp checked for colour-blind readers.
+
+Demo: `workspaces/brightlane/output/dashboard.html` (AI startup) and `workspaces/velmora/output/dashboard.html` (fintech with suppliers), each also in French (`dashboard_fr.html`).
+
 ## EU AI Act screening and ISO 42001 gap check
 
 ```

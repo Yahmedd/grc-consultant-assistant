@@ -23,7 +23,7 @@ MODEL_FR = os.environ.get("KB_MODEL_FR", "sentence-transformers/paraphrase-multi
 FRAMEWORKS = {"nis2_to_iso27001.csv": ("NIS2", "nis2_ref"),
               "dora_to_iso27001.csv": ("DORA", "dora_ref"),
               "soc2_to_iso27001.csv": ("SOC 2", "tsc_ref")}
-VERDICT = {"Implemented": "Yes", "In progress": "Partially", "Missing": "Not yet"}
+VERDICT = {"Implemented": "Yes", "In progress": "Partially", "Missing": "Not yet", "Not applicable": "Not applicable"}
 CLOSE_CALL = 0.02
 ASKS_FOR_NUMBER = re.compile(r"\b(how often|how long|how quickly|how fast|how many|within what time|for how long)\b", re.I)
 HAS_NUMBER = re.compile(r"\d|\b(daily|weekly|monthly|quarterly|yearly|annual|every)\b", re.I)
@@ -52,7 +52,8 @@ def documents(ws):
     """One knowledge-base document per control, with the workspace's evidence."""
     titles = {r["annex_a_control"]: r["title"] for r in _read(KNOWLEDGE / "annex_a_titles.csv")}
     topics = {r["annex_a_control"]: r["customers_ask_about"] for r in _read(KNOWLEDGE / "customer_topics.csv")}
-    evidence = {r["annex_a_control"]: r for r in _read(ws.dir / "evidence.csv")}
+    from .register import control_evidence
+    evidence = control_evidence(ws)  # gap analysis first, then evidence.csv
     docs = {}
     for ctl, fws in control_set().items():
         e = evidence.get(ctl, {})
@@ -122,9 +123,15 @@ def _draft(question, hits):
 
 
 def ready_collection(ws, model_name=MODEL):
+    import hashlib
     model, col = _collection(ws, rebuild=False, model_name=model_name)
-    if col.count() == 0:
-        _index(ws, model, col)  # fill in place: Windows cannot delete an open store
+    stamp = ws.dir / "chroma_db" / model_name.replace("/", "__") / "docs_hash.txt"
+    digest = hashlib.sha256(repr(sorted(documents(ws).items())).encode()).hexdigest()
+    if col.count() == 0 or not stamp.exists() or stamp.read_text() != digest:
+        if col.count():
+            col.delete(ids=col.get()["ids"])  # evidence changed: re-index in place (Windows cannot delete an open store)
+        _index(ws, model, col)
+        stamp.write_text(digest)
     return model, col
 
 

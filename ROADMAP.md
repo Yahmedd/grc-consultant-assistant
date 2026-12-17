@@ -17,6 +17,7 @@ This project fills that gap: **an offline-first workbench for a GRC consultant, 
 | # | Phase | What it adds | Why |
 |---|---|---|---|
 | 1 | Core (done) | CLI, client workspaces, maturity, supplier, questionnaire, ask | Base |
+| A | Evidence register + client dashboard (done 17 Dec 2026) | One register read by every module; offline HTML dashboard EN/FR | Sales demo |
 | 2 | Retrieval you can trust | Multilingual embeddings (bge-m3) for French questionnaires; keyword + meaning hybrid search (control IDs like "A.8.24"); reranker; 50+ test questions per language with recall@5 and an "abstain" set where no evidence exists | Most-used feature; French market |
 | 3 | 2027 regulations | Add CRA, AI Act and ISO 42001 to the harmonised control set; incident reporting clock (NIS2 24h/72h/1 month, CRA 24h early warning, DORA major incident, GDPR 72h) | Deadlines land in 2027; quick to build |
 | 4 | AI governance (first version done 17 Dec 2026: `ai` command) | AI system inventory, AI Act risk classification, ISO 42001 gap check, NIST AI RMF mapping | Named in job ads; few open tools |

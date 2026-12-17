@@ -8,6 +8,7 @@
   py assistant.py gap <slug> [YYYY-MM-DD] [--fr]         score gap.csv: report, dated action plan, draft SoA
   py assistant.py ai <slug> init [--fr]                  AI Act + ISO 42001: inventory, gap template, interview sheet
   py assistant.py ai <slug> [YYYY-MM-DD] [--fr]          AI Act category and obligations per system, ISO 42001 gap
+  py assistant.py dashboard <slug> [YYYY-MM-DD] [--fr]   evidence register + one-page HTML dashboard for the client
   py assistant.py kb <slug>                              (re)build the client's knowledge base
   py assistant.py answer <slug> <questionnaire.csv>      draft answers to a customer questionnaire
   py assistant.py fill <slug> <questionnaire.xlsx>       fill the customer's own Excel file (copy in output/)
@@ -64,6 +65,11 @@ def main(argv):
             print(gap.init(ws, lang))
         else:
             print(gap.analyse(ws, rest[0] if rest else None, lang))
+    elif cmd == "dashboard":
+        from grc_assistant import dashboard
+        lang = "fr" if "--fr" in args else "en" if "--en" in args else None
+        rest = [a for a in args[1:] if a not in ("--fr", "--en")]
+        print(dashboard.build(ws, rest[0] if rest else None, lang))
     elif cmd == "ai":
         from grc_assistant import ai
         lang = "fr" if "--fr" in args else "en" if "--en" in args else None
