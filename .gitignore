@@ -1,0 +1,7 @@
+# Real client workspaces never leave this machine. Only the fictional demo is published.
+workspaces/*
+!workspaces/velmora/
+.venv/
+**/chroma_db/
+__pycache__/
+.env

@@ -1,0 +1,16 @@
+nis2_ref,requirement,iso27001_clauses,iso27001_annex_a,coverage,what_iso27001_does_not_cover
+Art. 20(1),Management bodies approve the cybersecurity risk-management measures and oversee their implementation; they can be held liable,5.1; 5.3; 9.3,A.5.1; A.5.2; A.5.4,Partial,Personal accountability of management members and national liability rules
+Art. 20(2),Members of management bodies follow cybersecurity training; staff offered similar training regularly,7.2; 7.3,A.6.3,Partial,Mandatory training for the management body itself must be planned and evidenced
+Art. 21(1),Appropriate and proportionate technical operational and organisational measures based on an all-hazards approach,4.1; 4.2; 6.1; 8.1,A.5.1,Full,Proportionality must be justified against entity size and exposure (essential vs important entity)
+Art. 21(2)(a),Policies on risk analysis and information system security,6.1.2; 6.1.3; 8.2; 8.3,A.5.1,Full,-
+Art. 21(2)(b),Incident handling,-,A.5.24; A.5.25; A.5.26; A.5.27; A.5.28; A.6.8,Partial,Link incident classification to the NIS2 'significant incident' criteria and the Art. 23 reporting flow
+Art. 21(2)(c),Business continuity (backup management and disaster recovery) and crisis management,-,A.5.29; A.5.30; A.8.13; A.8.14,Partial,Crisis management roles and crisis communication are thinner in ISO 27001; consider ISO 22301 practices
+Art. 21(2)(d),Supply chain security including relationships with direct suppliers and service providers,-,A.5.19; A.5.20; A.5.21; A.5.22; A.5.23,Full,Take into account supplier-specific vulnerabilities and coordinated EU supply-chain risk assessments
+Art. 21(2)(e),Security in network and information system acquisition development and maintenance including vulnerability handling and disclosure,-,A.5.20; A.8.8; A.8.25; A.8.26; A.8.27; A.8.28; A.8.29; A.8.32,Partial,A coordinated vulnerability disclosure process (public contact point / policy) is not explicitly required by ISO 27001
+Art. 21(2)(f),Policies and procedures to assess the effectiveness of cybersecurity risk-management measures,9.1; 9.2; 9.3; 10.1,A.5.35; A.5.36,Full,-
+Art. 21(2)(g),Basic cyber hygiene practices and cybersecurity training,7.3,A.6.3; A.8.1; A.8.7; A.8.9; A.8.19,Full,-
+Art. 21(2)(h),Policies and procedures regarding the use of cryptography and where appropriate encryption,-,A.8.24,Full,-
+Art. 21(2)(i),Human resources security access control policies and asset management,-,A.5.9; A.5.10; A.5.15; A.5.18; A.6.1; A.6.2; A.6.5; A.8.2,Full,-
+Art. 21(2)(j),Multi-factor or continuous authentication; secured voice video and text communications; secured emergency communication systems,-,A.5.14; A.5.29; A.8.5,Partial,Secured emergency communication systems are not explicitly covered; define and test an out-of-band channel
+Art. 23(1)-(4),Report significant incidents to the CSIRT or competent authority: early warning within 24 h; incident notification within 72 h; final report within one month,-,A.5.24; A.5.26; A.5.31,Gap,Regulatory reporting timelines; templates; the national authority contact; criteria for 'significant'; informing service recipients when needed
+Art. 21 + national law,Registration and supervision as an essential or important entity,4.2; 4.3,A.5.31,Gap,Determine the entity category and register with the national authority under the transposition law

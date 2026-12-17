@@ -1,0 +1,73 @@
+# GRC consultant assistant
+
+A command-line assistant for day-to-day GRC work: ISO 27001 maturity reports, supplier assessments, and draft answers to customer security questionnaires. It brings my earlier portfolio projects together in one tool, with one folder per client.
+
+**Velmora Payments is a fictional company.** It is the only client published here. All evidence, scores and answers are invented and do not describe any real organisation.
+
+## What it does
+
+| Command | What you get |
+|---|---|
+| `py assistant.py maturity velmora` | ISO/IEC 27001:2022 maturity report (Markdown and HTML) from `assessment.csv`: score per domain, prioritised roadmap |
+| `py assistant.py supplier velmora` | Supplier tiering, third-party security assessment with a go/no-go decision, ISO 27005 risk register, PCI DSS service provider check |
+| `py assistant.py kb velmora` | Builds the client's knowledge base: one document per Annex A control with its evidence and the NIS2, DORA and SOC 2 requirements it answers |
+| `py assistant.py answer velmora customer_questionnaire.csv` | Draft answers to a customer security questionnaire, with flags for a human reviewer |
+| `py assistant.py ask velmora "Do you encrypt backups?"` | The controls and evidence that answer a question |
+| `py assistant.py new acme "Acme Ltd"` | A new private client workspace |
+
+Reports go to `workspaces/<client>/output/`. See [`workspaces/velmora/output`](workspaces/velmora/output) for the demo.
+
+## How client data is protected
+
+- **One folder per client.** Everything about a client lives in `workspaces/<client>/`.
+- **Only the fictional demo is published.** `.gitignore` excludes every workspace except `velmora`, so a real client folder cannot be pushed by mistake.
+- **Nothing leaves the machine.** Embeddings run locally (`BAAI/bge-base-en-v1.5`) and the vector store sits inside the client folder. No cloud API is called.
+- **Answers come from evidence only.** No language model writes the answers, so the assistant cannot claim a control the client does not have. It answers "Yes", "Partially" or "Not yet" from the recorded status and flags anything not fully implemented, close calls, and questions that ask for a number the evidence does not give.
+- **A human reviews before anything is sent.** Flagged answers are listed for review in every output.
+
+## Questionnaire accuracy
+
+Each test questionnaire records the correct control for every question, so the tool scores itself. Two of the three sets were written as held-out tests and not used to tune anything.
+
+| Question set | Correct control |
+|---|---|
+| Original 20 questions | 19/20 |
+| Held-out set 1 (15) | 12/15 |
+| Held-out set 2 (15, written last) | 14/15 |
+
+Since 17 Dec 2026 the ISO 27001 control names and SOC 2 criteria are described in my own words instead of the official titles (copyright). Scores before that change were 19/20, 14/15 and 13/15.
+
+The full history (control names, customer wording, overfitting check, model comparison) is in [grc-questionnaire-agent](https://github.com/Yahmedd/grc-questionnaire-agent).
+
+## Where the parts come from
+
+| Part | Earlier project |
+|---|---|
+| Maturity scoring and report | [iso27001-maturity-assessment-sample](https://github.com/Yahmedd/iso27001-maturity-assessment-sample) |
+| Supplier assessment, risk register, PCI DSS check | [third-party-security-assessment-sample](https://github.com/Yahmedd/third-party-security-assessment-sample) |
+| NIS2, DORA and SOC 2 to ISO 27001 mappings | [nis2-dora-iso27001-mapping](https://github.com/Yahmedd/nis2-dora-iso27001-mapping) |
+| Retrieval approach | [isms-rag-platform](https://github.com/Yahmedd/isms-rag-platform) |
+
+## Install
+
+```
+py -m venv .venv
+.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+`maturity` and `supplier` need only Python. The questionnaire commands download the embedding model (about 440 MB) on first use.
+
+## How I work
+
+[`methods/`](methods/README.md) holds my consultant methods in plain words: weekly vulnerability watch, incident procedure, tabletop exercise, secrets model choice, short policies, weekly management report. Each one becomes a module in a later phase.
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md): eight phases chosen from 2027 job requirements and EU deadlines (Cyber Resilience Act, AI Act, DORA, ISO/IEC 42001), and from what existing open-source GRC tools do not cover.
+
+Author: Ahmed Mejbri, Security Engineer (ISO 27001 GRC and infrastructure security).
+
+## How it was built
+
+Built with Claude Code as a coding assistant. The design, GRC method, test sets and evaluation are mine.

@@ -1,0 +1,164 @@
+"""Answer customer security questionnaires from a workspace's evidence.
+
+Pipeline (from the grc-questionnaire-agent project):
+  1. control set: NIS2, DORA and SOC 2 mappings turned around into one row per
+     ISO/IEC 27001:2022 Annex A control ("gather once, comply many");
+  2. knowledge base: one document per control with its name, the customer wording
+     for what it covers, and the workspace's status, evidence, owner and review date;
+  3. retrieval: local embeddings (no data leaves the machine) in a ChromaDB store
+     kept inside the workspace;
+  4. answers: drafted from recorded evidence only, with flags for a human reviewer.
+"""
+import csv
+import os
+import re
+import shutil
+from collections import defaultdict
+
+from .workspace import KNOWLEDGE
+
+MODEL = os.environ.get("KB_MODEL", "BAAI/bge-base-en-v1.5")
+FRAMEWORKS = {"nis2_to_iso27001.csv": ("NIS2", "nis2_ref"),
+              "dora_to_iso27001.csv": ("DORA", "dora_ref"),
+              "soc2_to_iso27001.csv": ("SOC 2", "tsc_ref")}
+VERDICT = {"Implemented": "Yes", "In progress": "Partially", "Missing": "Not yet"}
+CLOSE_CALL = 0.02
+ASKS_FOR_NUMBER = re.compile(r"\b(how often|how long|how quickly|how fast|how many|within what time|for how long)\b", re.I)
+HAS_NUMBER = re.compile(r"\d|\b(daily|weekly|monthly|quarterly|yearly|annual|every)\b", re.I)
+
+
+def _read(path):
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def _refs(cell):
+    return [r.strip() for r in (cell or "").split(";") if r.strip() and r.strip() != "-"]
+
+
+def control_set():
+    """Annex A control -> requirements it serves in each framework."""
+    controls = defaultdict(lambda: defaultdict(list))
+    for file_name, (fw, col) in FRAMEWORKS.items():
+        for row in _read(KNOWLEDGE / file_name):
+            for ctl in _refs(row["iso27001_annex_a"]):
+                controls[ctl][fw].append(row[col])
+    return controls
+
+
+def documents(ws):
+    """One knowledge-base document per control, with the workspace's evidence."""
+    titles = {r["annex_a_control"]: r["title"] for r in _read(KNOWLEDGE / "annex_a_titles.csv")}
+    topics = {r["annex_a_control"]: r["customers_ask_about"] for r in _read(KNOWLEDGE / "customer_topics.csv")}
+    evidence = {r["annex_a_control"]: r for r in _read(ws.dir / "evidence.csv")}
+    docs = {}
+    for ctl, fws in control_set().items():
+        e = evidence.get(ctl, {})
+        also = "; ".join(f"{fw}: {'; '.join(refs)}" for fw, refs in fws.items())
+        docs[ctl] = "\n".join([
+            f"Company: {ws.label}",
+            f"Control: ISO/IEC 27001:2022 {ctl} {titles.get(ctl, '')}",
+            f"Customers ask about: {topics.get(ctl, titles.get(ctl, ''))}",
+            f"Status: {e.get('status') or 'No evidence yet'}",
+            f"Evidence: {e.get('evidence') or 'none recorded'}",
+            f"Owner: {e.get('owner') or 'not assigned'}",
+            f"Last reviewed: {e.get('last_reviewed') or 'never'}",
+            f"Also answers: {also}",
+        ])
+    return docs
+
+
+def _collection(ws, rebuild):
+    import chromadb
+    from chromadb.config import Settings
+    from sentence_transformers import SentenceTransformer
+
+    db = ws.dir / "chroma_db" / MODEL.replace("/", "__")
+    if rebuild and db.exists():
+        shutil.rmtree(db)
+    model = SentenceTransformer(MODEL)
+    client = chromadb.PersistentClient(path=str(db), settings=Settings(anonymized_telemetry=False))
+    col = client.get_or_create_collection("controls", metadata={"hnsw:space": "cosine"})
+    return model, col
+
+
+def build(ws):
+    docs = documents(ws)
+    model, col = _collection(ws, rebuild=True)
+    ids = list(docs)
+    texts = [docs[i] for i in ids]
+    col.add(ids=ids, documents=texts, embeddings=model.encode(texts).tolist())
+    return f"Knowledge base for {ws.label}: {len(ids)} controls indexed with {MODEL}."
+
+
+def _parse(text):
+    return dict(line.partition(": ")[::2] for line in text.splitlines())
+
+
+def _draft(question, hits):
+    (best_text, best_score), runner = hits[0], hits[1] if len(hits) > 1 else None
+    best = _parse(best_text)
+    status = best.get("Status", "")
+    control = best.get("Control", "").replace("ISO/IEC 27001:2022 ", "")
+    flags = []
+    if status != "Implemented":
+        flags.append(f"control is {status.lower()}: confirm wording with the owner")
+    if ASKS_FOR_NUMBER.search(question) and not HAS_NUMBER.search(best.get("Evidence", "")):
+        flags.append("question asks for a time or frequency; the evidence gives none")
+    if runner and best_score - runner[1] < CLOSE_CALL and _parse(runner[0]).get("Status") != status:
+        flags.append("close call with " + _parse(runner[0]).get("Control", "").replace("ISO/IEC 27001:2022 ", ""))
+    verdict = VERDICT.get(status, "Unknown")
+    answer = (f"{verdict}. {best.get('Evidence', '')}. Control: {control}. "
+              f"Owner: {best.get('Owner', '')}; last reviewed {best.get('Last reviewed', 'never')}.")
+    return {"verdict": verdict, "answer": answer, "control": control, "score": f"{best_score:.2f}",
+            "needs_review": "yes" if flags else "no", "review_reason": "; ".join(flags)}
+
+
+def answer(ws, questionnaire_name):
+    path = ws.dir / "questionnaires" / questionnaire_name
+    if not path.exists():
+        raise SystemExit(f"No questionnaire {questionnaire_name} in workspace '{ws.slug}'.")
+    model, col = _collection(ws, rebuild=False)
+    if col.count() == 0:
+        build(ws)
+        model, col = _collection(ws, rebuild=False)
+    questions = _read(path)
+    res = col.query(query_embeddings=model.encode([q["question"] for q in questions]).tolist(), n_results=2)
+    rows = []
+    for q, docs, dists in zip(questions, res["documents"], res["distances"]):
+        hits = [(d, 1 - dist) for d, dist in zip(docs, dists)]
+        rows.append({"id": q["id"], "question": q["question"], **_draft(q["question"], hits)})
+
+    stem = path.stem.replace("questionnaire", "answers")
+    with open(ws.output / f"{stem}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    flagged = sum(r["needs_review"] == "yes" for r in rows)
+    md = [f"# {ws.label}: draft answers to {path.name}", "",
+          f"{len(rows)} questions; {len(rows) - flagged} ready, {flagged} flagged for human review.", "",
+          "| ID | Question | Draft answer | Control | Review |", "|---|---|---|---|---|"]
+    md += [f"| {r['id']} | {r['question']} | {r['answer']} | {r['control']} | "
+           f"{r['review_reason'] if r['needs_review'] == 'yes' else 'ready'} |" for r in rows]
+    (ws.output / f"{stem}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+    summary = f"{len(rows)} answers drafted: {len(rows) - flagged} ready, {flagged} flagged -> output/{stem}.md"
+    if "expected_control" in questions[0]:
+        right = sum(r["control"].split(" ")[0] in q["expected_control"].split("|") for q, r in zip(questions, rows))
+        summary += f"\nScore: {right}/{len(rows)} correct controls."
+    return summary
+
+
+def ask(ws, question, k=3):
+    """Free question: show the closest controls and their evidence."""
+    model, col = _collection(ws, rebuild=False)
+    if col.count() == 0:
+        build(ws)
+        model, col = _collection(ws, rebuild=False)
+    res = col.query(query_embeddings=model.encode([question]).tolist(), n_results=k)
+    out = []
+    for i, (doc, dist) in enumerate(zip(res["documents"][0], res["distances"][0]), 1):
+        d = _parse(doc)
+        out.append(f"{i}. {d.get('Control', '').replace('ISO/IEC 27001:2022 ', '')} "
+                   f"[{d.get('Status')}] (score {1 - dist:.2f})\n   {d.get('Evidence')}")
+    return "\n".join(out)

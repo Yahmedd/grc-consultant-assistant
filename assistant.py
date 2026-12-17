@@ -1,0 +1,64 @@
+"""GRC consultant assistant: one command line for day-to-day GRC work.
+
+  py assistant.py list                                   list client workspaces
+  py assistant.py new <slug> "Client name"               create a private client workspace
+  py assistant.py maturity <slug>                        ISO 27001 maturity report from assessment.csv
+  py assistant.py supplier <slug> [supplier]             third-party assessment, risk register, PCI check
+  py assistant.py kb <slug>                              (re)build the client's knowledge base
+  py assistant.py answer <slug> <questionnaire.csv>      draft answers to a customer questionnaire
+  py assistant.py ask <slug> "question"                  find the controls and evidence that answer a question
+
+Every client lives in workspaces/<slug>/. Only the fictional demo (velmora) is
+published; other workspaces are ignored by git and never leave this machine.
+"""
+import sys
+
+from grc_assistant import workspace
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        print(__doc__)
+        return
+    cmd, args = argv[0], argv[1:]
+
+    if cmd == "list":
+        for slug in workspace.list_workspaces():
+            ws = workspace.Workspace(slug)
+            print(f"{slug:15} {ws.label}")
+        return
+    if cmd == "new":
+        if len(args) < 2:
+            raise SystemExit('Usage: assistant.py new <slug> "Client name"')
+        print(f"Created private workspace: {workspace.create(args[0], args[1])}")
+        return
+
+    if not args:
+        raise SystemExit(f"Usage: assistant.py {cmd} <workspace> ...  (see: assistant.py help)")
+    ws = workspace.Workspace(args[0])
+
+    if cmd == "maturity":
+        from grc_assistant import maturity
+        print(maturity.run(ws))
+    elif cmd == "supplier":
+        from grc_assistant import supplier
+        print(supplier.run(ws, args[1] if len(args) > 1 else None))
+    elif cmd == "kb":
+        from grc_assistant import questionnaire
+        print(questionnaire.build(ws))
+    elif cmd == "answer":
+        from grc_assistant import questionnaire
+        if len(args) < 2:
+            raise SystemExit("Usage: assistant.py answer <workspace> <questionnaire.csv>")
+        print(questionnaire.answer(ws, args[1]))
+    elif cmd == "ask":
+        from grc_assistant import questionnaire
+        if len(args) < 2:
+            raise SystemExit('Usage: assistant.py ask <workspace> "question"')
+        print(questionnaire.ask(ws, " ".join(args[1:])))
+    else:
+        raise SystemExit(f"Unknown command '{cmd}'. See: assistant.py help")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

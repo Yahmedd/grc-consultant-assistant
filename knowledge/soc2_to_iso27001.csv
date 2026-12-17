@@ -1,0 +1,41 @@
+tsc_ref,category,criterion,iso27001_clauses,iso27001_annex_a,coverage,what_iso27001_does_not_cover
+CC1.1,Security - Control environment,Leadership sets and follows ethical standards,5.1,A.5.4; A.6.4,Partial,A formal code of conduct with periodic acknowledgement by staff is expected by SOC 2 auditors
+CC1.2,Security - Control environment,A board or committee oversees controls independently from management,5.1; 9.3,-,Partial,Oversight by a board or committee independent from management; ISO 27001 only requires top management involvement
+CC1.3,Security - Control environment,"Clear structure, reporting lines and responsibilities",5.3,A.5.2; A.5.3,Full,-
+CC1.4,Security - Control environment,"Hiring, training and keeping skilled staff",7.2,A.6.1; A.6.2; A.6.3,Full,-
+CC1.5,Security - Control environment,People are held accountable for their control duties,5.3,A.5.4; A.6.4,Full,-
+CC2.1,Security - Communication and information,"Good, reliable information is used to run controls",7.5; 9.1,-,Partial,Evidence that the information used by controls (reports; queries) is complete and accurate
+CC2.2,Security - Communication and information,Objectives and duties are explained to staff,7.3; 7.4,A.5.1; A.6.3; A.6.8,Full,-
+CC2.3,Security - Communication and information,"Communicating with customers, suppliers and other outside parties",7.4,A.5.5; A.5.6; A.5.14,Partial,Communicating system commitments and changes to customers; a published system description
+CC3.1,Security - Risk assessment,Clear objectives so risks can be identified,6.2,-,Full,-
+CC3.2,Security - Risk assessment,Finding and analysing risks to those objectives,6.1.2; 8.2,-,Full,-
+CC3.3,Security - Risk assessment,Considering fraud when assessing risks,-,-,Gap,An explicit fraud risk assessment (incentives; opportunities; management override)
+CC3.4,Security - Risk assessment,Spotting and assessing major changes,6.3; 8.1,-,Partial,Formal assessment of business and environment changes on internal control
+CC4.1,Security - Monitoring,Regularly checking that controls work,9.1; 9.2,A.5.35; A.5.36,Full,-
+CC4.2,Security - Monitoring,Reporting control weaknesses and fixing them,9.3; 10.2,-,Full,-
+CC5.1,Security - Control activities,Choosing controls that reduce the risks,6.1.3,-,Full,-
+CC5.2,Security - Control activities,Controls over IT systems,6.1.3,A.8 (technological controls),Full,-
+CC5.3,Security - Control activities,Controls put in place through policies and procedures,7.5,A.5.1; A.5.37,Full,-
+CC6.1,Security - Logical and physical access,Technical access protection for systems and data,-,A.5.15; A.8.2; A.8.3; A.8.5; A.8.24,Full,-
+CC6.2,Security - Logical and physical access,Creating and approving user accounts before access,-,A.5.16; A.5.18,Full,-
+CC6.3,Security - Logical and physical access,"Changing and removing access by role, with separation of duties",-,A.5.3; A.5.18; A.8.2,Full,-
+CC6.4,Security - Logical and physical access,Physical access limited to approved people,-,A.7.1; A.7.2; A.7.3; A.7.4,Full,-
+CC6.5,Security - Logical and physical access,Safe disposal of equipment and data,-,A.7.14; A.8.10,Full,-
+CC6.6,Security - Logical and physical access,Protection against attacks from outside,-,A.8.20; A.8.21; A.8.22; A.8.23,Full,-
+CC6.7,Security - Logical and physical access,"Controlling how data is sent, moved or taken out",-,A.5.14; A.7.10; A.8.24,Full,-
+CC6.8,Security - Logical and physical access,Stopping or detecting malicious or unapproved software,-,A.8.7; A.8.19,Full,-
+CC7.1,Security - System operations,Detecting configuration changes and new vulnerabilities,-,A.8.8; A.8.9,Full,-
+CC7.2,Security - System operations,Watching systems for unusual behaviour,-,A.8.15; A.8.16,Full,-
+CC7.3,Security - System operations,Analysing security events,-,A.5.25,Full,-
+CC7.4,Security - System operations,Handling security incidents,-,A.5.24; A.5.26; A.5.27; A.5.28,Full,-
+CC7.5,Security - System operations,Recovering after security incidents,-,A.5.26; A.5.29; A.8.13,Full,-
+CC8.1,Security - Change management,"Approving, testing and deploying changes in a controlled way",-,A.8.25; A.8.27; A.8.29; A.8.31; A.8.32,Full,-
+CC9.1,Security - Risk mitigation,Reducing the impact of business disruptions,-,A.5.29; A.5.30,Partial,Consideration of risk transfer such as cyber insurance
+CC9.2,Security - Risk mitigation,Managing risks from suppliers and partners,-,A.5.19; A.5.20; A.5.21; A.5.22,Full,-
+A1.1,Availability,Planning capacity to meet availability promises,-,A.8.6,Full,-
+A1.2,Availability,"Backups, recovery setup and protection of the environment",-,A.7.5; A.7.11; A.8.13; A.8.14,Full,-
+A1.3,Availability,Testing the recovery plan,-,A.5.30,Full,-
+C1.1,Confidentiality,Identifying and protecting confidential information,-,A.5.12; A.5.13; A.8.11,Full,-
+C1.2,Confidentiality,Disposing of confidential information safely,-,A.7.14; A.8.10,Full,-
+PI1.1-PI1.5,Processing integrity,"Data processed completely, correctly and on time",-,A.8.28; A.8.29,Gap,Data-quality controls on inputs processing and outputs (reconciliations; error handling); outside ISO 27001's scope
+P1-P8,Privacy,"Handling personal data: notice, consent, use, retention, access and quality",-,A.5.34,Partial,Most privacy criteria need a privacy programme (ISO/IEC 27701 or GDPR compliance work) on top of ISO 27001
