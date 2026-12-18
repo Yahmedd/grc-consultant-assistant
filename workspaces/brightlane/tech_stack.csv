@@ -1,0 +1,8 @@
+vendor,product,keywords,internet_facing,owner,notes
+Google,Google Cloud (Belgium region),Kubernetes Engine;GKE,yes,CTO,Fictional demo stack
+Google,Chrome,Chromium,no,CTO,Staff browser
+Apple,macOS,macOS;iOS;Safari;WebKit,no,CTO,Staff laptops and phones
+Linux,Linux Kernel,Kernel,yes,CTO,Containers on GKE
+GitLab,GitLab,GitLab,yes,CTO,Code and CI
+Cloudflare,Cloudflare,,yes,CTO,DNS and web front
+Python,Python,,no,CTO,Model serving

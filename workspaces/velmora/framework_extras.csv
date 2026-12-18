@@ -1,0 +1,19 @@
+framework,ref,status,evidence
+DORA,Art. 5,done,Board minutes approving the digital resilience strategy and ICT budget
+DORA,Art. 6,done,ICT risk framework reviewed after the March incident; internal audit report
+DORA,Art. 8,done,Map of critical functions and their ICT dependencies
+DORA,Art. 11,done,Recovery objectives per critical function; failover test report
+DORA,Art. 13-14,done,Crisis communication plan for clients and partners
+DORA,Art. 18,done,Incident classification grid using DORA criteria
+DORA,Art. 19,done,Reporting procedure with the supervisor's templates and 4h/24h/72h clocks
+DORA,Art. 28,done,Register of information in the supervisor's format
+DORA,Art. 30,done,Contract clause checklist and exit plans for critical providers
+GDPR,Art. 5(2) and 24,done,Legal basis per processing in the record of processing
+GDPR,Art. 28,done,Art. 28 clauses signed with processors; sub-processor list
+GDPR,Art. 30,done,"Record of processing, reviewed in 2026"
+GDPR,Art. 33,done,Breach notification procedure with the CNIL form
+GDPR,Art. 34,done,Template notice to affected people
+GDPR,Art. 37 to 39,done,DPO appointed and declared to the CNIL
+GDPR,Art. 17,done,Retention schedule and erasure request procedure
+SOC 2,CC1.1,done,Code of conduct acknowledged by all staff in 2026
+SOC 2,CC2.3,done,Published system description for customers

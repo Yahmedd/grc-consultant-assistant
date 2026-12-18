@@ -1,0 +1,165 @@
+{
+  "answers": {
+    "name": "Velmora Payments",
+    "country": "fr",
+    "eu_customers": "yes",
+    "sector": "payment",
+    "employees": "50_249",
+    "turnover": "10_50",
+    "languages": "French, English",
+    "report_lang": "en",
+    "personal_data": "yes",
+    "health_hosting": "no",
+    "card_data": "yes",
+    "digital_products": "no",
+    "ai": "use",
+    "fin_clients": "no",
+    "public_cloud": "no",
+    "oiv": "no",
+    "us_soc2": "yes",
+    "customer_iso": "yes",
+    "goal": "iso27001",
+    "target_date": "2027-06",
+    "driver": "Our partner bank requires ISO 27001 before renewing the contract",
+    "security_lead": "yes",
+    "certifications": "None",
+    "hosting": "AWS (Paris region), OVHcloud",
+    "incident": "no",
+    "key_suppliers": "Nimbus Hosting, Clarivo HR, Sendora"
+  },
+  "applies": [
+    {
+      "key": "gdpr",
+      "name": "GDPR",
+      "type": "law",
+      "why": {
+        "en": "You process personal data of people in the EU.",
+        "fr": "Vous traitez des données personnelles de personnes situées dans l'UE."
+      },
+      "regulator": "CNIL",
+      "when": "in force since May 2018",
+      "ring": "GDPR",
+      "check": false
+    },
+    {
+      "key": "dora",
+      "name": "DORA",
+      "type": "law",
+      "why": {
+        "en": "You are a regulated financial entity in the EU.",
+        "fr": "Vous êtes une entité financière régulée dans l'UE."
+      },
+      "regulator": "ACPR (and AMF for investment firms)",
+      "when": "applies since 17 January 2025",
+      "ring": "DORA",
+      "check": false
+    },
+    {
+      "key": "pci",
+      "name": "PCI DSS v4.0.1",
+      "type": "contract",
+      "why": {
+        "en": "You handle payment card data; card brands impose it through your acquirer.",
+        "fr": "Vous manipulez des données de cartes ; les réseaux de cartes l'imposent via votre acquéreur."
+      },
+      "regulator": "your acquiring bank",
+      "when": "all v4 requirements mandatory since 31 March 2025",
+      "ring": "",
+      "check": false
+    },
+    {
+      "key": "aiact",
+      "name": "AI Act",
+      "type": "law",
+      "why": {
+        "en": "You use AI in the EU; your role: deployer (AI literacy for staff, Art. 4). Run the AI module to classify each system.",
+        "fr": "Vous utilisez l'IA dans l'UE ; votre rôle : déployeur (maîtrise de l'IA par les équipes, art. 4). Lancez le module IA pour classer chaque système."
+      },
+      "regulator": "national market surveillance authority (to confirm)",
+      "when": "bans and AI literacy since Feb 2025; high-risk rules from Dec 2027",
+      "ring": "",
+      "check": false
+    },
+    {
+      "key": "iso27001",
+      "name": "ISO 27001",
+      "type": "contract",
+      "why": {
+        "en": "Customers ask for the certificate.",
+        "fr": "Des clients demandent le certificat."
+      },
+      "regulator": "accredited certification body",
+      "when": "",
+      "ring": "",
+      "check": false
+    },
+    {
+      "key": "soc2",
+      "name": "SOC 2",
+      "type": "contract",
+      "why": {
+        "en": "Customers ask for a SOC 2 report.",
+        "fr": "Des clients demandent un rapport SOC 2."
+      },
+      "regulator": "CPA firm (auditor)",
+      "when": "",
+      "ring": "SOC 2",
+      "check": false
+    }
+  ],
+  "not_applicable": [
+    {
+      "key": "nis2",
+      "name": "NIS2",
+      "type": "law",
+      "why": {
+        "en": "For financial entities DORA applies instead of NIS2 for ICT risk.",
+        "fr": "Pour les entités financières, DORA s'applique à la place de NIS2 pour le risque numérique."
+      },
+      "regulator": "",
+      "when": "",
+      "ring": "",
+      "check": false
+    },
+    {
+      "key": "cra",
+      "name": "Cyber Resilience Act",
+      "type": "law",
+      "why": {
+        "en": "You do not sell software or devices that customers run themselves.",
+        "fr": "Vous ne vendez pas de logiciels ou d'objets que les clients font fonctionner eux-mêmes."
+      },
+      "regulator": "",
+      "when": "",
+      "ring": "",
+      "check": false
+    }
+  ],
+  "regulators": [
+    "CNIL",
+    "ACPR (and AMF for investment firms)",
+    "your acquiring bank",
+    "national market surveillance authority (to confirm)",
+    "accredited certification body",
+    "CPA firm (auditor)"
+  ],
+  "open_questions": [],
+  "labels": {
+    "en": {
+      "country": "France",
+      "sector": "Payment or e-money institution",
+      "employees": "50 to 249",
+      "turnover": "10 to 50 M€",
+      "ai": "Staff use AI tools from vendors",
+      "goal": "ISO 27001 certification"
+    },
+    "fr": {
+      "country": "France",
+      "sector": "Établissement de paiement ou de monnaie électronique",
+      "employees": "50 à 249",
+      "turnover": "10 à 50 M€",
+      "ai": "Les équipes utilisent des outils d'IA du marché",
+      "goal": "Certification ISO 27001"
+    }
+  }
+}

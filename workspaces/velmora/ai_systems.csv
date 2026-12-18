@@ -1,0 +1,4 @@
+id,name,description,role,prohibited_practice,annex_i_product,annex_iii_area,art6_3_exception,profiles_people,interacts_with_people,generates_synthetic_content,emotion_or_biometric_categorisation,deepfake,gpai_model_provider,owner,notes
+AI-1,Fraud scoring,Vendor model scoring card payments for fraud before authorisation,deployer,none,none,none,none,no,no,no,no,no,no,Head of Risk,Fraud detection is excluded from the credit scoring high-risk case
+AI-2,Support assistant,Vendor chatbot answering merchant questions on the help centre,deployer,none,none,none,none,no,yes,yes,no,no,no,Head of Support,
+AI-3,Staff writing assistant,General-purpose AI assistant used by staff for emails and documents,deployer,none,none,none,none,no,no,yes,no,no,no,CTO,No client card data allowed in prompts

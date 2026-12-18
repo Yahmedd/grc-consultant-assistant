@@ -1,0 +1,8 @@
+type,date,reference,by,notes
+approval,2026-06-12,POL-01,CEO,Information security policy v1.2 approved by the management board (fictional demo)
+approval,2026-06-12,ISMS-01,CEO,Scope approved with the policy
+approval,2026-07-03,ISMS-04,CEO,Risk treatment plan approved
+training,2026-10-01,,Security Officer,Phishing and data handling session; 52 of 58 staff attended
+internal_audit,2026-11-20,IA-2026-01,External auditor (contracted),Full internal audit; 2 minor findings
+management_review,2026-12-05,MR-2026-02,CEO,Reviewed internal audit results and the risk register
+approval,2026-07-03,SOA,CEO,Statement of Applicability v1.0 approved

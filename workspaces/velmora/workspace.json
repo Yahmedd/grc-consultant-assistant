@@ -1,1 +1,12 @@
-{"name": "Velmora Payments", "fictional": true, "description": "Fictional 120-person payment fintech used as the public demo client."}
+{
+  "name": "Velmora Payments",
+  "fictional": true,
+  "description": "Fictional 120-person payment fintech used as the public demo client.",
+  "language": "en",
+  "authorised_domains": [
+    {
+      "domain": "example.com",
+      "ref": "Demo only: example.com is reserved for documentation (RFC 2606); a real client signs a written authorisation"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ OLD_STATUS = {"implemented": "implemented", "in progress": "in progress", "missi
 TO_QUESTIONNAIRE = {"evidenced": "Implemented", "implemented": "Implemented", "documented": "In progress",
                     "in progress": "In progress", "not started": "Missing", "n/a": "Not applicable"}
 FRAMEWORKS = {"NIS2": ("nis2_to_iso27001.csv", "nis2_ref"), "DORA": ("dora_to_iso27001.csv", "dora_ref"),
-              "SOC 2": ("soc2_to_iso27001.csv", "tsc_ref")}
+              "SOC 2": ("soc2_to_iso27001.csv", "tsc_ref"), "GDPR": ("gdpr_to_iso27001.csv", "gdpr_ref")}
 
 
 def _read(path):
@@ -96,25 +96,74 @@ def iso42001(ws):
     return out
 
 
-def coverage(iso_lines):
-    """NIS2, DORA and SOC 2 requirements scored through their mapped ISO 27001 controls."""
+PARTIAL_CAP = 50  # a partial mapping proves at most half: the rest is work ISO 27001 does not ask for
+
+
+def _extras(ws):
+    """Client file framework_extras.csv: framework,ref,status,evidence. 'done' lifts the cap on a partial or gap item."""
+    p = ws.dir / "framework_extras.csv" if ws else None
+    if not p or not p.exists():
+        return {}
+    return {(r["framework"].strip(), r["ref"].strip()): r for r in _read(p) if r.get("status", "").strip().lower() in ("done", "fait")}
+
+
+EXC_COLS = ["id", "control", "rule", "reason", "compensating", "owner", "approved_by", "approved_on", "expires", "status"]
+
+
+def exceptions(ws, asof=None):
+    """Accepted deviations from a rule: workspaces/<client>/exceptions.csv. Each has an owner, an approver and an end date.
+    State per line: expired, soon (within 30 days), active, closed."""
+    p = ws.dir / "exceptions.csv"
+    if not p.exists():
+        return []
+    ref = date.fromisoformat(asof) if isinstance(asof, str) else (asof or date.today())
+    out = []
+    for r in _read(p):
+        st = (r.get("status") or "active").strip().lower()
+        try:
+            exp = date.fromisoformat(r.get("expires", "").strip())
+        except ValueError:
+            exp = None
+        state = "closed" if st in ("closed", "clos") else "expired" if exp is None or exp < ref else \
+            "soon" if (exp - ref).days <= 30 else "active"
+        out.append({**{k: r.get(k, "") for k in EXC_COLS}, "state": state})
+    return out
+
+
+def coverage(iso_lines, ws=None):
+    """NIS2, DORA, SOC 2 and GDPR requirements scored through their mapped ISO 27001 controls.
+    The mapping type matters: Full = scored from the controls; Partial = capped at 50 % until the extra work
+    is recorded as done in framework_extras.csv; Gap = 0 until that work is done (then 100)."""
     score = {r["id"]: (r["score"] or 0) for r in iso_lines if r["status"] != "n/a"}
     known = {r["id"] for r in iso_lines}
+    extras = _extras(ws)
     result = {}
     for fw, (file_name, col) in FRAMEWORKS.items():
         items = []
         for row in _read(KNOWLEDGE / file_name):
+            rel = (row.get("coverage") or "Full").strip()
+            if rel.upper() == "N/A":  # applies to others (e.g. DORA Art. 31-44: critical providers, supervisors)
+                continue
+            rel = rel.capitalize()
             ctls = [c.strip() for c in row["iso27001_annex_a"].split(";") if c.strip() and c.strip() != "-"]
             ctls = [c for c in ctls if c in known]
-            if not ctls:
-                continue
-            s = sum(score.get(c, 0) for c in ctls) / len(ctls)
-            items.append({"ref": row[col], "controls": ctls, "score": round(s, 1)})
+            done = (fw, row[col].strip()) in extras
+            if rel == "Gap" or not ctls:
+                if rel != "Gap":
+                    continue
+                s = 100.0 if done else 0.0
+            else:
+                s = sum(score.get(c, 0) for c in ctls) / len(ctls)
+                if rel == "Partial" and not done:
+                    s = min(s, PARTIAL_CAP)
+            items.append({"ref": row[col], "controls": ctls, "score": round(s, 1), "relation": rel,
+                          "extra": row.get("what_iso27001_does_not_cover", ""), "extra_done": done})
         if items:
             result[fw] = {"pct": round(sum(i["score"] for i in items) / len(items), 1), "items": items,
                           "met": sum(i["score"] >= 75 for i in items),
                           "partial": sum(0 < i["score"] < 75 for i in items),
-                          "gap": sum(i["score"] == 0 for i in items)}
+                          "gap": sum(i["score"] == 0 for i in items),
+                          "capped": sum(i["relation"] == "Partial" and not i["extra_done"] for i in items)}
     return result
 
 
@@ -144,15 +193,18 @@ def suppliers(ws):
         score, tier = supplier.tier(s)
         slug = s["supplier"].lower().replace(" ", "-")
         risks = ws.dir / "suppliers" / "risks" / f"{slug}.csv"
-        levels, residual = Counter(), Counter()
+        levels, residual, items = Counter(), Counter(), []
         if risks.exists():
             for r in _read(risks):
                 levels[supplier.level(int(r["likelihood"]), int(r["impact"]))] += 1
                 residual[supplier.level(int(r["residual_likelihood"]), int(r["residual_impact"]))] += 1
+                items.append({"id": r["risk_id"], "scenario": r["scenario"].split(". ")[0].rstrip("."),
+                              "l": int(r["likelihood"]), "i": int(r["impact"]),
+                              "rl": int(r["residual_likelihood"]), "ri": int(r["residual_impact"])})
         out.append({"name": s["supplier"], "service": s["service"], "tier": tier, "score": score,
                     "owner": s.get("business_owner", ""), "status": s.get("status", ""),
                     "risks": sum(levels.values()), "high_risks": levels["Critical"] + levels["High"],
-                    "residual_high": residual["Critical"] + residual["High"]})
+                    "residual_high": residual["Critical"] + residual["High"], "risk_items": items})
     return out
 
 
@@ -199,9 +251,9 @@ def build(ws, start=None, lang="en"):
     aims = iso42001(ws)
     lines = (iso or []) + (aims or [])
     data = {"client": ws.name, "fictional": ws.fictional, "date": start.isoformat(), "lang": lang,
-            "iso27001": iso, "iso42001": aims, "coverage": coverage(iso) if iso else {},
+            "iso27001": iso, "iso42001": aims, "coverage": coverage(iso, ws) if iso else {},
             "ai": ai_systems(ws, lang), "suppliers": suppliers(ws), "questionnaires": questionnaires(ws),
-            "actions": actions(ws, lines, start, lang)}
+            "actions": actions(ws, lines, start, lang), "exceptions": exceptions(ws, start)}
     links = defaultdict(list)
     for fw, cov in data["coverage"].items():
         for item in cov["items"]:

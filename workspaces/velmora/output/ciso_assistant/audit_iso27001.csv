@@ -1,0 +1,74 @@
+ref_id,urn,compliance_result,requirement_progress,observations
+A.5.1,,compliant,done,Information Security Policy v1.2 approved by the management board; review date set for every June
+A.5.2,,compliant,done,Security RACI matrix v1.1 and appointment letter naming the Security Officer
+A.5.4,,compliant,done,Board minutes approving the security strategy and budget; management review minutes
+A.5.6,,compliant,done,Membership of a fintech threat-sharing group; quarterly threat briefing notes
+A.5.9,,compliant,done,Asset inventory (CMDB export) with owner and criticality for each asset
+A.5.12,,compliant,done,Information Classification Standard v1.0 (4 levels) and labelling guide
+A.5.14,,compliant,done,Information Transfer Procedure; TLS 1.2+ enforced on all customer-facing endpoints
+A.5.15,,compliant,done,Access Control Policy v1.1 (least privilege; role-based access)
+A.5.18,,compliant,done,Joiner-mover-leaver procedure; quarterly access review reports (last: Q3 2027)
+A.5.19,,compliant,done,Supplier Security Policy with tiering by critical or important function
+A.5.20,,compliant,done,Security addendum template (audit rights; breach notice within 24h; exit clauses) signed with all tier-1 suppliers
+A.5.21,,compliant,done,Cloud and SaaS supplier review checklist; SOC 2 reports reviewed for tier-1 suppliers
+A.5.22,,compliant,done,Supplier monitoring register with yearly reassessment dates
+A.5.23,,partially_compliant,in_progress,Cloud Use Standard approved; exit plan for the main cloud provider drafted but not yet tested
+A.5.24,,compliant,done,Incident Management Procedure v1.1 with roles and severity levels
+A.5.25,,compliant,done,Incident triage matrix; severity criteria aligned with DORA major-incident thresholds
+A.5.26,,compliant,done,Incident response playbooks (ransomware; account takeover; data leak)
+A.5.27,,compliant,done,Post-incident review template; lessons-learned log
+A.5.28,,partially_compliant,in_progress,Evidence collection guide written; forensic tooling not yet selected
+A.5.29,,compliant,done,Business Continuity Plan covering security during disruption
+A.5.30,,partially_compliant,in_progress,ICT continuity plan with RTO and RPO per service; first failover test planned for Q1 2028
+A.5.31,,compliant,done,Register of legal and regulatory requirements (DORA; GDPR; PSD2) reviewed by Legal
+A.5.35,,compliant,done,Internal audit report 2027 by an independent consultant
+A.5.36,,compliant,done,Monthly compliance checks against policies; results in management review
+A.6.1,,compliant,done,Background check procedure for new hires (proportionate to role)
+A.6.2,,compliant,done,Employment contract security clauses and confidentiality agreement
+A.6.3,,partially_compliant,in_progress,Awareness programme running; completion at 82% against a 95% target
+A.6.8,,compliant,done,Security event reporting channel (email alias and chat channel) announced to all staff
+A.8.2,,compliant,done,Privileged access register; admin accounts separate from daily accounts
+A.8.5,,compliant,done,MFA enforced through the identity provider for all staff and admin access
+A.8.7,,compliant,done,Endpoint protection deployed on all laptops; managed centrally
+A.8.8,,compliant,done,Vulnerability Management Procedure with fix deadlines by severity; weekly scan reports
+A.8.9,,compliant,done,Configuration baselines for servers and laptops; drift checks monthly
+A.8.13,,compliant,done,Backup Policy; daily encrypted backups; quarterly restore test reports
+A.8.14,,partially_compliant,in_progress,Second cloud region set up for the payment API; failover not yet tested
+A.8.15,,compliant,done,Central log platform; 12-month retention for security logs
+A.8.16,,compliant,done,Alert rules for suspicious logins and privilege changes; on-call rota
+A.8.19,,compliant,done,Software installation restricted to an approved catalogue on managed laptops
+A.8.20,,compliant,done,Network segmentation between production; staging and office networks
+A.8.24,,compliant,done,Cryptography Standard; data encrypted at rest (AES-256) and in transit (TLS 1.2+)
+A.8.25,,compliant,done,Secure Development Policy covering the whole development lifecycle
+A.8.27,,compliant,done,Architecture review checklist for new services
+A.8.28,,non_compliant,to_do,No secure coding standard yet; planned with the developer training in 2028
+A.8.29,,compliant,done,CI pipeline security gates (SAST; dependency scan; secret scan); yearly penetration test
+A.8.32,,compliant,done,Change Management Procedure; changes approved in the ticketing tool
+A.5.3,,compliant,done,Segregation of duties matrix; production deploys need a second approver
+A.5.5,,compliant,done,Contact list for authorities (national CSIRT; financial supervisor; data protection authority)
+A.5.7,,compliant,done,Threat intelligence process; monthly threat summary shared with IT and developers
+A.5.10,,compliant,done,Acceptable Use Policy signed by all staff at onboarding
+A.5.13,,compliant,done,Labelling rules in the classification guide; document templates carry the label
+A.5.16,,compliant,done,Identity lifecycle in the identity provider; one named account per person
+A.5.34,,compliant,done,Privacy notice; records of processing; DPIA for the payment API
+A.5.37,,compliant,done,Documented operating procedures for backups; deployments and on-call
+A.6.4,,compliant,done,Disciplinary process for security breaches in the staff handbook
+A.6.5,,compliant,done,Offboarding checklist covering access removal and return of equipment
+A.7.1,,compliant,done,Office badge access; data-centre perimeter inherited from the cloud provider (SOC 2 report reviewed)
+A.7.2,,compliant,done,Badge entry logs; visitor sign-in and escort rule
+A.7.3,,compliant,done,Server room removed; office holds no production systems
+A.7.4,,compliant,done,Office alarm and CCTV at entrances; cloud data-centre monitoring inherited from the provider
+A.7.5,,compliant,done,Cloud provider multi-zone hosting for environmental threats (provider SOC 2 report)
+A.7.10,,compliant,done,Storage Media Procedure; USB storage blocked on managed laptops
+A.7.11,,compliant,done,Office UPS for network equipment; supporting utilities in data centres inherited from the provider
+A.7.14,,compliant,done,Device wipe procedure and disposal certificates from the recycling supplier
+A.8.1,,compliant,done,Laptop management: disk encryption; screen lock and remote wipe enforced
+A.8.3,,compliant,done,Access to customer data limited by role in the payment platform; access logged
+A.8.6,,compliant,done,Capacity monitoring dashboards with alerts on CPU; memory and storage
+A.8.10,,compliant,done,Data retention schedule; automated deletion of expired transaction data
+A.8.11,,partially_compliant,in_progress,Masking of customer data in the staging environment covers 2 of 3 databases
+A.8.21,,compliant,done,Network service security: managed firewall rules reviewed quarterly
+A.8.22,,compliant,done,Network segmentation (see A.8.20); separate VPC per environment
+A.8.23,,compliant,done,DNS filtering on managed laptops; malicious category blocking
+A.8.26,,compliant,done,Security requirements checklist in every new feature ticket
+A.8.31,,compliant,done,Separate development; staging and production environments with separate accounts

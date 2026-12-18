@@ -1,0 +1,13 @@
+ref_id,name,description,type,security_objectives
+AS-01,Customer data,,PR,"confidentiality: 3,integrity: 3,availability: 2"
+AS-02,Staff and HR data,,PR,"confidentiality: 3,integrity: 2,availability: 1"
+AS-03,Card data,PCI DSS,PR,"confidentiality: 3,integrity: 3,availability: 2"
+AS-04,Hosting: AWS (Paris region),,SP,"confidentiality: 3,integrity: 3,availability: 3"
+AS-05,Hosting: OVHcloud,,SP,"confidentiality: 3,integrity: 3,availability: 3"
+AS-06,Email and collaboration tools,,SP,"confidentiality: 2,integrity: 2,availability: 2"
+AS-07,Laptops and phones,,SP,"confidentiality: 2,integrity: 1,availability: 1"
+AS-08,AI tools in use,,SP,"confidentiality: 2,integrity: 2,availability: 1"
+AS-09,Nimbus Hosting,,SP,"confidentiality: 2,integrity: 2,availability: 2"
+AS-10,Clarivo HR,,SP,"confidentiality: 2,integrity: 2,availability: 2"
+AS-11,Sendora,,SP,"confidentiality: 2,integrity: 2,availability: 2"
+AS-12,Staff and their know-how,,PR,"confidentiality: 2,integrity: 1,availability: 2"

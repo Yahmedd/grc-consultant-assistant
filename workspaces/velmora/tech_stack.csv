@@ -1,0 +1,11 @@
+vendor,product,keywords,internet_facing,owner,notes
+Fortinet,FortiGate VPN,FortiOS;FortiGate;FortiProxy,yes,IT Lead,Fictional demo stack
+Microsoft,Windows 11,Windows,no,IT Lead,Staff laptops
+Microsoft,Microsoft 365 apps,Office;Outlook;Teams,no,IT Lead,Exchange Online and SharePoint are patched by Microsoft (SaaS)
+Microsoft,Edge,Chromium,no,IT Lead,
+Google,Chrome,Chromium,no,IT Lead,
+Apple,iOS,iOS;iPadOS;macOS,no,IT Lead,Company phones
+Atlassian,Confluence,Confluence;Jira,yes,CTO,
+VMware,ESXi,ESXi;vCenter;vSphere,no,CTO,On-premise payment lab
+Amazon,AWS,AWS,yes,CTO,Paris region
+OVHcloud,OVHcloud,OVH,yes,CTO,

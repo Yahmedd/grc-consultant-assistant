@@ -1,0 +1,8 @@
+id,key,name,type,owner,confidentiality,integrity,availability,notes
+AS-01,customer,Customer data,Information,CEO (acting security lead),3,3,2,
+AS-02,hr,Staff and HR data,Information,CEO (acting security lead),3,2,1,
+AS-03,hosting,Hosting: Google Cloud (Belgium region),System,CEO (acting security lead),3,3,3,
+AS-04,email,Email and collaboration tools,System,CEO (acting security lead),2,2,2,
+AS-05,devices,Laptops and phones,Device,CEO (acting security lead),2,1,1,
+AS-06,ai,AI tools in use,System,CEO (acting security lead),2,2,1,
+AS-07,staff,Staff and their know-how,People,CEO (acting security lead),2,1,2,

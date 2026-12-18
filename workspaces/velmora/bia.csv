@@ -1,0 +1,8 @@
+id,activity,owner,mtpd_hours,rto_hours,rpo_hours,impact_financial,impact_customers,impact_legal,impact_reputation,dependencies,workaround,min_staff,confirmed
+PAY,Payment processing,Head of Payments,4,2,0.25,4,4,4,4,AS-01;AS-03;AS-04;AS-05;AS-12;AS-09,Route payments through the backup path; queue and replay what could not be processed,2 payment operators + 1 engineer on call,yes
+FRD,Fraud monitoring,Head of Risk,4,2,1,3,3,4,3,AS-01;AS-04;AS-05;AS-08,Manual review of high-value payments and lower transaction limits until the tool is back,1 fraud analyst,yes
+SET,Settlement and reconciliation,CFO,24,12,1,4,3,4,2,AS-01;AS-04;AS-05,Reconcile from bank statements the next morning,,yes
+SUP,Customer support,Head of Customer Care,24,12,24,2,3,1,3,AS-06;AS-07;AS-12;AS-11,"Phone line, status page and prepared email replies",,yes
+KYC,Customer onboarding (KYC),Head of Compliance,72,36,24,2,2,3,1,AS-01;AS-04;AS-05,Pause new sign-ups and keep a waiting list,,no
+REG,Regulatory reporting,Head of Compliance,72,36,24,1,1,4,2,AS-01;AS-06;AS-12,Prepare the reports by hand from data exports,,yes
+HR,Payroll and HR,HR Manager,120,60,24,1,1,2,1,AS-02;AS-12;AS-10,Repeat last month's payroll and correct it the month after,,no

@@ -1,0 +1,17 @@
+gdpr_ref,requirement,iso27001_clauses,iso27001_annex_a,coverage,what_iso27001_does_not_cover
+Art. 5(1)(f),Personal data is kept secure: confidentiality integrity and availability,6.1; 8.1,A.5.34; A.8.24; A.8.13,Partial,The other data protection principles (lawfulness fairness purpose limitation minimisation accuracy storage limitation)
+Art. 5(2) and 24,The controller can show it complies (accountability) with policies and records,5.2; 7.5,A.5.1; A.5.31; A.5.34,Partial,Legal basis per processing and data protection policy content
+Art. 25,Data protection by design and by default in new systems and changes,6.1; 8.1,A.5.8; A.8.25; A.8.27; A.8.11,Partial,Privacy defaults and minimisation choices in product design
+Art. 28,Processors are chosen for their guarantees and bound by a contract with the Art. 28 clauses,8.1,A.5.19; A.5.20; A.5.21; A.5.22,Partial,The exact Art. 28(3) contract clauses and sub-processor approval
+Art. 30,Record of processing activities kept up to date,7.5,A.5.9; A.5.12; A.5.34,Partial,The record itself: purposes legal bases categories recipients transfers and retention
+Art. 32(1)(a),Pseudonymisation and encryption of personal data where appropriate,6.1,A.8.24; A.8.11,Full,
+Art. 32(1)(b),Ongoing confidentiality integrity availability and resilience of systems,6.1; 8.1,A.5.15; A.8.2; A.8.5; A.8.20,Full,
+Art. 32(1)(c),Ability to restore access to personal data in time after an incident,8.1,A.8.13; A.5.30; A.8.14,Full,
+Art. 32(1)(d),Regular testing and evaluation of the security measures,9.1; 9.2,A.8.8; A.8.29; A.5.35,Full,
+Art. 32(4),Staff with access to personal data act only on instructions and are trained,7.2; 7.3,A.6.1; A.6.2; A.6.3; A.5.10,Partial,Confidentiality commitments specific to personal data
+Art. 33,Personal data breach notified to the authority within 72 hours,8.1,A.5.24; A.5.25; A.5.26; A.6.8,Partial,The 72-hour legal clock and the notification form of the data protection authority
+Art. 34,People told without undue delay when a breach puts them at high risk,8.1,A.5.26; A.5.5,Partial,Deciding high risk to people and writing the notice to them
+Art. 35,Impact assessment (DPIA) before high-risk processing,6.1; 8.2,A.5.34; A.5.8,Partial,The DPIA method itself and consulting the authority when residual risk stays high
+Art. 37 to 39,Data protection officer named where required and involved,5.3,A.5.2; A.5.34,Partial,Whether a DPO is mandatory and the DPO's independence
+Art. 44 to 49,Transfers outside the EU only with a valid tool (adequacy or standard clauses),8.1,A.5.14; A.5.23; A.5.34,Partial,Transfer impact assessment and the transfer tool
+Art. 17,Personal data deleted when no longer needed or on request,8.1,A.8.10; A.5.33,Partial,Retention periods per purpose and handling of erasure requests

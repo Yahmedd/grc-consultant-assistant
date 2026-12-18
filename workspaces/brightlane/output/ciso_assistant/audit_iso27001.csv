@@ -1,0 +1,119 @@
+ref_id,urn,compliance_result,requirement_progress,observations
+4.1,,partially_compliant,in_progress,Context note in the security policy draft
+4.2,,partially_compliant,in_progress,Two client contracts with security clauses
+4.3,,partially_compliant,in_progress,"Scope discussed, not written"
+4.4,,non_compliant,to_do,
+5.1,,partially_compliant,in_review,"En place, preuve à fournir. CEO funds security work; weekly point"
+5.2,,partially_compliant,in_progress,"Policy v0.9 written, not approved"
+5.3,,partially_compliant,in_progress,RACI draft
+6.1.1,,non_compliant,to_do,
+6.1.2,,non_compliant,to_do,
+6.1.3,,non_compliant,to_do,
+6.2,,non_compliant,to_do,
+6.3,,non_compliant,to_do,
+7.1,,non_compliant,to_do,
+7.2,,partially_compliant,in_progress,CVs only
+7.3,,non_compliant,to_do,
+7.4,,non_compliant,to_do,
+7.5,,partially_compliant,in_progress,"Shared drive, no version rule"
+8.1,,non_compliant,to_do,
+8.2,,non_compliant,to_do,
+8.3,,non_compliant,to_do,
+9.1,,non_compliant,to_do,
+9.2,,non_compliant,to_do,
+9.3,,non_compliant,to_do,
+10.1,,non_compliant,to_do,
+10.2,,non_compliant,to_do,
+A.5.1,,partially_compliant,in_progress,
+A.5.2,,non_compliant,to_do,
+A.5.3,,partially_compliant,in_progress,
+A.5.4,,non_compliant,to_do,
+A.5.5,,non_compliant,to_do,
+A.5.6,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.5.7,,non_compliant,to_do,
+A.5.8,,partially_compliant,in_progress,
+A.5.9,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.5.10,,non_compliant,to_do,
+A.5.11,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.5.12,,non_compliant,to_do,
+A.5.13,,non_compliant,to_do,
+A.5.14,,non_compliant,to_do,
+A.5.15,,partially_compliant,in_review,"En place, preuve à fournir. Access by role in Google Workspace and AWS IAM"
+A.5.16,,partially_compliant,in_progress,
+A.5.17,,partially_compliant,in_review,"En place, preuve à fournir. Password manager for all staff"
+A.5.18,,partially_compliant,in_progress,
+A.5.19,,non_compliant,to_do,
+A.5.20,,non_compliant,to_do,
+A.5.21,,non_compliant,to_do,
+A.5.22,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.5.23,,partially_compliant,in_progress,
+A.5.24,,non_compliant,to_do,
+A.5.25,,non_compliant,to_do,
+A.5.26,,partially_compliant,in_progress,Slack channel #incidents
+A.5.27,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.5.28,,non_compliant,to_do,
+A.5.29,,non_compliant,to_do,
+A.5.30,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.5.31,,non_compliant,to_do,
+A.5.32,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.5.33,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.5.34,,partially_compliant,in_progress,
+A.5.35,,non_compliant,to_do,
+A.5.36,,non_compliant,to_do,
+A.5.37,,non_compliant,to_do,
+A.6.1,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.6.2,,non_compliant,to_do,
+A.6.3,,partially_compliant,in_progress,
+A.6.4,,partially_compliant,in_progress,
+A.6.5,,non_compliant,to_do,
+A.6.6,,compliant,done,NDA in every employment contract
+A.6.7,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.6.8,,non_compliant,to_do,
+A.7.1,,not_applicable,done,"Fully remote team, no office"
+A.7.2,,not_applicable,done,"Fully remote team, no office"
+A.7.3,,not_applicable,done,"Fully remote team, no office"
+A.7.4,,not_applicable,done,"Fully remote team, no office"
+A.7.5,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.7.6,,not_applicable,done,No secure areas
+A.7.7,,partially_compliant,in_progress,
+A.7.8,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.7.9,,non_compliant,to_do,
+A.7.10,,non_compliant,to_do,
+A.7.11,,not_applicable,done,"Hosted on AWS, no own premises"
+A.7.12,,not_applicable,done,"Hosted on AWS, no own premises"
+A.7.13,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.7.14,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.8.1,,non_compliant,to_do,
+A.8.2,,partially_compliant,in_progress,
+A.8.3,,non_compliant,to_do,
+A.8.4,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.8.5,,compliant,done,MFA enforced: admin console screenshot 2027-01-10
+A.8.6,,non_compliant,to_do,
+A.8.7,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.8.8,,partially_compliant,in_progress,Dependabot on; no patch deadlines
+A.8.9,,partially_compliant,in_progress,Terraform for all infra
+A.8.10,,non_compliant,to_do,
+A.8.11,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.8.12,,non_compliant,to_do,
+A.8.13,,compliant,done,Daily snapshots; restore test report 2026-12
+A.8.14,,partially_compliant,in_progress,
+A.8.15,,partially_compliant,in_review,"En place, preuve à fournir. CloudWatch logs, 30 days"
+A.8.16,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.8.17,,partially_compliant,in_progress,
+A.8.18,,partially_compliant,in_progress,
+A.8.19,,partially_compliant,in_progress,
+A.8.20,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.8.21,,partially_compliant,in_progress,
+A.8.22,,partially_compliant,in_progress,
+A.8.23,,partially_compliant,in_progress,
+A.8.24,,partially_compliant,in_review,"En place, preuve à fournir. TLS everywhere; encrypted disks"
+A.8.25,,partially_compliant,in_progress,Code review on every merge
+A.8.26,,non_compliant,to_do,
+A.8.27,,non_compliant,to_do,
+A.8.28,,non_compliant,to_do,
+A.8.29,,non_compliant,to_do,
+A.8.30,,not_applicable,done,
+A.8.31,,partially_compliant,in_review,"En place, preuve à fournir. "
+A.8.32,,partially_compliant,in_review,"En place, preuve à fournir. Pull requests + CI"
+A.8.33,,partially_compliant,in_progress,
+A.8.34,,partially_compliant,in_review,"En place, preuve à fournir. "

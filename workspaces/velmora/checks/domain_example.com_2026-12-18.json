@@ -1,0 +1,77 @@
+{
+  "domain": "example.com",
+  "date": "2026-12-18",
+  "authorisation": "Demo only: example.com is reserved for documentation (RFC 2606); a real client signs a written authorisation",
+  "results": [
+    {
+      "check": "spf",
+      "result": "pass",
+      "found": "v=spf1 -all",
+      "advice": "ok",
+      "controls": [
+        "A.5.14",
+        "A.8.20"
+      ]
+    },
+    {
+      "check": "dmarc",
+      "result": "pass",
+      "found": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+      "advice": "ok",
+      "controls": [
+        "A.5.14",
+        "A.8.20"
+      ]
+    },
+    {
+      "check": "dkim",
+      "result": "info",
+      "found": "",
+      "advice": "dkim_unknown",
+      "controls": [
+        "A.5.14",
+        "A.8.24"
+      ]
+    },
+    {
+      "check": "mtasts",
+      "result": "info",
+      "found": "",
+      "advice": "no_mtasts",
+      "controls": [
+        "A.5.14",
+        "A.8.24"
+      ]
+    },
+    {
+      "check": "tls",
+      "result": "pass",
+      "found": "TLSv1.3",
+      "advice": "ok",
+      "controls": [
+        "A.8.24",
+        "A.8.20"
+      ]
+    },
+    {
+      "check": "cert",
+      "result": "pass",
+      "found": "SSL Corporation, expires 2027-02-22 (66 d)",
+      "advice": "ok",
+      "controls": [
+        "A.8.24",
+        "A.8.9"
+      ]
+    },
+    {
+      "check": "securitytxt",
+      "result": "info",
+      "found": "",
+      "advice": "no_securitytxt",
+      "controls": [
+        "A.5.5",
+        "A.8.8"
+      ]
+    }
+  ]
+}

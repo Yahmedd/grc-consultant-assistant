@@ -24,51 +24,51 @@ ISO 27001,9.2,Internal audit,not started,,,,gap.csv
 ISO 27001,9.3,Management review,not started,,,,gap.csv
 ISO 27001,10.1,Continual improvement,not started,,,,gap.csv
 ISO 27001,10.2,Handle nonconformities and corrective actions,not started,,,,gap.csv
-ISO 27001,A.5.1,Written security policies approved and shared with staff,in progress,,,NIS2 Art. 20(1); NIS2 Art. 21(1); NIS2 Art. 21(2)(a); DORA Art. 5; DORA Art. 6; SOC 2 CC2.2; SOC 2 CC5.3,gap.csv
-ISO 27001,A.5.2,Who is responsible for what in security,not started,,,NIS2 Art. 20(1); DORA Art. 5; SOC 2 CC1.3,gap.csv
+ISO 27001,A.5.1,Written security policies approved and shared with staff,in progress,,,NIS2 Art. 20(1); NIS2 Art. 21(1); NIS2 Art. 21(2)(a); DORA Art. 5; DORA Art. 6; SOC 2 CC2.2; SOC 2 CC5.3; GDPR Art. 5(2) and 24,gap.csv
+ISO 27001,A.5.2,Who is responsible for what in security,not started,,,NIS2 Art. 20(1); DORA Art. 5; SOC 2 CC1.3; GDPR Art. 37 to 39,gap.csv
 ISO 27001,A.5.3,No single person controls a sensitive task end to end,documented,,,SOC 2 CC1.3; SOC 2 CC6.3,gap.csv
 ISO 27001,A.5.4,Managers make sure staff follow the security rules,not started,,,NIS2 Art. 20(1); DORA Art. 5; SOC 2 CC1.1; SOC 2 CC1.5,gap.csv
-ISO 27001,A.5.5,"Known contacts at regulators and authorities (police, data protection, CERT)",not started,,,SOC 2 CC2.3,gap.csv
+ISO 27001,A.5.5,"Known contacts at regulators and authorities (police, data protection, CERT)",not started,,,SOC 2 CC2.3; GDPR Art. 34,gap.csv
 ISO 27001,A.5.6,Staying in touch with security communities and forums,implemented,,,DORA Art. 45; SOC 2 CC2.3,gap.csv
 ISO 27001,A.5.7,Collecting and using information about current threats,not started,,,DORA Art. 45,gap.csv
-ISO 27001,A.5.8,Security built into project management,in progress,,,,gap.csv
-ISO 27001,A.5.9,"List of assets (data, systems, devices) with an owner for each",implemented,,,NIS2 Art. 21(2)(i); DORA Art. 8,gap.csv
-ISO 27001,A.5.10,Rules on how staff may use company data and equipment,not started,,,NIS2 Art. 21(2)(i),gap.csv
+ISO 27001,A.5.8,Security built into project management,in progress,,,GDPR Art. 25; GDPR Art. 35,gap.csv
+ISO 27001,A.5.9,"List of assets (data, systems, devices) with an owner for each",implemented,,,NIS2 Art. 21(2)(i); DORA Art. 8; GDPR Art. 30,gap.csv
+ISO 27001,A.5.10,Rules on how staff may use company data and equipment,not started,,,NIS2 Art. 21(2)(i); GDPR Art. 32(4),gap.csv
 ISO 27001,A.5.11,Getting company assets back when people leave,implemented,,,,gap.csv
-ISO 27001,A.5.12,Sorting data by sensitivity level,not started,,,DORA Art. 8; SOC 2 C1.1,gap.csv
+ISO 27001,A.5.12,Sorting data by sensitivity level,not started,,,DORA Art. 8; SOC 2 C1.1; GDPR Art. 30,gap.csv
 ISO 27001,A.5.13,Marking documents and data with their sensitivity level,not started,,,SOC 2 C1.1,gap.csv
-ISO 27001,A.5.14,Rules for sending or sharing data inside and outside the company,not started,,,NIS2 Art. 21(2)(j); SOC 2 CC2.3; SOC 2 CC6.7,gap.csv
-ISO 27001,A.5.15,"Rules for who can access what, based on need",implemented,Access by role in Google Workspace and AWS IAM,CTO,NIS2 Art. 21(2)(i); DORA Art. 9; SOC 2 CC6.1,gap.csv
+ISO 27001,A.5.14,Rules for sending or sharing data inside and outside the company,not started,,,NIS2 Art. 21(2)(j); SOC 2 CC2.3; SOC 2 CC6.7; GDPR Art. 44 to 49,gap.csv
+ISO 27001,A.5.15,"Rules for who can access what, based on need",implemented,Access by role in Google Workspace and AWS IAM,CTO,NIS2 Art. 21(2)(i); DORA Art. 9; SOC 2 CC6.1; GDPR Art. 32(1)(b),gap.csv
 ISO 27001,A.5.16,Managing user identities from creation to removal,documented,,,SOC 2 CC6.2,gap.csv
 ISO 27001,A.5.17,"Protecting login secrets (passwords, keys, tokens)",implemented,Password manager for all staff,CTO,,gap.csv
 ISO 27001,A.5.18,"Granting, reviewing and removing access rights",documented,,,NIS2 Art. 21(2)(i); SOC 2 CC6.2; SOC 2 CC6.3,gap.csv
-ISO 27001,A.5.19,Managing security risks from suppliers,not started,,,NIS2 Art. 21(2)(d); DORA Art. 28; SOC 2 CC9.2,gap.csv
-ISO 27001,A.5.20,Security clauses in supplier contracts,not started,,,NIS2 Art. 21(2)(d); NIS2 Art. 21(2)(e); DORA Art. 28; DORA Art. 30; SOC 2 CC9.2,gap.csv
-ISO 27001,A.5.21,Security of the hardware and software supply chain,not started,,,NIS2 Art. 21(2)(d); DORA Art. 28; SOC 2 CC9.2,gap.csv
-ISO 27001,A.5.22,Checking suppliers over time and handling changes to their service,implemented,,,NIS2 Art. 21(2)(d); DORA Art. 28; SOC 2 CC9.2,gap.csv
-ISO 27001,A.5.23,Security of cloud services used by the company,documented,,,NIS2 Art. 21(2)(d); DORA Art. 28; DORA Art. 30,gap.csv
-ISO 27001,A.5.24,"Getting ready to handle security incidents (plan, roles)",not started,,,NIS2 Art. 21(2)(b); NIS2 Art. 23(1)-(4); DORA Art. 17; DORA Art. 19; SOC 2 CC7.4,gap.csv
-ISO 27001,A.5.25,Deciding whether a security event is an incident,not started,,,NIS2 Art. 21(2)(b); DORA Art. 17; DORA Art. 18; SOC 2 CC7.3,gap.csv
-ISO 27001,A.5.26,Responding to security incidents,in progress,Slack channel #incidents,CTO,NIS2 Art. 21(2)(b); NIS2 Art. 23(1)-(4); DORA Art. 17; DORA Art. 19; SOC 2 CC7.4; SOC 2 CC7.5,gap.csv
+ISO 27001,A.5.19,Managing security risks from suppliers,not started,,,NIS2 Art. 21(2)(d); DORA Art. 28; SOC 2 CC9.2; GDPR Art. 28,gap.csv
+ISO 27001,A.5.20,Security clauses in supplier contracts,not started,,,NIS2 Art. 21(2)(d); NIS2 Art. 21(2)(e); DORA Art. 28; DORA Art. 30; SOC 2 CC9.2; GDPR Art. 28,gap.csv
+ISO 27001,A.5.21,Security of the hardware and software supply chain,not started,,,NIS2 Art. 21(2)(d); DORA Art. 28; SOC 2 CC9.2; GDPR Art. 28,gap.csv
+ISO 27001,A.5.22,Checking suppliers over time and handling changes to their service,implemented,,,NIS2 Art. 21(2)(d); DORA Art. 28; SOC 2 CC9.2; GDPR Art. 28,gap.csv
+ISO 27001,A.5.23,Security of cloud services used by the company,documented,,,NIS2 Art. 21(2)(d); DORA Art. 28; DORA Art. 30; GDPR Art. 44 to 49,gap.csv
+ISO 27001,A.5.24,"Getting ready to handle security incidents (plan, roles)",not started,,,NIS2 Art. 21(2)(b); NIS2 Art. 23(1)-(4); DORA Art. 17; DORA Art. 19; SOC 2 CC7.4; GDPR Art. 33,gap.csv
+ISO 27001,A.5.25,Deciding whether a security event is an incident,not started,,,NIS2 Art. 21(2)(b); DORA Art. 17; DORA Art. 18; SOC 2 CC7.3; GDPR Art. 33,gap.csv
+ISO 27001,A.5.26,Responding to security incidents,in progress,Slack channel #incidents,CTO,NIS2 Art. 21(2)(b); NIS2 Art. 23(1)-(4); DORA Art. 17; DORA Art. 19; SOC 2 CC7.4; SOC 2 CC7.5; GDPR Art. 33; GDPR Art. 34,gap.csv
 ISO 27001,A.5.27,Lessons learned after incidents,implemented,,,NIS2 Art. 21(2)(b); DORA Art. 13-14; DORA Art. 17; SOC 2 CC7.4,gap.csv
 ISO 27001,A.5.28,Keeping evidence after an incident,not started,,,NIS2 Art. 21(2)(b); DORA Art. 17; SOC 2 CC7.4,gap.csv
 ISO 27001,A.5.29,Keeping security in place during a crisis or outage,not started,,,NIS2 Art. 21(2)(c); NIS2 Art. 21(2)(j); DORA Art. 11; DORA Art. 13-14; SOC 2 CC7.5; SOC 2 CC9.1,gap.csv
-ISO 27001,A.5.30,IT ready to keep the business running after a disruption,implemented,,,NIS2 Art. 21(2)(c); DORA Art. 11; SOC 2 CC9.1; SOC 2 A1.3,gap.csv
-ISO 27001,A.5.31,"Knowing the laws, regulations and contract terms that apply",not started,,,NIS2 Art. 23(1)-(4); NIS2 Art. 21 + national law; DORA Art. 19,gap.csv
+ISO 27001,A.5.30,IT ready to keep the business running after a disruption,implemented,,,NIS2 Art. 21(2)(c); DORA Art. 11; SOC 2 CC9.1; SOC 2 A1.3; GDPR Art. 32(1)(c),gap.csv
+ISO 27001,A.5.31,"Knowing the laws, regulations and contract terms that apply",not started,,,NIS2 Art. 23(1)-(4); NIS2 Art. 21 + national law; DORA Art. 19; GDPR Art. 5(2) and 24,gap.csv
 ISO 27001,A.5.32,Respecting software licences and intellectual property,implemented,,,,gap.csv
-ISO 27001,A.5.33,"Protecting records (integrity, retention, deletion)",implemented,,,,gap.csv
-ISO 27001,A.5.34,Protecting personal data and privacy (GDPR),documented,,,SOC 2 P1-P8,gap.csv
-ISO 27001,A.5.35,Independent review or audit of security,not started,,,NIS2 Art. 21(2)(f); DORA Art. 24-25; SOC 2 CC4.1,gap.csv
+ISO 27001,A.5.33,"Protecting records (integrity, retention, deletion)",implemented,,,GDPR Art. 17,gap.csv
+ISO 27001,A.5.34,Protecting personal data and privacy (GDPR),documented,,,SOC 2 P1-P8; GDPR Art. 5(1)(f); GDPR Art. 5(2) and 24; GDPR Art. 30; GDPR Art. 35; GDPR Art. 37 to 39; GDPR Art. 44 to 49,gap.csv
+ISO 27001,A.5.35,Independent review or audit of security,not started,,,NIS2 Art. 21(2)(f); DORA Art. 24-25; SOC 2 CC4.1; GDPR Art. 32(1)(d),gap.csv
 ISO 27001,A.5.36,Checking that security policies and rules are followed,not started,,,NIS2 Art. 21(2)(f); SOC 2 CC4.1,gap.csv
 ISO 27001,A.5.37,Written procedures for running systems,not started,,,SOC 2 CC5.3,gap.csv
-ISO 27001,A.6.1,Background checks before hiring,implemented,,,NIS2 Art. 21(2)(i); SOC 2 CC1.4,gap.csv
-ISO 27001,A.6.2,Security duties written in employment contracts,not started,,,NIS2 Art. 21(2)(i); SOC 2 CC1.4,gap.csv
-ISO 27001,A.6.3,Security awareness and training for staff,in progress,,,NIS2 Art. 20(2); NIS2 Art. 21(2)(g); SOC 2 CC1.4; SOC 2 CC2.2,gap.csv
+ISO 27001,A.6.1,Background checks before hiring,implemented,,,NIS2 Art. 21(2)(i); SOC 2 CC1.4; GDPR Art. 32(4),gap.csv
+ISO 27001,A.6.2,Security duties written in employment contracts,not started,,,NIS2 Art. 21(2)(i); SOC 2 CC1.4; GDPR Art. 32(4),gap.csv
+ISO 27001,A.6.3,Security awareness and training for staff,in progress,,,NIS2 Art. 20(2); NIS2 Art. 21(2)(g); SOC 2 CC1.4; SOC 2 CC2.2; GDPR Art. 32(4),gap.csv
 ISO 27001,A.6.4,Consequences for breaking security rules,documented,,,SOC 2 CC1.1; SOC 2 CC1.5,gap.csv
 ISO 27001,A.6.5,Security duties that continue after someone leaves or changes role,not started,,,NIS2 Art. 21(2)(i),gap.csv
 ISO 27001,A.6.6,Confidentiality agreements (NDAs) with staff and partners,evidenced,NDA in every employment contract,CEO,,gap.csv
 ISO 27001,A.6.7,Security rules for remote work,implemented,,,,gap.csv
-ISO 27001,A.6.8,How staff report security events,not started,,,NIS2 Art. 21(2)(b); DORA Art. 17; SOC 2 CC2.2,gap.csv
+ISO 27001,A.6.8,How staff report security events,not started,,,NIS2 Art. 21(2)(b); DORA Art. 17; SOC 2 CC2.2; GDPR Art. 33,gap.csv
 ISO 27001,A.7.1,Physical boundaries around sensitive areas,n/a,,,SOC 2 CC6.4,gap.csv
 ISO 27001,A.7.2,Controlling who enters buildings and rooms,n/a,,,SOC 2 CC6.4,gap.csv
 ISO 27001,A.7.3,Securing offices and rooms,n/a,,,SOC 2 CC6.4,gap.csv
@@ -84,34 +84,34 @@ ISO 27001,A.7.12,Protecting network and power cables,n/a,,,,gap.csv
 ISO 27001,A.7.13,Maintaining equipment,implemented,,,,gap.csv
 ISO 27001,A.7.14,Wiping or destroying equipment before disposal or reuse,implemented,,,SOC 2 CC6.5; SOC 2 C1.2,gap.csv
 ISO 27001,A.8.1,"Securing laptops, phones and other user devices",not started,,,NIS2 Art. 21(2)(g),gap.csv
-ISO 27001,A.8.2,Limiting and controlling admin rights,in progress,,,NIS2 Art. 21(2)(i); DORA Art. 9; SOC 2 CC6.1; SOC 2 CC6.3,gap.csv
+ISO 27001,A.8.2,Limiting and controlling admin rights,in progress,,,NIS2 Art. 21(2)(i); DORA Art. 9; SOC 2 CC6.1; SOC 2 CC6.3; GDPR Art. 32(1)(b),gap.csv
 ISO 27001,A.8.3,Restricting access to data to the people who need it,not started,,,SOC 2 CC6.1,gap.csv
 ISO 27001,A.8.4,Controlling access to source code,implemented,,,,gap.csv
-ISO 27001,A.8.5,"Strong login methods (MFA, passwords, keys)",evidenced,MFA enforced: admin console screenshot 2027-01-10,CTO,NIS2 Art. 21(2)(j); DORA Art. 9; SOC 2 CC6.1,gap.csv
+ISO 27001,A.8.5,"Strong login methods (MFA, passwords, keys)",evidenced,MFA enforced: admin console screenshot 2027-01-10,CTO,NIS2 Art. 21(2)(j); DORA Art. 9; SOC 2 CC6.1; GDPR Art. 32(1)(b),gap.csv
 ISO 27001,A.8.6,Making sure systems have enough capacity,not started,,,SOC 2 A1.1,gap.csv
 ISO 27001,A.8.7,Protection against malware,implemented,,,NIS2 Art. 21(2)(g); SOC 2 CC6.8,gap.csv
-ISO 27001,A.8.8,Finding and fixing technical vulnerabilities (patching),in progress,Dependabot on; no patch deadlines,DevOps lead,NIS2 Art. 21(2)(e); DORA Art. 9; DORA Art. 24-25; SOC 2 CC7.1,gap.csv
+ISO 27001,A.8.8,Finding and fixing technical vulnerabilities (patching),in progress,Dependabot on; no patch deadlines,DevOps lead,NIS2 Art. 21(2)(e); DORA Art. 9; DORA Art. 24-25; SOC 2 CC7.1; GDPR Art. 32(1)(d),gap.csv
 ISO 27001,A.8.9,"Secure, documented system configurations",documented,Terraform for all infra,DevOps lead,NIS2 Art. 21(2)(g); SOC 2 CC7.1,gap.csv
-ISO 27001,A.8.10,Deleting data when it is no longer needed,not started,,,SOC 2 CC6.5; SOC 2 C1.2,gap.csv
-ISO 27001,A.8.11,Hiding or anonymising sensitive data (masking),implemented,,,SOC 2 C1.1,gap.csv
+ISO 27001,A.8.10,Deleting data when it is no longer needed,not started,,,SOC 2 CC6.5; SOC 2 C1.2; GDPR Art. 17,gap.csv
+ISO 27001,A.8.11,Hiding or anonymising sensitive data (masking),implemented,,,SOC 2 C1.1; GDPR Art. 25; GDPR Art. 32(1)(a),gap.csv
 ISO 27001,A.8.12,Preventing data leaks,not started,,,,gap.csv
-ISO 27001,A.8.13,Backups and restore tests,evidenced,Daily snapshots; restore test report 2026-12,DevOps lead,NIS2 Art. 21(2)(c); DORA Art. 11; DORA Art. 12; SOC 2 CC7.5; SOC 2 A1.2,gap.csv
-ISO 27001,A.8.14,Redundant systems to avoid a single point of failure,documented,,,NIS2 Art. 21(2)(c); DORA Art. 11; DORA Art. 12; SOC 2 A1.2,gap.csv
+ISO 27001,A.8.13,Backups and restore tests,evidenced,Daily snapshots; restore test report 2026-12,DevOps lead,NIS2 Art. 21(2)(c); DORA Art. 11; DORA Art. 12; SOC 2 CC7.5; SOC 2 A1.2; GDPR Art. 5(1)(f); GDPR Art. 32(1)(c),gap.csv
+ISO 27001,A.8.14,Redundant systems to avoid a single point of failure,documented,,,NIS2 Art. 21(2)(c); DORA Art. 11; DORA Art. 12; SOC 2 A1.2; GDPR Art. 32(1)(c),gap.csv
 ISO 27001,A.8.15,Recording events in logs,implemented,"CloudWatch logs, 30 days",DevOps lead,DORA Art. 10; SOC 2 CC7.2,gap.csv
 ISO 27001,A.8.16,Watching systems and networks for unusual activity,implemented,,,DORA Art. 10; SOC 2 CC7.2,gap.csv
 ISO 27001,A.8.17,Synchronised clocks on all systems,documented,,,,gap.csv
 ISO 27001,A.8.18,Limiting powerful admin tools and utilities,in progress,,,,gap.csv
 ISO 27001,A.8.19,Controlling software installed on production systems,documented,,,NIS2 Art. 21(2)(g); SOC 2 CC6.8,gap.csv
-ISO 27001,A.8.20,Securing networks,implemented,,,DORA Art. 9; SOC 2 CC6.6,gap.csv
+ISO 27001,A.8.20,Securing networks,implemented,,,DORA Art. 9; SOC 2 CC6.6; GDPR Art. 32(1)(b),gap.csv
 ISO 27001,A.8.21,"Security of network services (firewalls, VPN, providers)",documented,,,SOC 2 CC6.6,gap.csv
 ISO 27001,A.8.22,Separating networks into zones,in progress,,,SOC 2 CC6.6,gap.csv
 ISO 27001,A.8.23,Filtering access to websites,in progress,,,SOC 2 CC6.6,gap.csv
-ISO 27001,A.8.24,Using encryption and managing keys,implemented,TLS everywhere; encrypted disks,DevOps lead,NIS2 Art. 21(2)(h); DORA Art. 9; SOC 2 CC6.1; SOC 2 CC6.7,gap.csv
-ISO 27001,A.8.25,Security built into every step of development,in progress,Code review on every merge,CTO,NIS2 Art. 21(2)(e); SOC 2 CC8.1,gap.csv
+ISO 27001,A.8.24,Using encryption and managing keys,implemented,TLS everywhere; encrypted disks,DevOps lead,NIS2 Art. 21(2)(h); DORA Art. 9; SOC 2 CC6.1; SOC 2 CC6.7; GDPR Art. 5(1)(f); GDPR Art. 32(1)(a),gap.csv
+ISO 27001,A.8.25,Security built into every step of development,in progress,Code review on every merge,CTO,NIS2 Art. 21(2)(e); SOC 2 CC8.1; GDPR Art. 25,gap.csv
 ISO 27001,A.8.26,Security requirements for applications,not started,,,NIS2 Art. 21(2)(e),gap.csv
-ISO 27001,A.8.27,Secure design principles for systems,not started,,,NIS2 Art. 21(2)(e); SOC 2 CC8.1,gap.csv
+ISO 27001,A.8.27,Secure design principles for systems,not started,,,NIS2 Art. 21(2)(e); SOC 2 CC8.1; GDPR Art. 25,gap.csv
 ISO 27001,A.8.28,Writing secure code,not started,,,NIS2 Art. 21(2)(e); SOC 2 PI1.1-PI1.5,gap.csv
-ISO 27001,A.8.29,Security testing before release,not started,,,NIS2 Art. 21(2)(e); DORA Art. 24-25; DORA Art. 26-27; SOC 2 CC8.1; SOC 2 PI1.1-PI1.5,gap.csv
+ISO 27001,A.8.29,Security testing before release,not started,,,NIS2 Art. 21(2)(e); DORA Art. 24-25; DORA Art. 26-27; SOC 2 CC8.1; SOC 2 PI1.1-PI1.5; GDPR Art. 32(1)(d),gap.csv
 ISO 27001,A.8.30,Security of outsourced development,n/a,,,,gap.csv
 ISO 27001,A.8.31,"Keeping development, test and production apart",implemented,,,SOC 2 CC8.1,gap.csv
 ISO 27001,A.8.32,Controlling changes to systems,implemented,Pull requests + CI,CTO,NIS2 Art. 21(2)(e); DORA Art. 9; SOC 2 CC8.1,gap.csv

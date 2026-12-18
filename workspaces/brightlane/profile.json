@@ -1,0 +1,163 @@
+{
+  "answers": {
+    "name": "Brightlane AI",
+    "country": "fr",
+    "eu_customers": "yes",
+    "sector": "saas",
+    "employees": "10_49",
+    "turnover": "lt10",
+    "languages": "English, French",
+    "report_lang": "en",
+    "personal_data": "yes",
+    "health_hosting": "no",
+    "card_data": "no",
+    "digital_products": "no",
+    "ai": "develop",
+    "fin_clients": "no",
+    "public_cloud": "no",
+    "oiv": "no",
+    "us_soc2": "no",
+    "customer_iso": "yes",
+    "goal": "iso27001",
+    "target_date": "2027-09",
+    "driver": "Enterprise customers ask for ISO 27001 and proof that our AI is governed",
+    "security_lead": "no",
+    "certifications": "None",
+    "hosting": "Google Cloud (Belgium region)",
+    "incident": "no"
+  },
+  "applies": [
+    {
+      "key": "gdpr",
+      "name": "GDPR",
+      "type": "law",
+      "why": {
+        "en": "You process personal data of people in the EU.",
+        "fr": "Vous traitez des données personnelles de personnes situées dans l'UE."
+      },
+      "regulator": "CNIL",
+      "when": "in force since May 2018",
+      "ring": "GDPR",
+      "check": false
+    },
+    {
+      "key": "aiact",
+      "name": "AI Act",
+      "type": "law",
+      "why": {
+        "en": "You use AI in the EU; your role: provider of the AI systems you build. Run the AI module to classify each system.",
+        "fr": "Vous utilisez l'IA dans l'UE ; votre rôle : fournisseur des systèmes d'IA que vous développez. Lancez le module IA pour classer chaque système."
+      },
+      "regulator": "national market surveillance authority (to confirm)",
+      "when": "bans and AI literacy since Feb 2025; high-risk rules from Dec 2027",
+      "ring": "",
+      "check": false
+    },
+    {
+      "key": "iso27001",
+      "name": "ISO 27001",
+      "type": "contract",
+      "why": {
+        "en": "Customers ask for the certificate.",
+        "fr": "Des clients demandent le certificat."
+      },
+      "regulator": "accredited certification body",
+      "when": "",
+      "ring": "",
+      "check": false
+    },
+    {
+      "key": "iso42001",
+      "name": "ISO 42001",
+      "type": "chosen",
+      "why": {
+        "en": "AI is part of your product: an AI management system shows customers you govern it.",
+        "fr": "L'IA fait partie de votre produit : un système de management de l'IA montre à vos clients que vous la maîtrisez."
+      },
+      "regulator": "accredited certification body",
+      "when": "",
+      "ring": "ISO 42001",
+      "check": false
+    }
+  ],
+  "not_applicable": [
+    {
+      "key": "dora",
+      "name": "DORA",
+      "type": "law",
+      "why": {
+        "en": "You are not a financial entity and do not serve financial companies.",
+        "fr": "Vous n'êtes pas une entité financière et ne servez pas de sociétés financières."
+      },
+      "regulator": "",
+      "when": "",
+      "ring": "",
+      "check": false
+    },
+    {
+      "key": "nis2",
+      "name": "NIS2",
+      "type": "law",
+      "why": {
+        "en": "Your sector is listed but you are below the size threshold (50 staff or 10 M€).",
+        "fr": "Votre secteur est listé mais vous êtes sous le seuil de taille (50 salariés ou 10 M€)."
+      },
+      "regulator": "",
+      "when": "",
+      "ring": "",
+      "check": false
+    },
+    {
+      "key": "pci",
+      "name": "PCI DSS",
+      "type": "contract",
+      "why": {
+        "en": "No payment card data declared.",
+        "fr": "Aucune donnée de carte déclarée."
+      },
+      "regulator": "",
+      "when": "",
+      "ring": "",
+      "check": false
+    },
+    {
+      "key": "cra",
+      "name": "Cyber Resilience Act",
+      "type": "law",
+      "why": {
+        "en": "You do not sell software or devices that customers run themselves.",
+        "fr": "Vous ne vendez pas de logiciels ou d'objets que les clients font fonctionner eux-mêmes."
+      },
+      "regulator": "",
+      "when": "",
+      "ring": "",
+      "check": false
+    }
+  ],
+  "regulators": [
+    "CNIL",
+    "national market surveillance authority (to confirm)",
+    "accredited certification body"
+  ],
+  "open_questions": [
+    "key_suppliers"
+  ],
+  "labels": {
+    "en": {
+      "country": "France",
+      "sector": "Software or SaaS",
+      "employees": "10 to 49",
+      "turnover": "Under 10 M€",
+      "ai": "We build or train our own models",
+      "goal": "ISO 27001 certification"
+    },
+    "fr": {
+      "country": "France",
+      "sector": "Logiciel ou SaaS",
+      "employees": "10 à 49",
+      "turnover": "Moins de 10 M€",
+      "ai": "Nous développons ou entraînons nos propres modèles",
+      "goal": "Certification ISO 27001"
+    }
+  }
+}

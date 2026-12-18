@@ -1,0 +1,106 @@
+name,description,status,priority,eta,owner
+"A.5.1 Politiques de sécurité écrites, approuvées et diffusées",Information Security Policy v1.2 approved by the management board; review date set for every June,active,,,Security Officer
+A.5.2 Qui est responsable de quoi en sécurité,Security RACI matrix v1.1 and appointment letter naming the Security Officer,active,,,CEO
+A.5.4 Les managers font respecter les règles de sécurité,Board minutes approving the security strategy and budget; management review minutes,active,,,CEO
+A.5.6 Lien avec les communautés et forums de sécurité,Membership of a fintech threat-sharing group; quarterly threat briefing notes,active,,,Security Officer
+"A.5.9 Inventaire des actifs (données, systèmes, matériels) avec un propriétaire",Asset inventory (CMDB export) with owner and criticality for each asset,active,,,IT Lead
+A.5.12 Classer les données par niveau de sensibilité,Information Classification Standard v1.0 (4 levels) and labelling guide,active,,,Security Officer
+A.5.14 Règles d'envoi et de partage de données en interne et à l'extérieur,Information Transfer Procedure; TLS 1.2+ enforced on all customer-facing endpoints,active,,,IT Lead
+A.5.15 Règles d'accès selon le besoin,Access Control Policy v1.1 (least privilege; role-based access),active,,,Security Officer
+"A.5.18 Attribuer, revoir et retirer les droits d'accès",Joiner-mover-leaver procedure; quarterly access review reports (last: Q3 2027),active,,,IT Lead
+A.5.19 Gérer les risques de sécurité liés aux fournisseurs,Supplier Security Policy with tiering by critical or important function,active,,,Procurement Lead
+A.5.20 Clauses de sécurité dans les contrats fournisseurs,Security addendum template (audit rights; breach notice within 24h; exit clauses) signed with all tier-1 suppliers,active,,,Legal Counsel
+A.5.21 Sécurité de la chaîne d'approvisionnement matériel et logiciel,Cloud and SaaS supplier review checklist; SOC 2 reports reviewed for tier-1 suppliers,active,,,Security Officer
+A.5.22 Suivre les fournisseurs dans le temps et gérer les changements de service,Supplier monitoring register with yearly reassessment dates,active,,,Procurement Lead
+"A.5.24 Se préparer à gérer les incidents (plan, rôles)",Incident Management Procedure v1.1 with roles and severity levels,active,,,Security Officer
+A.5.25 Décider si un événement est un incident,Incident triage matrix; severity criteria aligned with DORA major-incident thresholds,active,,,Security Officer
+A.5.26 Répondre aux incidents de sécurité,Incident response playbooks (ransomware; account takeover; data leak),active,,,Security Officer
+A.5.27 Tirer les leçons des incidents,Post-incident review template; lessons-learned log,active,,,Security Officer
+A.5.29 Maintenir la sécurité pendant une crise ou une panne,Business Continuity Plan covering security during disruption,active,,,COO
+"A.5.31 Connaître les lois, règlements et obligations contractuelles applicables",Register of legal and regulatory requirements (DORA; GDPR; PSD2) reviewed by Legal,active,,,Legal Counsel
+A.5.35 Revue ou audit indépendant de la sécurité,Internal audit report 2027 by an independent consultant,active,,,CEO
+A.5.36 Vérifier le respect des politiques et règles de sécurité,Monthly compliance checks against policies; results in management review,active,,,Security Officer
+A.6.1 Vérifications avant embauche,Background check procedure for new hires (proportionate to role),active,,,HR Lead
+A.6.2 Obligations de sécurité dans les contrats de travail,Employment contract security clauses and confidentiality agreement,active,,,HR Lead
+A.6.8 Comment le personnel signale les événements de sécurité,Security event reporting channel (email alias and chat channel) announced to all staff,active,,,Security Officer
+A.8.2 Limiter et contrôler les droits d'administration,Privileged access register; admin accounts separate from daily accounts,active,,,IT Lead
+"A.8.5 Authentification forte (MFA, mots de passe, clés)",MFA enforced through the identity provider for all staff and admin access,active,,,IT Lead
+A.8.7 Protection contre les logiciels malveillants,Endpoint protection deployed on all laptops; managed centrally,active,,,IT Lead
+A.8.8 Détecter et corriger les vulnérabilités techniques (correctifs),Vulnerability Management Procedure with fix deadlines by severity; weekly scan reports,active,,,Security Officer
+A.8.9 Configurations sécurisées et documentées,Configuration baselines for servers and laptops; drift checks monthly,active,,,IT Lead
+A.8.13 Sauvegardes et tests de restauration,Backup Policy; daily encrypted backups; quarterly restore test reports,active,,,IT Lead
+A.8.15 Enregistrer les événements dans des journaux,Central log platform; 12-month retention for security logs,active,,,IT Lead
+A.8.16 Surveiller systèmes et réseaux pour détecter les anomalies,Alert rules for suspicious logins and privilege changes; on-call rota,active,,,Security Officer
+A.8.19 Contrôler les logiciels installés en production,Software installation restricted to an approved catalogue on managed laptops,active,,,IT Lead
+A.8.20 Sécuriser les réseaux,Network segmentation between production; staging and office networks,active,,,IT Lead
+A.8.24 Utiliser le chiffrement et gérer les clés,Cryptography Standard; data encrypted at rest (AES-256) and in transit (TLS 1.2+),active,,,Security Officer
+A.8.25 Sécurité à chaque étape du développement,Secure Development Policy covering the whole development lifecycle,active,,,CTO
+A.8.27 Principes de conception sécurisée des systèmes,Architecture review checklist for new services,active,,,CTO
+A.8.29 Tests de sécurité avant mise en production,CI pipeline security gates (SAST; dependency scan; secret scan); yearly penetration test,active,,,CTO
+A.8.32 Maîtriser les changements sur les systèmes,Change Management Procedure; changes approved in the ticketing tool,active,,,CTO
+A.5.3 Personne ne maîtrise seul une tâche sensible de bout en bout,Segregation of duties matrix; production deploys need a second approver,active,,,CTO
+"A.5.5 Contacts connus auprès des autorités (police, CNIL, CERT)",Contact list for authorities (national CSIRT; financial supervisor; data protection authority),active,,,Security Officer
+A.5.7 Collecter et utiliser le renseignement sur les menaces,Threat intelligence process; monthly threat summary shared with IT and developers,active,,,Security Officer
+A.5.10 Règles d'usage des données et équipements de l'entreprise,Acceptable Use Policy signed by all staff at onboarding,active,,,HR Lead
+A.5.13 Marquer documents et données avec leur niveau de sensibilité,Labelling rules in the classification guide; document templates carry the label,active,,,Security Officer
+A.5.16 Gérer les identités de la création à la suppression,Identity lifecycle in the identity provider; one named account per person,active,,,IT Lead
+A.5.34 Protéger les données personnelles et la vie privée (RGPD),Privacy notice; records of processing; DPIA for the payment API,active,,,Data Protection Officer
+A.5.37 Procédures d'exploitation écrites,Documented operating procedures for backups; deployments and on-call,active,,,IT Lead
+A.6.4 Sanctions en cas de non-respect des règles,Disciplinary process for security breaches in the staff handbook,active,,,HR Lead
+A.6.5 Obligations qui continuent après un départ ou un changement de poste,Offboarding checklist covering access removal and return of equipment,active,,,HR Lead
+A.7.1 Périmètres physiques autour des zones sensibles,Office badge access; data-centre perimeter inherited from the cloud provider (SOC 2 report reviewed),active,,,IT Lead
+A.7.2 Contrôler qui entre dans les bâtiments et les salles,Badge entry logs; visitor sign-in and escort rule,active,,,Office Manager
+A.7.3 Sécuriser bureaux et salles,Server room removed; office holds no production systems,active,,,IT Lead
+"A.7.4 Surveiller les locaux (alarmes, caméras)",Office alarm and CCTV at entrances; cloud data-centre monitoring inherited from the provider,active,,,Office Manager
+"A.7.5 Protection contre l'incendie, l'inondation et autres menaces physiques",Cloud provider multi-zone hosting for environmental threats (provider SOC 2 report),active,,,IT Lead
+"A.7.10 Gérer et protéger les supports de stockage (clés USB, disques)",Storage Media Procedure; USB storage blocked on managed laptops,active,,,IT Lead
+"A.7.11 Électricité, climatisation et autres servitudes",Office UPS for network equipment; supporting utilities in data centres inherited from the provider,active,,,IT Lead
+A.7.14 Effacer ou détruire le matériel avant mise au rebut ou réemploi,Device wipe procedure and disposal certificates from the recycling supplier,active,,,IT Lead
+"A.8.1 Sécuriser ordinateurs portables, téléphones et autres terminaux",Laptop management: disk encryption; screen lock and remote wipe enforced,active,,,IT Lead
+A.8.3 Restreindre l'accès aux données à ceux qui en ont besoin,Access to customer data limited by role in the payment platform; access logged,active,,,CTO
+A.8.6 S'assurer que les systèmes ont assez de capacité,Capacity monitoring dashboards with alerts on CPU; memory and storage,active,,,IT Lead
+A.8.10 Supprimer les données qui ne sont plus nécessaires,Data retention schedule; automated deletion of expired transaction data,active,,,Data Protection Officer
+"A.8.21 Sécurité des services réseau (pare-feux, VPN, fournisseurs)",Network service security: managed firewall rules reviewed quarterly,active,,,IT Lead
+A.8.22 Séparer les réseaux en zones,Network segmentation (see A.8.20); separate VPC per environment,active,,,IT Lead
+A.8.23 Filtrage de l'accès web,DNS filtering on managed laptops; malicious category blocking,active,,,IT Lead
+A.8.26 Exigences de sécurité des applications,Security requirements checklist in every new feature ticket,active,,,CTO
+"A.8.31 Séparer développement, test et production",Separate development; staging and production environments with separate accounts,active,,,CTO
+"ISO 42001 4.2: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)","Savoir qui attend quoi de votre IA (clients, utilisateurs, autorités)",to_do,1,2027-02-14,
+ISO 42001 4.3: Terminer le travail et le faire approuver,Définir le périmètre du système de management de l'IA,to_do,1,2027-02-14,
+"ISO 42001 5.1: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",La direction porte une IA responsable,to_do,1,2027-02-14,
+"ISO 42001 5.2: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Une politique IA approuvée,to_do,1,2027-02-14,
+"ISO 42001 6.1.1: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Prévoir les actions face aux risques et opportunités de l'IA,to_do,1,2027-02-14,
+"ISO 42001 6.1.2: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Une méthode définie d'appréciation des risques IA,to_do,1,2027-02-14,
+"ISO 42001 6.1.3: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Traitement des risques IA et déclaration d'applicabilité,to_do,1,2027-02-14,
+"ISO 42001 7.1: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Des ressources pour la gouvernance de l'IA,to_do,1,2027-02-14,
+"ISO 42001 7.2: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Compétence des personnes qui travaillent sur l'IA,to_do,1,2027-02-14,
+ISO 42001 7.4: Terminer le travail et le faire approuver,Planifier la communication sur l'IA,to_do,1,2027-02-14,
+ISO 42001 7.5: Terminer le travail et le faire approuver,Maîtriser les documents et enregistrements IA,to_do,1,2027-02-14,
+"ISO 42001 8.1: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Planifier et maîtriser les opérations IA,to_do,1,2027-02-14,
+"ISO 42001 8.2: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Réaliser les appréciations des risques IA prévues,to_do,1,2027-02-14,
+"ISO 42001 9.1: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Surveiller et mesurer la performance de l'IA,to_do,1,2027-02-14,
+"ISO 27001 A.8.28: Décider comment le couvrir, écrire la règle ou la procédure et nommer un responsable",Écrire du code sécurisé,to_do,2,2027-03-16,CTO
+ISO 27001 A.5.23: Terminer le travail et le faire approuver,Sécurité des services cloud utilisés,to_do,3,2027-04-15,IT Lead
+ISO 27001 A.5.28: Terminer le travail et le faire approuver,Conserver les preuves après un incident,to_do,3,2027-04-15,Security Officer
+ISO 27001 A.5.30: Terminer le travail et le faire approuver,Informatique prête à assurer la continuité après une perturbation,to_do,3,2027-04-15,IT Lead
+ISO 27001 A.6.3: Terminer le travail et le faire approuver,Sensibilisation et formation du personnel,to_do,3,2027-04-15,HR Lead
+ISO 27001 A.8.14: Terminer le travail et le faire approuver,Systèmes redondants pour éviter un point de défaillance unique,to_do,3,2027-04-15,IT Lead
+ISO 27001 A.8.11: Terminer le travail et le faire approuver,Masquer ou anonymiser les données sensibles,to_do,3,2027-04-15,CTO
+ISO 42001 A.2.4: Le mettre en place et commencer à garder des traces,Politique IA revue à intervalles prévus,to_do,3,2027-04-15,
+ISO 42001 A.4.6: Terminer le travail et le faire approuver,Personnes et compétences IA documentées,to_do,3,2027-04-15,
+ISO 42001 A.5.2: Terminer le travail et le faire approuver,Un processus d'évaluation d'impact de l'IA,to_do,3,2027-04-15,
+ISO 42001 A.5.3: Le mettre en place et commencer à garder des traces,Évaluations d'impact documentées et conservées,to_do,3,2027-04-15,
+ISO 42001 A.6.2.5: Le mettre en place et commencer à garder des traces,Déploiement maîtrisé,to_do,3,2027-04-15,
+ISO 42001 A.6.2.7: Terminer le travail et le faire approuver,Documentation technique tenue à jour,to_do,3,2027-04-15,
+ISO 42001 A.6.2.8: Le mettre en place et commencer à garder des traces,Journaux d'événements enregistrés,to_do,3,2027-04-15,
+ISO 42001 A.7.4: Le mettre en place et commencer à garder des traces,Qualité des données définie et vérifiée,to_do,3,2027-04-15,
+ISO 42001 A.7.6: Terminer le travail et le faire approuver,Préparation des données documentée,to_do,3,2027-04-15,
+ISO 42001 A.10.2: Terminer le travail et le faire approuver,Responsabilités réparties avec partenaires et fournisseurs,to_do,3,2027-04-15,
+"ISO 42001 A.3.2: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Rôles et responsabilités pour l'IA,to_do,4,2027-04-15,
+"ISO 42001 A.3.3: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Un moyen de signaler des inquiétudes sur l'IA,to_do,4,2027-04-15,
+"ISO 42001 A.4.3: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Ressources de données documentées,to_do,4,2027-04-15,
+"ISO 42001 A.5.4: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Impact sur les personnes et les groupes évalué,to_do,4,2027-04-15,
+"ISO 42001 A.6.2.3: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Conception et développement documentés,to_do,4,2027-04-15,
+"ISO 42001 A.8.4: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Plan pour informer les utilisateurs des incidents IA,to_do,4,2027-04-15,
+"ISO 42001 A.8.5: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Informations dues aux parties intéressées,to_do,4,2027-04-15,
+"ISO 42001 A.10.3: Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures)",Fournisseurs de composants IA maîtrisés,to_do,4,2027-04-15,

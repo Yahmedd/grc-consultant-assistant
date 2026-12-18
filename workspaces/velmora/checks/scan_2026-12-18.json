@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-18",
+  "kev_date": "2026-12-18",
+  "findings": [
+    {
+      "name": "Windows CLFS driver privilege escalation",
+      "cves": [
+        "CVE-2021-36955"
+      ],
+      "hosts": [
+        "FIN-LT-041:445",
+        "FIN-LT-042:445"
+      ],
+      "level": "high",
+      "cvss": "7.8",
+      "solution": "Install the Windows security update",
+      "exploited": true,
+      "ransomware": true,
+      "kev_due": "2021-11-17",
+      "fix_within_days": 3,
+      "trend": "open"
+    },
+    {
+      "name": "Atlassian Confluence OGNL injection",
+      "cves": [
+        "CVE-2021-26084"
+      ],
+      "hosts": [
+        "wiki.velmora.example:8090"
+      ],
+      "level": "critical",
+      "cvss": "9.8",
+      "solution": "Upgrade Confluence",
+      "exploited": true,
+      "ransomware": true,
+      "kev_due": "2021-11-17",
+      "fix_within_days": 3,
+      "trend": "new"
+    },
+    {
+      "name": "Fortinet FortiOS SSL VPN improper authentication",
+      "cves": [
+        "CVE-2020-12812"
+      ],
+      "hosts": [
+        "vpn-gw.velmora.example:443"
+      ],
+      "level": "critical",
+      "cvss": "9.8",
+      "solution": "Upgrade FortiOS and enforce MFA on SSL VPN",
+      "exploited": true,
+      "ransomware": true,
+      "kev_due": "2022-05-03",
+      "fix_within_days": 3,
+      "trend": "open"
+    },
+    {
+      "name": "Fortinet FortiOS SSL VPN path traversal",
+      "cves": [
+        "CVE-2018-13379"
+      ],
+      "hosts": [
+        "vpn-gw.velmora.example:443"
+      ],
+      "level": "critical",
+      "cvss": "9.8",
+      "solution": "Upgrade FortiOS to a fixed release",
+      "exploited": true,
+      "ransomware": true,
+      "kev_due": "2022-05-03",
+      "fix_within_days": 3,
+      "trend": "open"
+    },
+    {
+      "name": "VMware ESXi OpenSLP use-after-free",
+      "cves": [
+        "CVE-2020-3992"
+      ],
+      "hosts": [
+        "lab-esx01.velmora.example:427"
+      ],
+      "level": "critical",
+      "cvss": "9.8",
+      "solution": "Patch ESXi or disable SLP",
+      "exploited": true,
+      "ransomware": true,
+      "kev_due": "2022-05-03",
+      "fix_within_days": 3,
+      "trend": "open"
+    },
+    {
+      "name": "SMTP server allows weak ciphers",
+      "cves": [],
+      "hosts": [
+        "mail-relay.velmora.example:25"
+      ],
+      "level": "medium",
+      "cvss": "5.0",
+      "solution": "Restrict cipher suites",
+      "exploited": false,
+      "ransomware": false,
+      "kev_due": "",
+      "fix_within_days": 90,
+      "trend": "new"
+    },
+    {
+      "name": "TLS 1.0 and 1.1 still accepted",
+      "cves": [],
+      "hosts": [
+        "wiki.velmora.example:443"
+      ],
+      "level": "medium",
+      "cvss": "5.3",
+      "solution": "Disable TLS 1.0/1.1",
+      "exploited": false,
+      "ransomware": false,
+      "kev_due": "",
+      "fix_within_days": 90,
+      "trend": "open"
+    }
+  ],
+  "counts": {
+    "critical": 4,
+    "high": 2,
+    "medium": 2,
+    "low": 1,
+    "info": 1
+  },
+  "hosts": 6,
+  "file": "openvas_2026-12-18.csv",
+  "fixed": [
+    "Apache HTTP Server request smuggling",
+    "Outdated jQuery with known XSS"
+  ],
+  "previous": "2026-12-11"
+}

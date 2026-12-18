@@ -1,0 +1,312 @@
+{
+ "total": 38,
+ "received": 29,
+ "sent": 0,
+ "open": 9,
+ "items": [
+  {
+   "id": "EV-01",
+   "priority": 1,
+   "document": "Périmètre du SMSI et objectifs de sécurité",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "open"
+  },
+  {
+   "id": "EV-04",
+   "priority": 1,
+   "document": "Méthode d'appréciation des risques et registre des risques",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "open"
+  },
+  {
+   "id": "EV-05",
+   "priority": 1,
+   "document": "Plan de traitement des risques et déclaration d'applicabilité",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "open"
+  },
+  {
+   "id": "EV-21",
+   "priority": 1,
+   "document": "Rapport d'audit interne et compte rendu de revue de direction",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "open"
+  },
+  {
+   "id": "EV-41",
+   "priority": 1,
+   "document": "Formation à la maîtrise de l'IA pour les équipes",
+   "why": "AI Act",
+   "due": "2027-01-29",
+   "state": "open"
+  },
+  {
+   "id": "EV-14",
+   "priority": 2,
+   "document": "Suivi des formations de sensibilisation",
+   "why": "ISO 27001",
+   "due": "2027-02-14",
+   "state": "open"
+  },
+  {
+   "id": "EV-17",
+   "priority": 2,
+   "document": "Plan de continuité et de reprise d'activité",
+   "why": "ISO 27001",
+   "due": "2027-02-14",
+   "state": "open"
+  },
+  {
+   "id": "EV-20",
+   "priority": 2,
+   "document": "Pratiques de développement sécurisé",
+   "why": "ISO 27001",
+   "due": "2027-02-14",
+   "state": "open"
+  },
+  {
+   "id": "EV-31",
+   "priority": 2,
+   "document": "Programme de tests de résilience opérationnelle numérique",
+   "why": "DORA",
+   "due": "2027-02-14",
+   "state": "open"
+  },
+  {
+   "id": "EV-02",
+   "priority": 1,
+   "document": "Politique de sécurité approuvée par la direction",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-03",
+   "priority": 1,
+   "document": "Rôles et responsabilités sécurité (RACI)",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-06",
+   "priority": 1,
+   "document": "Inventaire des actifs et des systèmes",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-07",
+   "priority": 1,
+   "document": "Politique de contrôle d'accès et dernière revue des accès",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-08",
+   "priority": 1,
+   "document": "Configuration MFA pour les accès administrateurs et distants",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-09",
+   "priority": 1,
+   "document": "Politique de sauvegarde et dernier test de restauration",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-10",
+   "priority": 1,
+   "document": "Procédure de gestion des incidents",
+   "why": "ISO 27001, GDPR, DORA",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-16",
+   "priority": 1,
+   "document": "Liste des fournisseurs avec clauses de sécurité",
+   "why": "ISO 27001",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-22",
+   "priority": 1,
+   "document": "Registre des activités de traitement",
+   "why": "GDPR",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-23",
+   "priority": 1,
+   "document": "Mentions d'information et preuves de consentement",
+   "why": "GDPR",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-24",
+   "priority": 1,
+   "document": "Analyses d'impact (AIPD)",
+   "why": "GDPR",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-25",
+   "priority": 1,
+   "document": "Registre des violations et modèle de notification",
+   "why": "GDPR, DORA",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-28",
+   "priority": 1,
+   "document": "Cadre de gestion du risque informatique approuvé par l'organe de direction",
+   "why": "DORA",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-29",
+   "priority": 1,
+   "document": "Registre d'information des prestataires TIC",
+   "why": "DORA",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-30",
+   "priority": 1,
+   "document": "Procédure de classification et de déclaration des incidents TIC majeurs",
+   "why": "DORA",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-36",
+   "priority": 1,
+   "document": "Schéma des flux de données de cartes et segmentation réseau",
+   "why": "PCI DSS",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-37",
+   "priority": 1,
+   "document": "Dernière évaluation PCI DSS (SAQ ou ROC) et AOC",
+   "why": "PCI DSS",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-40",
+   "priority": 1,
+   "document": "Inventaire des systèmes d'IA avec rôles et catégorie de risque",
+   "why": "AI Act",
+   "due": "2027-01-29",
+   "state": "received"
+  },
+  {
+   "id": "EV-11",
+   "priority": 2,
+   "document": "Registre des incidents des 12 derniers mois",
+   "why": "ISO 27001, GDPR, DORA",
+   "due": "2027-02-14",
+   "state": "received"
+  },
+  {
+   "id": "EV-12",
+   "priority": 2,
+   "document": "Scans de vulnérabilités et suivi des correctifs",
+   "why": "ISO 27001",
+   "due": "2027-02-14",
+   "state": "received"
+  },
+  {
+   "id": "EV-13",
+   "priority": 2,
+   "document": "Configuration de la journalisation et de la supervision",
+   "why": "ISO 27001",
+   "due": "2027-02-14",
+   "state": "received"
+  },
+  {
+   "id": "EV-15",
+   "priority": 2,
+   "document": "Sécurité RH : vérifications contrats et départs",
+   "why": "ISO 27001",
+   "due": "2027-02-14",
+   "state": "received"
+  },
+  {
+   "id": "EV-18",
+   "priority": 2,
+   "document": "Standard de chiffrement (au repos et en transit)",
+   "why": "ISO 27001",
+   "due": "2027-02-14",
+   "state": "received"
+  },
+  {
+   "id": "EV-19",
+   "priority": 2,
+   "document": "Gestion des changements et configuration sécurisée",
+   "why": "ISO 27001",
+   "due": "2027-02-14",
+   "state": "received"
+  },
+  {
+   "id": "EV-26",
+   "priority": 2,
+   "document": "Contrats sous-traitants (art. 28) et clauses de transfert",
+   "why": "GDPR",
+   "due": "2027-02-14",
+   "state": "received"
+  },
+  {
+   "id": "EV-27",
+   "priority": 2,
+   "document": "Désignation du DPO ou justification de son absence",
+   "why": "GDPR",
+   "due": "2027-02-14",
+   "state": "received"
+  },
+  {
+   "id": "EV-38",
+   "priority": 2,
+   "document": "Scans externes trimestriels (ASV) et test d'intrusion annuel",
+   "why": "PCI DSS",
+   "due": "2027-02-14",
+   "state": "received"
+  },
+  {
+   "id": "EV-42",
+   "priority": 2,
+   "document": "Politique d'usage de l'IA",
+   "why": "AI Act",
+   "due": "2027-02-14",
+   "state": "received"
+  },
+  {
+   "id": "EV-45",
+   "priority": 2,
+   "document": "Description du système et matrice de contrôles SOC 2",
+   "why": "SOC 2",
+   "due": "2027-02-14",
+   "state": "received"
+  }
+ ]
+}

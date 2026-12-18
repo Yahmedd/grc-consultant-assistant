@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-18",
+  "kev_date": "2026-12-18",
+  "findings": [
+    {
+      "name": "GitLab account takeover via password reset",
+      "cves": [
+        "CVE-2023-7028"
+      ],
+      "hosts": [
+        "10.40.1.5:443"
+      ],
+      "level": "critical",
+      "cvss": "10.0",
+      "solution": "Upgrade GitLab",
+      "exploited": true,
+      "ransomware": false,
+      "kev_due": "2024-05-22",
+      "fix_within_days": 3
+    },
+    {
+      "name": "Linux kernel Dirty COW privilege escalation",
+      "cves": [
+        "CVE-2016-5195"
+      ],
+      "hosts": [
+        "10.40.2.11:22",
+        "10.40.2.12:22"
+      ],
+      "level": "high",
+      "cvss": "7.8",
+      "solution": "Update the kernel",
+      "exploited": true,
+      "ransomware": false,
+      "kev_due": "2022-03-24",
+      "fix_within_days": 7
+    },
+    {
+      "name": "Self-signed certificate on internal service",
+      "cves": [],
+      "hosts": [
+        "10.40.1.5:443"
+      ],
+      "level": "medium",
+      "cvss": "6.5",
+      "solution": "Use a trusted certificate",
+      "exploited": false,
+      "ransomware": false,
+      "kev_due": "",
+      "fix_within_days": 90
+    }
+  ],
+  "counts": {
+    "critical": 1,
+    "high": 2,
+    "medium": 1,
+    "low": 0,
+    "info": 1
+  },
+  "hosts": 3,
+  "file": "nessus_2026-12-18.csv"
+}

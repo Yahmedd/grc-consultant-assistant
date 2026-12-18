@@ -1,0 +1,33 @@
+﻿priority;id;requirement;status;action;owner;target_date
+P1;4.2;Savoir qui attend quoi de votre IA (clients, utilisateurs, autorités);mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P1;4.3;Définir le périmètre du système de management de l'IA;en cours;Terminer le travail et le faire approuver;à désigner;2027-01-17
+P1;5.1;La direction porte une IA responsable;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P1;5.2;Une politique IA approuvée;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P1;6.1.1;Prévoir les actions face aux risques et opportunités de l'IA;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P1;6.1.2;Une méthode définie d'appréciation des risques IA;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P1;6.1.3;Traitement des risques IA et déclaration d'applicabilité;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P1;7.1;Des ressources pour la gouvernance de l'IA;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P1;7.2;Compétence des personnes qui travaillent sur l'IA;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P1;7.4;Planifier la communication sur l'IA;en cours;Terminer le travail et le faire approuver;à désigner;2027-01-17
+P1;7.5;Maîtriser les documents et enregistrements IA;en cours;Terminer le travail et le faire approuver;à désigner;2027-01-17
+P1;8.1;Planifier et maîtriser les opérations IA;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P1;8.2;Réaliser les appréciations des risques IA prévues;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P1;9.1;Surveiller et mesurer la performance de l'IA;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-01-17
+P3;A.2.4;Politique IA revue à intervalles prévus;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-03-18
+P3;A.4.6;Personnes et compétences IA documentées;en cours;Terminer le travail et le faire approuver;à désigner;2027-03-18
+P3;A.5.2;Un processus d'évaluation d'impact de l'IA;en cours;Terminer le travail et le faire approuver;à désigner;2027-03-18
+P3;A.5.3;Évaluations d'impact documentées et conservées;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-03-18
+P3;A.6.2.5;Déploiement maîtrisé;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-03-18
+P3;A.6.2.7;Documentation technique tenue à jour;en cours;Terminer le travail et le faire approuver;à désigner;2027-03-18
+P3;A.6.2.8;Journaux d'événements enregistrés;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-03-18
+P3;A.7.4;Qualité des données définie et vérifiée;documenté;Le mettre en place et commencer à garder des traces;à désigner;2027-03-18
+P3;A.7.6;Préparation des données documentée;en cours;Terminer le travail et le faire approuver;à désigner;2027-03-18
+P3;A.10.2;Responsabilités réparties avec partenaires et fournisseurs;en cours;Terminer le travail et le faire approuver;à désigner;2027-03-18
+P4;A.3.2;Rôles et responsabilités pour l'IA;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-03-18
+P4;A.3.3;Un moyen de signaler des inquiétudes sur l'IA;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-03-18
+P4;A.4.3;Ressources de données documentées;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-03-18
+P4;A.5.4;Impact sur les personnes et les groupes évalué;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-03-18
+P4;A.6.2.3;Conception et développement documentés;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-03-18
+P4;A.8.4;Plan pour informer les utilisateurs des incidents IA;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-03-18
+P4;A.8.5;Informations dues aux parties intéressées;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-03-18
+P4;A.10.3;Fournisseurs de composants IA maîtrisés;mis en œuvre;Rassembler des preuves acceptables par un auditeur (enregistrements, journaux, captures);à désigner;2027-03-18

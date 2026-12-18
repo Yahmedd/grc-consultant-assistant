@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//grc-consultant-assistant//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:velmora-dora-20270331-0@grc-assistant
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270331
+SUMMARY:Velmora Payments: Registre d'information annuel à l'autorité (vérifier la date exacte fixée par votre superviseur) (à confirmer)
+BEGIN:VALARM
+TRIGGER:-P30D
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:velmora-target-20270628-1@grc-assistant
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270628
+SUMMARY:Velmora Payments: Objectif du client : Certification ISO 27001
+BEGIN:VALARM
+TRIGGER:-P30D
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:velmora-aiact-20271202-2@grc-assistant
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20271202
+SUMMARY:Velmora Payments: AI Act : règles des systèmes à haut risque (annexe III) après le report annoncé (à confirmer)
+BEGIN:VALARM
+TRIGGER:-P30D
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+END:VALARM
+END:VEVENT
+END:VCALENDAR

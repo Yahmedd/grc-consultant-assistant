@@ -1,0 +1,211 @@
+{
+  "audit_date": "2027-09-01",
+  "checks": [
+    {
+      "stage": 1,
+      "ref": "4.3",
+      "what": "Périmètre du SMSI",
+      "ok": false,
+      "level": "blocker",
+      "fix": "La faire approuver et noter l'approbation (ISMS-01) dans isms_records.csv"
+    },
+    {
+      "stage": 1,
+      "ref": "4.1, 4.2",
+      "what": "Contexte et parties intéressées",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "5.2",
+      "what": "Politique de sécurité (PSSI)",
+      "ok": false,
+      "level": "blocker",
+      "fix": "La faire approuver et noter l'approbation (POL-01) dans isms_records.csv"
+    },
+    {
+      "stage": 1,
+      "ref": "6.1.2",
+      "what": "Méthode d'appréciation des risques",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "6.1.3, 8.2, 8.3",
+      "what": "Registre des risques et plan de traitement",
+      "ok": false,
+      "level": "blocker",
+      "fix": "La faire approuver et noter l'approbation (ISMS-04) dans isms_records.csv"
+    },
+    {
+      "stage": 1,
+      "ref": "6.1.3 d",
+      "what": "Déclaration d'applicabilité",
+      "ok": false,
+      "level": "blocker",
+      "fix": "Justifier pourquoi ces mesures ne s'appliquent pas : A.8.30"
+    },
+    {
+      "stage": 1,
+      "ref": "6.2",
+      "what": "Objectifs de sécurité",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "7.5",
+      "what": "Registre des documents et gestion des versions",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "A.5.24-A.5.26",
+      "what": "Procédure incidents",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "A.5.15-A.5.18",
+      "what": "Politique de contrôle d'accès",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "A.5.19-A.5.22",
+      "what": "Politique fournisseurs",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "A.5.9",
+      "what": "Inventaire des actifs",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "A.5.29, A.5.30",
+      "what": "Plan de continuité et plan de reprise informatique",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "7.5",
+      "what": "Aucun blanc dans les documents (7 trouvé(s))",
+      "ok": false,
+      "level": "watch",
+      "fix": "Compléter les marqueurs [À COMPLÉTER] avec les faits du client"
+    },
+    {
+      "stage": 2,
+      "ref": "9, 10",
+      "what": "SMSI en fonctionnement depuis 3 mois ou plus (0 à ce jour)",
+      "ok": false,
+      "level": "blocker",
+      "fix": "Faire tourner le SMSI dès maintenant ; prévoir l'audit au moins 3 mois après l'approbation de la politique et du périmètre"
+    },
+    {
+      "stage": 2,
+      "ref": "9.2",
+      "what": "Audit interne réalisé dans les 12 derniers mois",
+      "ok": false,
+      "level": "blocker",
+      "fix": "Réaliser l'audit interne complet prévu au programme (07) et l'enregistrer"
+    },
+    {
+      "stage": 2,
+      "ref": "9.3",
+      "what": "Revue de direction tenue après l'audit interne",
+      "ok": false,
+      "level": "blocker",
+      "fix": "Tenir la revue de direction (08) avec les résultats de l'audit interne et l'enregistrer"
+    },
+    {
+      "stage": 2,
+      "ref": "7.2, 7.3",
+      "what": "Sensibilisation réalisée et enregistrée",
+      "ok": false,
+      "level": "watch",
+      "fix": "Réaliser la formation prévue (06) et garder la feuille de présence"
+    },
+    {
+      "stage": 2,
+      "ref": "A.5.30",
+      "what": "Exercice de continuité réalisé dans les 12 derniers mois",
+      "ok": false,
+      "level": "watch",
+      "fix": "Réaliser l'exercice sur table (BCM-06) et l'enregistrer (type exercise)"
+    },
+    {
+      "stage": 2,
+      "ref": "8.1, 6.1.3",
+      "what": "Aucune exigence applicable non commencée (50 restante(s))",
+      "ok": false,
+      "level": "blocker",
+      "fix": "Les lancer ou les justifier dans la DdA : 4.4, 6.1.1, 6.1.2, 6.1.3, 6.2, 6.3, 7.1, 7.3"
+    },
+    {
+      "stage": 2,
+      "ref": "9.1",
+      "what": "Preuves de moins de 12 mois (0 expirée(s) à la date d'audit)",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 2,
+      "ref": "6.1.3",
+      "what": "Aucune dérogation expirée",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 2,
+      "ref": "10.2",
+      "what": "Aucune action urgente (P1) ISO 27001 en retard (26)",
+      "ok": false,
+      "level": "watch",
+      "fix": "Les clore ou noter pourquoi elles ont glissé : 4.1, 4.2, 4.3, 4.4, 5.1, 5.2, 5.3, 6.1.1"
+    },
+    {
+      "stage": 2,
+      "ref": "A.8.8",
+      "what": "Aucune faille exploitée restée ouverte sur les systèmes du client",
+      "ok": false,
+      "level": "blocker",
+      "fix": "Corriger et rescanner : GitLab account takeover via password reset; Linux kernel Dirty COW privilege escalation"
+    }
+  ],
+  "stage1": {
+    "ok": 9,
+    "n": 14,
+    "blockers": 4,
+    "watch": 1,
+    "ready": false
+  },
+  "stage2": {
+    "ok": 2,
+    "n": 10,
+    "blockers": 5,
+    "watch": 3,
+    "ready": false
+  }
+}

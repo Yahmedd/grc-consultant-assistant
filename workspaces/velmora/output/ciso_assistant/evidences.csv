@@ -1,0 +1,67 @@
+name,description,status,expiry_date,owner
+A.5.1 · Information Security Policy v1.2 approved by the management board; review date set for every June,Information Security Policy v1.2 approved by the management board; review date set for every June,approved,2027-06-12,Security Officer
+A.5.2 · Security RACI matrix v1.1 and appointment letter naming the Security Officer,Security RACI matrix v1.1 and appointment letter naming the Security Officer,approved,2027-03-02,CEO
+A.5.4 · Board minutes approving the security strategy and budget; management review minutes,Board minutes approving the security strategy and budget; management review minutes,approved,2027-06-12,CEO
+A.5.6 · Membership of a fintech threat-sharing group; quarterly threat briefing notes,Membership of a fintech threat-sharing group; quarterly threat briefing notes,expired,2026-11-28,Security Officer
+A.5.9 · Asset inventory (CMDB export) with owner and criticality for each asset,Asset inventory (CMDB export) with owner and criticality for each asset,approved,2027-09-05,IT Lead
+A.5.12 · Information Classification Standard v1.0 (4 levels) and labelling guide,Information Classification Standard v1.0 (4 levels) and labelling guide,approved,2027-04-18,Security Officer
+A.5.14 · Information Transfer Procedure; TLS 1.2+ enforced on all customer-facing endpoints,Information Transfer Procedure; TLS 1.2+ enforced on all customer-facing endpoints,approved,2027-05-20,IT Lead
+A.5.15 · Access Control Policy v1.1 (least privilege; role-based access),Access Control Policy v1.1 (least privilege; role-based access),approved,2027-05-02,Security Officer
+A.5.18 · Joiner-mover-leaver procedure; quarterly access review reports (last: Q3 2027),Joiner-mover-leaver procedure; quarterly access review reports (last: Q3 2027),approved,2027-10-03,IT Lead
+A.5.19 · Supplier Security Policy with tiering by critical or important function,Supplier Security Policy with tiering by critical or important function,approved,2027-02-14,Procurement Lead
+A.5.20 · Security addendum template (audit rights; breach notice within 24h; exit clauses) signed with all tier-1 suppliers,Security addendum template (audit rights; breach notice within 24h; exit clauses) signed with all tier-1 suppliers,approved,2027-07-09,Legal Counsel
+A.5.21 · Cloud and SaaS supplier review checklist; SOC 2 reports reviewed for tier-1 suppliers,Cloud and SaaS supplier review checklist; SOC 2 reports reviewed for tier-1 suppliers,approved,2027-08-21,Security Officer
+A.5.22 · Supplier monitoring register with yearly reassessment dates,Supplier monitoring register with yearly reassessment dates,approved,2027-09-15,Procurement Lead
+A.5.24 · Incident Management Procedure v1.1 with roles and severity levels,Incident Management Procedure v1.1 with roles and severity levels,approved,2027-04-30,Security Officer
+A.5.25 · Incident triage matrix; severity criteria aligned with DORA major-incident thresholds,Incident triage matrix; severity criteria aligned with DORA major-incident thresholds,approved,2027-04-30,Security Officer
+A.5.26 · Incident response playbooks (ransomware; account takeover; data leak),Incident response playbooks (ransomware; account takeover; data leak),approved,2027-05-28,Security Officer
+A.5.27 · Post-incident review template; lessons-learned log,Post-incident review template; lessons-learned log,approved,2027-08-02,Security Officer
+A.5.29 · Business Continuity Plan covering security during disruption,Business Continuity Plan covering security during disruption,approved,2027-06-25,COO
+A.5.31 · Register of legal and regulatory requirements (DORA; GDPR; PSD2) reviewed by Legal,Register of legal and regulatory requirements (DORA; GDPR; PSD2) reviewed by Legal,approved,2027-05-11,Legal Counsel
+A.5.35 · Internal audit report 2027 by an independent consultant,Internal audit report 2027 by an independent consultant,approved,2027-09-22,CEO
+A.5.36 · Monthly compliance checks against policies; results in management review,Monthly compliance checks against policies; results in management review,approved,2027-10-01,Security Officer
+A.6.1 · Background check procedure for new hires (proportionate to role),Background check procedure for new hires (proportionate to role),approved,2027-03-15,HR Lead
+A.6.2 · Employment contract security clauses and confidentiality agreement,Employment contract security clauses and confidentiality agreement,approved,2027-03-15,HR Lead
+A.6.8 · Security event reporting channel (email alias and chat channel) announced to all staff,Security event reporting channel (email alias and chat channel) announced to all staff,approved,2027-04-30,Security Officer
+A.8.2 · Privileged access register; admin accounts separate from daily accounts,Privileged access register; admin accounts separate from daily accounts,approved,2027-08-11,IT Lead
+A.8.5 · MFA enforced through the identity provider for all staff and admin access,MFA enforced through the identity provider for all staff and admin access,approved,2027-06-01,IT Lead
+A.8.7 · Endpoint protection deployed on all laptops; managed centrally,Endpoint protection deployed on all laptops; managed centrally,approved,2027-07-14,IT Lead
+A.8.8 · Vulnerability Management Procedure with fix deadlines by severity; weekly scan reports,Vulnerability Management Procedure with fix deadlines by severity; weekly scan reports,approved,2027-10-12,Security Officer
+A.8.9 · Configuration baselines for servers and laptops; drift checks monthly,Configuration baselines for servers and laptops; drift checks monthly,approved,2027-08-30,IT Lead
+A.8.13 · Backup Policy; daily encrypted backups; quarterly restore test reports,Backup Policy; daily encrypted backups; quarterly restore test reports,expired,2026-10-03,IT Lead
+A.8.15 · Central log platform; 12-month retention for security logs,Central log platform; 12-month retention for security logs,approved,2027-07-01,IT Lead
+A.8.16 · Alert rules for suspicious logins and privilege changes; on-call rota,Alert rules for suspicious logins and privilege changes; on-call rota,approved,2027-07-01,Security Officer
+A.8.19 · Software installation restricted to an approved catalogue on managed laptops,Software installation restricted to an approved catalogue on managed laptops,approved,2027-05-17,IT Lead
+A.8.20 · Network segmentation between production; staging and office networks,Network segmentation between production; staging and office networks,approved,2027-06-08,IT Lead
+A.8.24 · Cryptography Standard; data encrypted at rest (AES-256) and in transit (TLS 1.2+),Cryptography Standard; data encrypted at rest (AES-256) and in transit (TLS 1.2+),approved,2027-05-20,Security Officer
+A.8.25 · Secure Development Policy covering the whole development lifecycle,Secure Development Policy covering the whole development lifecycle,approved,2027-04-22,CTO
+A.8.27 · Architecture review checklist for new services,Architecture review checklist for new services,approved,2027-06-19,CTO
+A.8.29 · CI pipeline security gates (SAST; dependency scan; secret scan); yearly penetration test,CI pipeline security gates (SAST; dependency scan; secret scan); yearly penetration test,approved,2027-09-09,CTO
+A.8.32 · Change Management Procedure; changes approved in the ticketing tool,Change Management Procedure; changes approved in the ticketing tool,approved,2027-08-16,CTO
+A.5.3 · Segregation of duties matrix; production deploys need a second approver,Segregation of duties matrix; production deploys need a second approver,approved,2027-06-19,CTO
+A.5.5 · Contact list for authorities (national CSIRT; financial supervisor; data protection authority),Contact list for authorities (national CSIRT; financial supervisor; data protection authority),approved,2027-04-30,Security Officer
+A.5.7 · Threat intelligence process; monthly threat summary shared with IT and developers,Threat intelligence process; monthly threat summary shared with IT and developers,approved,2027-09-30,Security Officer
+A.5.10 · Acceptable Use Policy signed by all staff at onboarding,Acceptable Use Policy signed by all staff at onboarding,approved,2027-03-15,HR Lead
+A.5.13 · Labelling rules in the classification guide; document templates carry the label,Labelling rules in the classification guide; document templates carry the label,approved,2027-04-18,Security Officer
+A.5.16 · Identity lifecycle in the identity provider; one named account per person,Identity lifecycle in the identity provider; one named account per person,approved,2027-06-01,IT Lead
+A.5.34 · Privacy notice; records of processing; DPIA for the payment API,Privacy notice; records of processing; DPIA for the payment API,approved,2027-05-11,Data Protection Officer
+A.5.37 · Documented operating procedures for backups; deployments and on-call,Documented operating procedures for backups; deployments and on-call,approved,2027-08-16,IT Lead
+A.6.4 · Disciplinary process for security breaches in the staff handbook,Disciplinary process for security breaches in the staff handbook,approved,2027-03-15,HR Lead
+A.6.5 · Offboarding checklist covering access removal and return of equipment,Offboarding checklist covering access removal and return of equipment,approved,2027-10-03,HR Lead
+A.7.1 · Office badge access; data-centre perimeter inherited from the cloud provider (SOC 2 report reviewed),Office badge access; data-centre perimeter inherited from the cloud provider (SOC 2 report reviewed),approved,2027-08-21,IT Lead
+A.7.2 · Badge entry logs; visitor sign-in and escort rule,Badge entry logs; visitor sign-in and escort rule,approved,2027-07-20,Office Manager
+A.7.3 · Server room removed; office holds no production systems,Server room removed; office holds no production systems,approved,2027-07-20,IT Lead
+A.7.4 · Office alarm and CCTV at entrances; cloud data-centre monitoring inherited from the provider,Office alarm and CCTV at entrances; cloud data-centre monitoring inherited from the provider,expired,2026-12-10,Office Manager
+A.7.5 · Cloud provider multi-zone hosting for environmental threats (provider SOC 2 report),Cloud provider multi-zone hosting for environmental threats (provider SOC 2 report),approved,2027-08-21,IT Lead
+A.7.10 · Storage Media Procedure; USB storage blocked on managed laptops,Storage Media Procedure; USB storage blocked on managed laptops,approved,2027-05-17,IT Lead
+A.7.11 · Office UPS for network equipment; supporting utilities in data centres inherited from the provider,Office UPS for network equipment; supporting utilities in data centres inherited from the provider,approved,2027-08-21,IT Lead
+A.7.14 · Device wipe procedure and disposal certificates from the recycling supplier,Device wipe procedure and disposal certificates from the recycling supplier,approved,2027-09-12,IT Lead
+A.8.1 · Laptop management: disk encryption; screen lock and remote wipe enforced,Laptop management: disk encryption; screen lock and remote wipe enforced,approved,2027-07-14,IT Lead
+A.8.3 · Access to customer data limited by role in the payment platform; access logged,Access to customer data limited by role in the payment platform; access logged,approved,2027-08-11,CTO
+A.8.6 · Capacity monitoring dashboards with alerts on CPU; memory and storage,Capacity monitoring dashboards with alerts on CPU; memory and storage,approved,2027-07-01,IT Lead
+A.8.10 · Data retention schedule; automated deletion of expired transaction data,Data retention schedule; automated deletion of expired transaction data,approved,2027-06-30,Data Protection Officer
+A.8.21 · Network service security: managed firewall rules reviewed quarterly,Network service security: managed firewall rules reviewed quarterly,approved,2027-09-29,IT Lead
+A.8.22 · Network segmentation (see A.8.20); separate VPC per environment,Network segmentation (see A.8.20); separate VPC per environment,approved,2027-06-08,IT Lead
+A.8.23 · DNS filtering on managed laptops; malicious category blocking,DNS filtering on managed laptops; malicious category blocking,approved,2027-05-17,IT Lead
+A.8.26 · Security requirements checklist in every new feature ticket,Security requirements checklist in every new feature ticket,approved,2027-06-19,CTO
+A.8.31 · Separate development; staging and production environments with separate accounts,Separate development; staging and production environments with separate accounts,approved,2027-06-08,CTO

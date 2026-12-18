@@ -2,7 +2,16 @@
 
   py assistant.py list                                   list client workspaces
   py assistant.py new <slug> "Client name"               create a private client workspace
-  py assistant.py maturity <slug>                        ISO 27001 maturity report from assessment.csv
+  py assistant.py next <slug> [--fr]                      the engagement in order: what is done, what to run next
+  py assistant.py intake <slug> init [--fr]              scoping questionnaire (Excel) to send to the client
+  py assistant.py intake <slug>                          what applies and why, regulators, scoping report
+  py assistant.py evidence <slug> [YYYY-MM-DD] [--fr]    documents to request from the client (Excel to send back)
+  py assistant.py proposal <slug> [--fr]                 phases, days, timeline and price range from the intake
+  py assistant.py calendar <slug> [--fr]                 regulatory deadlines that apply (+ .ics for Outlook)
+  py assistant.py incident <slug> "YYYY-MM-DD HH:MM" [--personal-data] [--major] [--exploited] [--fr]
+                                                         who must be told, and by when, after an incident
+  py assistant.py policy <slug> <type|list> [--fr] [--polish]   draft a policy from the client profile
+  py assistant.py maturity <slug>                      ISO 27001 maturity report from assessment.csv
   py assistant.py supplier <slug> [supplier]             third-party assessment, risk register, PCI check
   py assistant.py gap <slug> init [--fr]                 ISO 27001 gap analysis: template + interview sheet
   py assistant.py gap <slug> [YYYY-MM-DD] [--fr]         score gap.csv: report, dated action plan, draft SoA
@@ -78,6 +87,28 @@ def main(argv):
             print(ai.init(ws, lang))
         else:
             print(ai.analyse(ws, rest[0] if rest else None, lang))
+    elif cmd == "intake":
+        from grc_assistant import intake
+        lang = "fr" if "--fr" in args else "en" if "--en" in args else None
+        rest = [a for a in args[1:] if a not in ("--fr", "--en", "--force")]
+        if rest and rest[0] == "init":
+            print(intake.init(ws, lang, "--force" in args))
+        else:
+            print(intake.run(ws, lang))
+    elif cmd in ("evidence", "proposal", "calendar", "policy", "isms", "domain", "ciso", "watch", "scan", "audit", "continuity"):
+        import importlib
+        mod = importlib.import_module(f"grc_assistant.{ {'evidence': 'evidence', 'proposal': 'proposal', 'calendar': 'calendar_', 'policy': 'policy', 'isms': 'isms', 'domain': 'domaincheck', 'ciso': 'ciso_export', 'watch': 'watch', 'scan': 'vulnscan', 'audit': 'audit_ready', 'continuity': 'continuity'}[cmd] }")
+        lang = "fr" if "--fr" in args else "en" if "--en" in args else None
+        rest = [a for a in args[1:] if not a.startswith("--")]
+        print(mod.run(ws, rest[0] if rest else None, lang, *([a for a in args if a.startswith("--") and a not in ("--fr", "--en")])))
+    elif cmd == "incident":
+        from grc_assistant import incident
+        rest = [a for a in args[1:] if not a.startswith("--")]
+        print(incident.run(ws, rest[0] if rest else None, "fr" if "--fr" in args else None,
+                           personal="--personal-data" in args, major="--major" in args, exploited="--exploited" in args))
+    elif cmd == "next":
+        from grc_assistant import workflow
+        print(workflow.show(ws, "fr" if "--fr" in args else "en"))
     elif cmd == "fill":
         from grc_assistant import excel
         if len(args) < 2:

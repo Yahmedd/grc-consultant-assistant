@@ -1,0 +1,13 @@
+id,key,name,type,owner,confidentiality,integrity,availability,notes
+AS-01,customer,Customer data,Information,Security Officer,3,3,2,
+AS-02,hr,Staff and HR data,Information,Security Officer,3,2,1,
+AS-03,card,Card data,Information,Security Officer,3,3,2,PCI DSS
+AS-04,hosting,Hosting: AWS (Paris region),System,Security Officer,3,3,3,
+AS-05,hosting,Hosting: OVHcloud,System,Security Officer,3,3,3,
+AS-06,email,Email and collaboration tools,System,Security Officer,2,2,2,
+AS-07,devices,Laptops and phones,Device,Security Officer,2,1,1,
+AS-08,ai,AI tools in use,System,Security Officer,2,2,1,
+AS-09,supplier,Nimbus Hosting,Supplier,Security Officer,2,2,2,
+AS-10,supplier,Clarivo HR,Supplier,Security Officer,2,2,2,
+AS-11,supplier,Sendora,Supplier,Security Officer,2,2,2,
+AS-12,staff,Staff and their know-how,People,Security Officer,2,1,2,

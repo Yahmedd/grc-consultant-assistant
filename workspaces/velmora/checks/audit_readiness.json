@@ -1,0 +1,211 @@
+{
+  "audit_date": "2027-06-01",
+  "checks": [
+    {
+      "stage": 1,
+      "ref": "4.3",
+      "what": "Périmètre du SMSI",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "4.1, 4.2",
+      "what": "Contexte et parties intéressées",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "5.2",
+      "what": "Politique de sécurité (PSSI)",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "6.1.2",
+      "what": "Méthode d'appréciation des risques",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "6.1.3, 8.2, 8.3",
+      "what": "Registre des risques et plan de traitement",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "6.1.3 d",
+      "what": "Déclaration d'applicabilité",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "6.2",
+      "what": "Objectifs de sécurité",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "7.5",
+      "what": "Registre des documents et gestion des versions",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "A.5.24-A.5.26",
+      "what": "Procédure incidents",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "A.5.15-A.5.18",
+      "what": "Politique de contrôle d'accès",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "A.5.19-A.5.22",
+      "what": "Politique fournisseurs",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "A.5.9",
+      "what": "Inventaire des actifs",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "A.5.29, A.5.30",
+      "what": "Plan de continuité et plan de reprise informatique",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 1,
+      "ref": "7.5",
+      "what": "Aucun blanc dans les documents (6 trouvé(s))",
+      "ok": false,
+      "level": "watch",
+      "fix": "Compléter les marqueurs [À COMPLÉTER] avec les faits du client"
+    },
+    {
+      "stage": 2,
+      "ref": "9, 10",
+      "what": "SMSI en fonctionnement depuis 3 mois ou plus (11 à ce jour)",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 2,
+      "ref": "9.2",
+      "what": "Audit interne réalisé dans les 12 derniers mois",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 2,
+      "ref": "9.3",
+      "what": "Revue de direction tenue après l'audit interne",
+      "ok": true,
+      "level": "blocker",
+      "fix": ""
+    },
+    {
+      "stage": 2,
+      "ref": "7.2, 7.3",
+      "what": "Sensibilisation réalisée et enregistrée",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 2,
+      "ref": "A.5.30",
+      "what": "Exercice de continuité réalisé dans les 12 derniers mois",
+      "ok": false,
+      "level": "watch",
+      "fix": "Réaliser l'exercice sur table (BCM-06) et l'enregistrer (type exercise)"
+    },
+    {
+      "stage": 2,
+      "ref": "8.1, 6.1.3",
+      "what": "Aucune exigence applicable non commencée (1 restante(s))",
+      "ok": false,
+      "level": "watch",
+      "fix": "Les lancer ou les justifier dans la DdA : A.8.28"
+    },
+    {
+      "stage": 2,
+      "ref": "9.1",
+      "what": "Preuves de moins de 12 mois (25 expirée(s) à la date d'audit)",
+      "ok": false,
+      "level": "watch",
+      "fix": "Renouveler : A.5.2, A.5.6, A.5.12, A.5.14, A.5.15, A.5.19, A.5.24, A.5.25"
+    },
+    {
+      "stage": 2,
+      "ref": "6.1.3",
+      "what": "Aucune dérogation expirée",
+      "ok": false,
+      "level": "watch",
+      "fix": "Renouveler ou clore : EX-01, EX-02"
+    },
+    {
+      "stage": 2,
+      "ref": "10.2",
+      "what": "Aucune action urgente (P1) ISO 27001 en retard (0)",
+      "ok": true,
+      "level": "watch",
+      "fix": ""
+    },
+    {
+      "stage": 2,
+      "ref": "A.8.8",
+      "what": "Aucune faille exploitée restée ouverte sur les systèmes du client",
+      "ok": false,
+      "level": "blocker",
+      "fix": "Corriger et rescanner : Windows CLFS driver privilege escalation; Atlassian Confluence OGNL injection; Fortinet FortiOS SSL VPN improper authentication; Fortinet FortiOS SSL VPN path traversal"
+    }
+  ],
+  "stage1": {
+    "ok": 13,
+    "n": 14,
+    "blockers": 0,
+    "watch": 1,
+    "ready": true
+  },
+  "stage2": {
+    "ok": 5,
+    "n": 10,
+    "blockers": 1,
+    "watch": 4,
+    "ready": false
+  }
+}

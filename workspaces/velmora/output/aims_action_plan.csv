@@ -1,0 +1,33 @@
+﻿priority,id,requirement,status,action,owner,target_date
+P1,4.2,"Know who expects what about your AI (clients, users, regulators)",implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P1,4.3,Define the scope of the AI management system,in progress,Finish the work and get it approved,to assign,2027-01-17
+P1,5.1,Management leads responsible AI,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P1,5.2,An approved AI policy,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P1,6.1.1,Plan actions for AI risks and opportunities,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P1,6.1.2,A defined method to assess AI risks,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P1,6.1.3,AI risk treatment and statement of applicability,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P1,7.1,Resources for AI governance,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P1,7.2,Competence of the people working on AI,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P1,7.4,Plan communication about AI,in progress,Finish the work and get it approved,to assign,2027-01-17
+P1,7.5,Control AI documents and records,in progress,Finish the work and get it approved,to assign,2027-01-17
+P1,8.1,Plan and control AI operations,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P1,8.2,Run AI risk assessments at planned times,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P1,9.1,Monitor and measure AI performance,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-01-17
+P3,A.2.4,AI policy reviewed at planned times,documented,Put it in place and start keeping records,to assign,2027-03-18
+P3,A.4.6,People and skills for AI documented,in progress,Finish the work and get it approved,to assign,2027-03-18
+P3,A.5.2,A process to assess AI impact,in progress,Finish the work and get it approved,to assign,2027-03-18
+P3,A.5.3,Impact assessments documented and kept,documented,Put it in place and start keeping records,to assign,2027-03-18
+P3,A.6.2.5,Controlled deployment,documented,Put it in place and start keeping records,to assign,2027-03-18
+P3,A.6.2.7,Technical documentation kept up to date,in progress,Finish the work and get it approved,to assign,2027-03-18
+P3,A.6.2.8,Event logs recorded,documented,Put it in place and start keeping records,to assign,2027-03-18
+P3,A.7.4,Data quality defined and checked,documented,Put it in place and start keeping records,to assign,2027-03-18
+P3,A.7.6,Data preparation documented,in progress,Finish the work and get it approved,to assign,2027-03-18
+P3,A.10.2,Responsibilities shared with partners and suppliers,in progress,Finish the work and get it approved,to assign,2027-03-18
+P4,A.3.2,Roles and responsibilities for AI,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-03-18
+P4,A.3.3,A way to report concerns about AI,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-03-18
+P4,A.4.3,Data resources documented,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-03-18
+P4,A.5.4,Impact on individuals and groups assessed,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-03-18
+P4,A.6.2.3,Design and development documented,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-03-18
+P4,A.8.4,Plan to tell users about AI incidents,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-03-18
+P4,A.8.5,Information owed to interested parties,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-03-18
+P4,A.10.3,Suppliers of AI components managed,implemented,"Collect proof an auditor will accept (records, logs, screenshots)",to assign,2027-03-18

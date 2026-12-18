@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-18",
+  "days": 30,
+  "stack": [
+    "Google Cloud (Belgium region)",
+    "Chrome",
+    "macOS",
+    "Linux Kernel",
+    "GitLab",
+    "Cloudflare",
+    "Python"
+  ],
+  "sources": {
+    "CISA KEV": "2026-12-18",
+    "CERT-FR alerte": "2026-12-18",
+    "CERT-FR avis": "2026-12-18"
+  },
+  "found": [
+    {
+      "source": "CISA KEV",
+      "id": "CVE-2026-52910",
+      "date": "2026-12-09",
+      "product": "Linux Kernel",
+      "title": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+      "detail": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+      "ransomware": false,
+      "exploited": true,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+      "stack": "Linux Kernel",
+      "exposed": true,
+      "owner": "CTO",
+      "fix_within_days": 3
+    },
+    {
+      "source": "CISA KEV",
+      "id": "CVE-2024-3157",
+      "date": "2026-12-16",
+      "product": "Google Chromium",
+      "title": "Google Chromium Out-of-Bounds Write Vulnerability",
+      "detail": "Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.",
+      "ransomware": false,
+      "exploited": true,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
+      "stack": "Chrome",
+      "exposed": false,
+      "owner": "CTO",
+      "fix_within_days": 7
+    },
+    {
+      "source": "CERT-FR avis",
+      "id": "CERTFR-2026-AVI-1738",
+      "date": "2026-12-15",
+      "product": "GitLab",
+      "title": "Vulnérabilité dans GitLab (15 décembre 2026)",
+      "detail": "Une vulnérabilité a été découverte dans GitLab. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
+      "ransomware": false,
+      "exploited": false,
+      "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1738/",
+      "stack": "GitLab",
+      "exposed": true,
+      "owner": "CTO",
+      "fix_within_days": 14
+    }
+  ]
+}

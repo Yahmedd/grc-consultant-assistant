@@ -1,0 +1,6 @@
+Plugin ID,CVE,CVSS v3.0 Base Score,Risk,Host,Protocol,Port,Name,Synopsis,Description,Solution,See Also,Plugin Output
+100000,CVE-2023-7028,10.0,Critical,10.40.1.5,tcp,443,GitLab account takeover via password reset,Fictional demo finding,,Upgrade GitLab,,
+100000,CVE-2016-5195,7.8,High,10.40.2.11,tcp,22,Linux kernel Dirty COW privilege escalation,Fictional demo finding,,Update the kernel,,
+100000,CVE-2016-5195,7.8,High,10.40.2.12,tcp,22,Linux kernel Dirty COW privilege escalation,Fictional demo finding,,Update the kernel,,
+100000,,6.5,Medium,10.40.1.5,tcp,443,Self-signed certificate on internal service,Fictional demo finding,,Use a trusted certificate,,
+100000,,0,None,10.40.2.11,tcp,0,Nessus scan information,Fictional demo finding,,,,
