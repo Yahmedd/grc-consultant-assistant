@@ -62,7 +62,7 @@ STR = {
         "lik_l": ["Unlikely", "Possible", "Likely", "Almost certain"], "imp_l": ["Minor", "Significant", "Serious", "Critical"],
         "lvl": {"Low": "Low", "Medium": "Medium", "High": "High", "Critical": "Critical"},
         "nav": {"profile": "Client profile", "steps": "Steps", "deadlines": "Deadlines", "glance": "At a glance", "overview": "Overview", "iso": "ISO 27001", "frameworks": "Regulations", "ai": "AI Act",
-                "suppliers": "Suppliers", "vulns": "Vulnerabilities", "questionnaires": "Questionnaires", "actions": "Actions", "register": "Evidence register"},
+                "suppliers": "Suppliers", "ebios": "EBIOS RM", "vulns": "Vulnerabilities", "questionnaires": "Questionnaires", "actions": "Actions", "register": "Evidence register"},
         "readiness": "ISO 27001 readiness", "of_req": "{n} applicable requirements",
         "p1": "Certification blockers", "p1_sub": "P1 actions, due within 30 days",
         "docs": "Required documents", "docs_sub": "written or better, out of {n}",
@@ -74,6 +74,10 @@ STR = {
         "fw_counts": "{m} met · {p} partial · {g} not started", "met_note": "Met = mapped controls implemented or evidenced on average.",
         "ai_title": "AI systems and AI Act category", "ai_sub": "First screening to confirm with legal counsel.",
         "sup_title": "Suppliers", "q_title": "Questionnaires",
+        "eb_title": "EBIOS RM risk analysis", "eb_sub": "Draft of {d}, to confirm in workshops with the client. Severity 1 to 4, likelihood 1 to 4.",
+        "eb_t": ["Risk sources retained", "Stakeholders in the danger zone", "Unacceptable risks", "Measures to do"],
+        "eb_h": ["out of {n} studied", "easiest paths for an attacker", "{n} once the plan is done", "out of {n} in the plan"],
+        "eb_cols": ["ID", "Scenario", "Before", "After", "Owner"],
         "v_title": "Vulnerabilities", "v_sub": "From the client's own vulnerability scans, checked against the list of flaws attackers are using right now. Fix the top of the list first.",
         "v_expl": "Used by attackers now", "v_expl_h": "found on your systems", "v_week": "To fix within 7 days", "v_week_h": "deadline set by the policy",
         "v_fixed": "Fixed since last scan", "v_fixed_h": "scan of {d}", "v_open": "Still open", "v_open_h": "{h} hosts scanned",
@@ -150,7 +154,7 @@ STR = {
         "lik_l": ["Peu probable", "Possible", "Probable", "Quasi certain"], "imp_l": ["Mineur", "Significatif", "Grave", "Critique"],
         "lvl": {"Low": "Faible", "Medium": "Moyen", "High": "Élevé", "Critical": "Critique"},
         "nav": {"profile": "Profil client", "steps": "Étapes", "deadlines": "Échéances", "glance": "En un coup d'œil", "overview": "Vue d'ensemble", "iso": "ISO 27001", "frameworks": "Réglementations", "ai": "AI Act",
-                "suppliers": "Fournisseurs", "vulns": "Vulnérabilités", "questionnaires": "Questionnaires", "actions": "Actions", "register": "Registre des preuves"},
+                "suppliers": "Fournisseurs", "ebios": "EBIOS RM", "vulns": "Vulnérabilités", "questionnaires": "Questionnaires", "actions": "Actions", "register": "Registre des preuves"},
         "readiness": "Préparation ISO 27001", "of_req": "{n} exigences applicables",
         "p1": "Points bloquants", "p1_sub": "actions P1, à traiter sous 30 jours",
         "docs": "Documents exigés", "docs_sub": "au moins rédigés, sur {n}",
@@ -162,6 +166,10 @@ STR = {
         "fw_counts": "{m} atteintes · {p} partielles · {g} non commencées", "met_note": "Atteinte = mesures associées mises en œuvre ou prouvées en moyenne.",
         "ai_title": "Systèmes d'IA et catégorie AI Act", "ai_sub": "Premier filtrage à confirmer avec un conseil juridique.",
         "sup_title": "Fournisseurs", "q_title": "Questionnaires",
+        "eb_title": "Analyse de risque EBIOS RM", "eb_sub": "Projet du {d}, à confirmer en atelier avec le client. Gravité de 1 à 4, vraisemblance de 1 à 4.",
+        "eb_t": ["Sources de risque retenues", "Parties prenantes en zone de danger", "Risques inacceptables", "Mesures à faire"],
+        "eb_h": ["sur {n} étudiées", "chemins les plus faciles pour un attaquant", "{n} une fois le plan réalisé", "sur {n} dans le plan"],
+        "eb_cols": ["ID", "Scénario", "Avant", "Après", "Responsable"],
         "v_title": "Vulnérabilités", "v_sub": "D'après les scans de vulnérabilités du client, rapprochés de la liste des failles exploitées en ce moment par des attaquants. Corriger le haut de la liste d'abord.",
         "v_expl": "Exploitées en ce moment", "v_expl_h": "trouvées sur vos systèmes", "v_week": "À corriger sous 7 jours", "v_week_h": "délai fixé par la politique",
         "v_fixed": "Corrigées depuis le dernier scan", "v_fixed_h": "scan du {d}", "v_open": "Toujours ouvertes", "v_open_h": "{h} hôtes scannés",
@@ -284,6 +292,15 @@ def _vulns(ws, asof):
     return out
 
 
+def _ebios(ws, lang):
+    """Summary of the latest EBIOS RM analysis, in the dashboard's language when it was run in both."""
+    sfx = gap._sfx(lang)
+    for p in (ws.dir / "checks" / f"ebios_summary{x}.json" for x in (sfx, "" if sfx else "_fr")):
+        if p.exists():
+            return json.loads(p.read_text(encoding="utf-8"))
+    return None
+
+
 def build(ws, start=None, lang=None):
     lang = gap._lang(ws, lang)
     data = register.build(ws, start, lang)
@@ -316,6 +333,7 @@ def build(ws, start=None, lang=None):
     view["fresh"] = _freshness(iso, data["date"])
     view["exc"] = [e for e in data.get("exceptions", []) if e["state"] != "closed"]
     view["vuln"] = _vulns(ws, data["date"])
+    view["ebios"] = _ebios(ws, lang)
     if (ws.output / "isms").exists() and iso:
         from . import audit_ready
         a = audit_ready.check(ws, None, lang)
@@ -775,6 +793,14 @@ if(D.ai) add('ai',`<h2>${esc(S.ai_title)}</h2><p class="sub">${esc(S.ai_sub)}</p
 // suppliers
 if(D.suppliers) add('suppliers',`<h2>${esc(S.sup_title)}</h2><div class="card" style="padding:0"><table><thead><tr>${S.cols_sup.map((c,i)=>`<th${i>=2&&i<=5?' class="n"':''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${D.suppliers.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td class="muted">${esc(x.service)}</td><td class="n">${x.tier}</td><td class="n">${x.risks}</td><td class="n">${x.high_risks}</td><td class="n">${x.residual_high}</td><td>${esc(x.owner)}</td></tr>`).join('')}</tbody></table></div>`);
 
+// EBIOS RM: the four figures management asks for, then each risk before and after treatment
+if(D.ebios){const E=D.ebios,bad=(g,v)=>(g===4&&v>=3)||(g>=3&&v===4),n=(a,b)=>E.risks.filter(r=>bad(r[a],r[b])).length,b=n('g','v');
+ const T=[[E.retained,E.sources],[E.danger.length,0],[b,n('g2','v2')],[E.open,E.measures]];
+ const lv=(g,v,l)=>`<span class="mono">G${g} V${v}</span> <span class="${bad(g,v)?'p1':'muted'}">${esc(l)}</span>`;
+ add('ebios',`<h2>${esc(S.eb_title)}</h2><p class="sub">${esc(S.eb_sub.replace('{d}',E.date))}</p>
+ <div class="tiles" style="--n:4">${T.map((t,i)=>`<div class="card tile"><div class="lbl">${esc(S.eb_t[i])}</div><div class="val ${i===2&&b?'p1':''}">${t[0]}</div><div class="hint">${esc(S.eb_h[i].replace('{n}',t[1]))}</div></div>`).join('')}</div>
+ <div class="card" style="padding:0"><table><thead><tr>${S.eb_cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${E.risks.map(r=>`<tr><td class="mono">${esc(r.id)}</td><td>${esc(r.name)}</td><td>${lv(r.g,r.v,r.lvl)}</td><td>${lv(r.g2,r.v2,r.lvl2)}</td><td class="muted">${esc(r.owner)}</td></tr>`).join('')}</tbody></table></div>`);}
+
 // vulnerabilities: imported scans + threat watch
 if(D.vuln){const V=D.vuln,SC=V.scan,W=V.watch;let h=`<h2>${esc(S.v_title)}</h2><p class="sub">${esc(S.v_sub)}</p>`;
  if(SC){const it=SC.items,x=it.filter(v=>v.exploited).length,wk=it.filter(v=>v.fix_within_days<=7).length;
@@ -820,7 +846,7 @@ function drawRegister(){const f=document.getElementById('rfw').value,s=document.
 M.insertAdjacentHTML('beforeend',`<footer>${esc(S.foot)}</footer>`);
 
 // nav with scroll spy
-const nav=document.getElementById('nav'), key={profile:'profile',steps:'steps',deadlines:'deadlines',glance:'glance',overview:'overview',iso:'iso',ai:'ai',suppliers:'suppliers',vulns:'vulns',questionnaires:'questionnaires',actions:'actions',register:'register'};
+const nav=document.getElementById('nav'), key={profile:'profile',steps:'steps',deadlines:'deadlines',glance:'glance',overview:'overview',iso:'iso',ai:'ai',suppliers:'suppliers',ebios:'ebios',vulns:'vulns',questionnaires:'questionnaires',actions:'actions',register:'register'};
 nav.innerHTML=sections.map(id=>`<a href="#${id}" data-id="${id}">${esc(S.nav[key[id]])}</a>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));}),{rootMargin:'-30% 0px -60% 0px'});
 sections.forEach(id=>io.observe(document.getElementById(id)));

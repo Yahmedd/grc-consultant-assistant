@@ -1,0 +1,61 @@
+id,split,question,expected_control
+EN01,tuning,"When was your information security policy last approved, and by whom?",A.5.1
+EN02,tuning,Does senior leadership set aside a budget for security?,A.5.4
+EN03,tuning,Do you take part in a threat-sharing community for your sector?,A.5.6
+EN04,tuning,Can one developer push code to production alone?,A.5.3|A.8.32
+EN05,tuning,Do you mark confidential documents as such?,A.5.13|A.5.12
+EN06,tuning,Do staff sign rules on the use of company equipment?,A.5.10
+EN07,tuning,How are files with customer data sent to third parties?,A.5.14
+EN08,tuning,Are user permissions limited to what each job requires?,A.5.15|A.8.3
+EN09,tuning,"Does every user have a personal login, with no shared accounts?",A.5.16
+EN10,tuning,How often do you recertify user access?,A.5.18
+EN11,tuning,Must your critical vendors tell you about a breach within a set time?,A.5.20
+EN12,tuning,Do you read the SOC 2 reports of your cloud vendors?,A.5.21
+EN13,tuning,How do you rank the severity of an incident?,A.5.25|A.5.24
+EN14,tuning,Do you have a playbook for ransomware?,A.5.26
+EN15,tuning,Have you tested failover to your secondary region?,A.8.14|A.5.30
+EN16,tuning,Do you screen candidates before hiring them?,A.6.1
+EN17,tuning,What share of employees completed security awareness training?,A.6.3
+EN18,tuning,Are USB sticks allowed on company laptops?,A.7.10
+EN19,tuning,Do administrators use a separate account for daily work?,A.8.2
+EN20,tuning,Is a penetration test carried out at least once a year?,A.8.29
+EN21,tuning,Is your company certified to ISO/IEC 27001?,none
+EN22,tuning,Do you run a public bug bounty programme?,none
+EN23,tuning,What is the limit of your cyber insurance policy?,none
+EN24,tuning,What uptime do you commit to in your service level agreement?,none
+EN25,tuning,In which country is our data stored?,none
+EN26,tuning,Can customers bring their own encryption keys?,none
+EN27,tuning,How many people does your company employ?,none
+EN28,tuning,Do you use customer data to train AI models?,none
+EN29,tuning,Do you have a policy for remote working?,none
+EN30,tuning,Do you publish a carbon footprint report?,none
+EN31,held-out,Do you hold a review after each incident to learn from it?,A.5.27
+EN32,held-out,Can you preserve digital evidence for an investigation?,A.5.28
+EN33,held-out,How would you keep operating securely during a major disruption?,A.5.29|A.5.30
+EN34,held-out,Which laws and regulations apply to your security programme?,A.5.31
+EN35,held-out,Has an external party audited your security programme?,A.5.35
+EN36,held-out,Have you carried out a data protection impact assessment?,A.5.34
+EN37,held-out,Do employment contracts contain a confidentiality clause?,A.6.2
+EN38,held-out,What happens to an employee who breaks the security rules?,A.6.4
+EN39,held-out,"When someone leaves the company, how do you get their equipment back?",A.6.5
+EN40,held-out,How can an employee raise the alarm about a suspicious email?,A.6.8
+EN41,held-out,Do you keep a record of who enters your offices?,A.7.2
+EN42,held-out,What happens to a laptop at the end of its life?,A.7.14
+EN43,held-out,Can a lost laptop be wiped from a distance?,A.8.1
+EN44,held-out,Are laptops protected against malware?,A.8.7
+EN45,held-out,How fast do you fix critical vulnerabilities?,A.8.8
+EN46,held-out,For how long do you keep security logs?,A.8.15
+EN47,held-out,Is real customer data used in your test environment?,A.8.11|A.8.31
+EN48,held-out,Do you delete our data once it is no longer needed?,A.8.10
+EN49,held-out,Do developers follow a secure coding guideline?,A.8.28
+EN50,held-out,Is access to malicious websites blocked?,A.8.23
+EN51,held-out,Do you hold a SOC 2 Type II report for your own service?,none
+EN52,held-out,Are cryptographic keys kept in a hardware security module?,none
+EN53,held-out,Are system clocks synchronised to a common time source?,none
+EN54,held-out,Can our users log in through our own SAML single sign-on?,none
+EN55,held-out,Is your source code held in escrow?,none
+EN56,held-out,Have you had a personal data breach in the last three years?,none
+EN57,held-out,Do you have a whistleblowing channel for ethical concerns?,none
+EN58,held-out,What was your annual revenue last year?,none
+EN59,held-out,Which subprocessors will handle our data?,none
+EN60,held-out,Are you preparing for post-quantum cryptography?,none

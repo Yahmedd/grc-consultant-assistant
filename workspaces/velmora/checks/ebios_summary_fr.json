@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-18",
+ "sources": 6,
+ "retained": 4,
+ "danger": [
+  "Nimbus Hosting",
+  "Clarivo HR",
+  "Commerçants connectés par API"
+ ],
+ "risks": [
+  {
+   "id": "RS1",
+   "name": "Le groupe atteint les données de cartes via un hébergeur ou un accès distant exposé, puis les exfiltre",
+   "g": 4,
+   "v": 4,
+   "lvl": "Inacceptable",
+   "g2": 4,
+   "v2": 2,
+   "lvl2": "À réduire",
+   "owner": "Responsable sécurité"
+  },
+  {
+   "id": "RS2",
+   "name": "Le groupe entre par un équipement exposé non corrigé, puis chiffre les systèmes de paiement et leurs sauvegardes",
+   "g": 4,
+   "v": 4,
+   "lvl": "Inacceptable",
+   "g2": 3,
+   "v2": 2,
+   "lvl2": "À réduire",
+   "owner": "Responsable des paiements"
+  },
+  {
+   "id": "RS3",
+   "name": "Le réseau recrute ou piège un salarié pour modifier des ordres de paiement et désactiver les règles anti-fraude",
+   "g": 4,
+   "v": 2,
+   "lvl": "À réduire",
+   "g2": 4,
+   "v2": 1,
+   "lvl2": "Acceptable",
+   "owner": "Responsable des paiements"
+  },
+  {
+   "id": "RS4",
+   "name": "Un salarié exporte les données d'identité des clients et les revend",
+   "g": 4,
+   "v": 2,
+   "lvl": "À réduire",
+   "g2": 4,
+   "v2": 1,
+   "lvl2": "Acceptable",
+   "owner": "Responsable sécurité"
+  }
+ ],
+ "measures": 13,
+ "open": 6
+}

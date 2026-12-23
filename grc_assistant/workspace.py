@@ -1,6 +1,6 @@
 """Client workspaces: one folder per client under workspaces/.
 
-Only the fictional demo (workspaces/velmora) is published. Every other workspace
+Only the two fictional demos (velmora, brightlane) are published. Every other workspace
 is ignored by git, so real client data stays on this machine.
 """
 import json

@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-18",
+ "sources": 5,
+ "retained": 4,
+ "danger": [
+  "Open-source model and dataset hubs"
+ ],
+ "risks": [
+  {
+   "id": "RS1",
+   "name": "The competitor steals the model weights through a stolen cloud or code-repository account",
+   "g": 4,
+   "v": 2,
+   "lvl": "Reduce",
+   "g2": 4,
+   "v2": 1,
+   "lvl2": "Acceptable",
+   "owner": "CEO (acting security lead)"
+  },
+  {
+   "id": "RS2",
+   "name": "The group exploits a flaw in an internet-facing service, copies data, then threatens to publish it",
+   "g": 4,
+   "v": 4,
+   "lvl": "Unacceptable",
+   "g2": 3,
+   "v2": 2,
+   "lvl2": "Reduce",
+   "owner": "CEO (acting security lead)"
+  },
+  {
+   "id": "RS3",
+   "name": "The attacker plants malicious code through the build pipeline or a poisoned open-source model, which reaches customers",
+   "g": 4,
+   "v": 2,
+   "lvl": "Reduce",
+   "g2": 3,
+   "v2": 1,
+   "lvl2": "Acceptable",
+   "owner": "CEO (acting security lead)"
+  },
+  {
+   "id": "RS4",
+   "name": "A departing employee copies models and code to a personal account",
+   "g": 4,
+   "v": 3,
+   "lvl": "Unacceptable",
+   "g2": 4,
+   "v2": 1,
+   "lvl2": "Acceptable",
+   "owner": "CEO (acting security lead)"
+  }
+ ],
+ "measures": 10,
+ "open": 10
+}

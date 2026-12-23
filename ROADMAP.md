@@ -18,7 +18,7 @@ This project fills that gap: **an offline-first workbench for a GRC consultant, 
 |---|---|---|---|
 | 1 | Core (done) | CLI, client workspaces, maturity, supplier, questionnaire, ask | Base |
 | A | Evidence register + client dashboard (done 17 Dec 2026) | One register read by every module; offline HTML dashboard EN/FR | Sales demo |
-| 2 | Retrieval you can trust | Multilingual embeddings (bge-m3) for French questionnaires; keyword + meaning hybrid search (control IDs like "A.8.24"); reranker; 50+ test questions per language with recall@5 and an "abstain" set where no evidence exists | Most-used feature; French market |
+| 2 | Retrieval you can trust (trust test done 23 Dec 2026: `tests/trust`; hybrid search and reranker open) | Multilingual embeddings (bge-m3) for French questionnaires; keyword + meaning hybrid search (control IDs like "A.8.24"); reranker; 50+ test questions per language with recall@5 and an "abstain" set where no evidence exists | Most-used feature; French market |
 | 3 | 2027 regulations | Add CRA, AI Act and ISO 42001 to the harmonised control set; incident reporting clock (NIS2 24h/72h/1 month, CRA 24h early warning, DORA major incident, GDPR 72h) | Deadlines land in 2027; quick to build |
 | 4 | AI governance (first version done 17 Dec 2026: `ai` command) | AI system inventory, AI Act risk classification, ISO 42001 gap check, NIST AI RMF mapping | Named in job ads; few open tools |
 | 5 | Local language model | Ollama on 127.0.0.1 only (Qwen3 4B or Gemma 3 4B) to word answers; every claim must cite an evidence ID that exists in that client's folder; prompt-injection test set | Better answers without losing the evidence-only rule |

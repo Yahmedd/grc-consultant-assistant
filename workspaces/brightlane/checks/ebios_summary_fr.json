@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-18",
+ "sources": 5,
+ "retained": 4,
+ "danger": [
+  "Plateformes ouvertes de modèles et de jeux de données"
+ ],
+ "risks": [
+  {
+   "id": "RS1",
+   "name": "Le concurrent vole les poids des modèles via un compte cloud ou de dépôt de code dérobé",
+   "g": 4,
+   "v": 2,
+   "lvl": "À réduire",
+   "g2": 4,
+   "v2": 1,
+   "lvl2": "Acceptable",
+   "owner": "Dirigeant (sécurité par intérim)"
+  },
+  {
+   "id": "RS2",
+   "name": "Le groupe exploite une faille d'un service exposé, copie des données puis menace de les publier",
+   "g": 4,
+   "v": 4,
+   "lvl": "Inacceptable",
+   "g2": 3,
+   "v2": 2,
+   "lvl2": "À réduire",
+   "owner": "Dirigeant (sécurité par intérim)"
+  },
+  {
+   "id": "RS3",
+   "name": "L'attaquant introduit du code malveillant par la chaîne d'intégration ou un modèle open source piégé, qui arrive chez les clients",
+   "g": 4,
+   "v": 2,
+   "lvl": "À réduire",
+   "g2": 3,
+   "v2": 1,
+   "lvl2": "Acceptable",
+   "owner": "Dirigeant (sécurité par intérim)"
+  },
+  {
+   "id": "RS4",
+   "name": "Un salarié sur le départ copie modèles et code vers un compte personnel",
+   "g": 4,
+   "v": 3,
+   "lvl": "Inacceptable",
+   "g2": 4,
+   "v2": 1,
+   "lvl2": "Acceptable",
+   "owner": "Dirigeant (sécurité par intérim)"
+  }
+ ],
+ "measures": 10,
+ "open": 10
+}

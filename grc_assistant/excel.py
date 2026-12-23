@@ -19,6 +19,7 @@ ID_HEADER = re.compile(r"^(id|n°|no\.?|num|#|r[ée]f)", re.I)
 FRENCH = re.compile(r"[éèêàùçô]|\b(vous|votre|vos|est-ce|avez|êtes|les|des|une|pour|sont|quelle|comment)\b", re.I)
 
 VERDICT_FR = {"Yes": "Oui", "Partially": "Partiellement", "Not yet": "Pas encore", "Unknown": "À vérifier"}
+NO_EVIDENCE_FR = "Aucune preuve enregistrée. Question à poser au client. Mesure la plus proche : "
 GREEN, YELLOW = "C6EFCE", "FFEB9C"
 EXTRA = ["Assistant: ISO 27001 control", "Assistant: evidence status", "Assistant: to check before sending"]
 
@@ -49,6 +50,8 @@ def _french(question):
 def _wording(draft, french):
     if not french:
         return draft["answer"]
+    if draft["verdict"] == "No evidence":
+        return NO_EVIDENCE_FR + draft["control"] + "."
     verdict = VERDICT_FR.get(draft["verdict"], draft["verdict"])
     body = draft["answer"].split(". ", 1)[1] if ". " in draft["answer"] else draft["answer"]
     return f"{verdict}. {body}"

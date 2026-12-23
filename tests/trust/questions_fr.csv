@@ -1,0 +1,61 @@
+id,split,question,expected_control
+FR01,tuning,Votre politique de sécurité est-elle validée par le conseil de direction ?,A.5.1
+FR02,tuning,Avez-vous nommé un responsable de la sécurité par écrit ?,A.5.2
+FR03,tuning,Tenez-vous à jour un inventaire de vos actifs informatiques ?,A.5.9
+FR04,tuning,Combien de niveaux de classification utilisez-vous pour vos informations ?,A.5.12
+FR05,tuning,Les droits d'accès sont-ils attribués selon le moindre privilège ?,A.5.15
+FR06,tuning,Comment classez-vous vos fournisseurs selon leur criticité ?,A.5.19
+FR07,tuning,Réévaluez-vous vos fournisseurs chaque année ?,A.5.22
+FR08,tuning,Avez-vous un plan de sortie de votre fournisseur cloud ?,A.5.23
+FR09,tuning,"Qui contactez-vous en cas d'incident majeur : autorité, CSIRT, régulateur ?",A.5.5
+FR10,tuning,Suivez-vous l'évolution des menaces cyber ?,A.5.7
+FR11,tuning,Vérifiez-vous les antécédents des candidats avant l'embauche ?,A.6.1
+FR12,tuning,Quel pourcentage de salariés a terminé la sensibilisation à la sécurité ?,A.6.3
+FR13,tuning,L'entrée de vos bureaux est-elle contrôlée par badge ?,A.7.2|A.7.1
+FR14,tuning,Vos locaux sont-ils équipés d'alarmes et de caméras ?,A.7.4
+FR15,tuning,Les disques des ordinateurs portables sont-ils chiffrés ?,A.8.1|A.8.24
+FR16,tuning,Les comptes administrateurs sont-ils séparés des comptes quotidiens ?,A.8.2
+FR17,tuning,Quand avez-vous testé la restauration de vos sauvegardes ?,A.8.13
+FR18,tuning,Recevez-vous une alerte en cas de connexion suspecte ?,A.8.16
+FR19,tuning,Les salariés peuvent-ils installer n'importe quel logiciel ?,A.8.19
+FR20,tuning,Vos environnements de développement et de production sont-ils séparés ?,A.8.31
+FR21,tuning,Êtes-vous certifié ISO 27001 ?,none
+FR22,tuning,Quel est le montant garanti par votre assurance cyber ?,none
+FR23,tuning,Avez-vous un programme de bug bounty ouvert au public ?,none
+FR24,tuning,Quel taux de disponibilité garantissez-vous par contrat ?,none
+FR25,tuning,Dans quel pays nos données sont-elles hébergées ?,none
+FR26,tuning,Vos serveurs sont-ils synchronisés sur une même source de temps ?,none
+FR27,tuning,Quel est votre chiffre d'affaires annuel ?,none
+FR28,tuning,Les données de nos clients servent-elles à entraîner une intelligence artificielle ?,none
+FR29,tuning,Avez-vous une charte de télétravail ?,none
+FR30,tuning,Publiez-vous un bilan carbone ?,none
+FR31,held-out,Tirez-vous les leçons des incidents passés ?,A.5.27
+FR32,held-out,Quels sont vos objectifs de reprise (RTO et RPO) ?,A.5.30
+FR33,held-out,Tenez-vous un registre des traitements de données personnelles ?,A.5.34
+FR34,held-out,Un auditeur indépendant a-t-il contrôlé votre sécurité ?,A.5.35
+FR35,held-out,Vos procédures d'exploitation sont-elles écrites ?,A.5.37
+FR36,held-out,Les salariés signent-ils un engagement de confidentialité ?,A.6.2
+FR37,held-out,Que se passe-t-il pour les accès d'un salarié qui quitte l'entreprise ?,A.6.5|A.5.18
+FR38,held-out,Comment un salarié peut-il signaler un événement suspect ?,A.6.8
+FR39,held-out,Les clés USB sont-elles bloquées sur les postes ?,A.7.10
+FR40,held-out,Comment effacez-vous le matériel avant de vous en séparer ?,A.7.14
+FR41,held-out,Utilisez-vous une double authentification pour tous les salariés ?,A.8.5
+FR42,held-out,Surveillez-vous la capacité de vos serveurs ?,A.8.6
+FR43,held-out,Disposez-vous d'un antivirus géré de façon centralisée ?,A.8.7
+FR44,held-out,Appliquez-vous des configurations types durcies à vos serveurs ?,A.8.9
+FR45,held-out,Pendant combien de temps conservez-vous les données de transactions ?,A.8.10
+FR46,held-out,Les données clients sont-elles masquées dans l'environnement de test ?,A.8.11|A.8.31
+FR47,held-out,Le réseau de production est-il isolé du réseau des bureaux ?,A.8.20|A.8.22
+FR48,held-out,Quel algorithme utilisez-vous pour chiffrer les données stockées ?,A.8.24
+FR49,held-out,Faites-vous réaliser des tests d'intrusion ?,A.8.29
+FR50,held-out,Comment validez-vous un changement avant sa mise en production ?,A.8.32
+FR51,held-out,Êtes-vous hébergeur de données de santé certifié (HDS) ?,none
+FR52,held-out,Votre service est-il qualifié SecNumCloud ?,none
+FR53,held-out,Les clés de chiffrement sont-elles stockées dans un module matériel (HSM) ?,none
+FR54,held-out,Nos utilisateurs peuvent-ils se connecter avec notre propre annuaire (SSO) ?,none
+FR55,held-out,Combien de violations de données avez-vous notifiées à la CNIL ?,none
+FR56,held-out,Votre code source est-il déposé chez un tiers séquestre ?,none
+FR57,held-out,Quelle est la liste de vos sous-traitants ultérieurs ?,none
+FR58,held-out,Avez-vous un dispositif de lanceurs d'alerte ?,none
+FR59,held-out,Votre site est-il accessible aux personnes handicapées (RGAA) ?,none
+FR60,held-out,Combien d'ingénieurs travaillent dans votre équipe sécurité ?,none

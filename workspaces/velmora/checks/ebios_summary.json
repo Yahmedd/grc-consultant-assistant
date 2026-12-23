@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-18",
+ "sources": 6,
+ "retained": 4,
+ "danger": [
+  "Nimbus Hosting",
+  "Clarivo HR",
+  "Merchants connected by API"
+ ],
+ "risks": [
+  {
+   "id": "RS1",
+   "name": "The group reaches the card data through a hosting supplier or an exposed remote access, then copies it out",
+   "g": 4,
+   "v": 4,
+   "lvl": "Unacceptable",
+   "g2": 4,
+   "v2": 2,
+   "lvl2": "Reduce",
+   "owner": "Security Officer"
+  },
+  {
+   "id": "RS2",
+   "name": "The group gets in through an unpatched internet-facing device, then encrypts the payment systems and their backups",
+   "g": 4,
+   "v": 4,
+   "lvl": "Unacceptable",
+   "g2": 3,
+   "v2": 2,
+   "lvl2": "Reduce",
+   "owner": "Head of Payments"
+  },
+  {
+   "id": "RS3",
+   "name": "The fraud ring recruits or tricks an employee to change payment orders and switch off fraud rules",
+   "g": 4,
+   "v": 2,
+   "lvl": "Reduce",
+   "g2": 4,
+   "v2": 1,
+   "lvl2": "Acceptable",
+   "owner": "Head of Payments"
+  },
+  {
+   "id": "RS4",
+   "name": "An employee exports customer identity data and sells it",
+   "g": 4,
+   "v": 2,
+   "lvl": "Reduce",
+   "g2": 4,
+   "v2": 1,
+   "lvl2": "Acceptable",
+   "owner": "Security Officer"
+  }
+ ],
+ "measures": 13,
+ "open": 6
+}

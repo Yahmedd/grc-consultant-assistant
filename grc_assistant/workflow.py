@@ -28,6 +28,9 @@ STEPS = [
     ("isms", "Build the ISMS", "Construire le SMSI",
      "Scope, risk register, objectives, training, audit programme, management review",
      "Périmètre, registre des risques, objectifs, formation, programme d'audit, revue de direction", "isms {s}"),
+    ("ebios", "Run the EBIOS RM analysis", "Mener l'analyse EBIOS RM",
+     "The five workshops of the French risk method, drafted from the files above", "Les cinq ateliers de la méthode EBIOS RM, préparés à partir des fichiers ci-dessus",
+     "ebios {s}"),
     ("questionnaires", "Answer customer questionnaires", "Répondre aux questionnaires clients",
      "Draft answers grounded in the client's evidence", "Réponses fondées sur les preuves du client", "kb {s}  ->  answer / fill {s} <file>"),
     ("dashboard", "Build the client dashboard", "Produire le tableau de bord client",
@@ -56,6 +59,7 @@ def status(ws):
         "policy": any((ws.output / "policies").glob("*.md")) if (ws.output / "policies").exists() else False,
         "evidence": any(ws.output.glob("evidence_request*.xlsx")),
         "isms": (ws.output / "isms").exists() and any((ws.output / "isms").glob("isms_registers*.xlsx")),
+        "ebios": any((ws.output / "ebios").glob("05_risk_treatment*.md")) if (ws.output / "ebios").exists() else False,
         "gap": has_iso,
         "ai": (ws.dir / "ai_systems.csv").exists(),
         "supplier": (ws.dir / "suppliers" / "suppliers.csv").exists(),
@@ -64,6 +68,8 @@ def status(ws):
         "review": reviews >= 2,
     }
     skip = {
+        # a French method: proposed to clients in France, kept for anyone who already ran it
+        "ebios": prof is not None and ans.get("country") != "fr" and not done["ebios"],
         "ai": prof is not None and "aiact" not in keys and not done["ai"],
         "supplier": prof is not None and not ans.get("key_suppliers") and not done["supplier"],
     }

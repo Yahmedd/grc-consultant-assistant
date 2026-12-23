@@ -278,6 +278,12 @@ def run(ws, day=None, lang=None, *flags):
          [[m["id"], m["name"], ", ".join(m["controls"]), ", ".join(m["risks"]), m["status"], m["due"], m["owner"]] for m in plan], None),
     ]
     isms._xlsx(out / f"ebios_workbook{sfx}.xlsx", sheets)
+    # summary read by the dashboard
+    (ws.dir / "checks").mkdir(exist_ok=True)
+    (ws.dir / "checks" / f"ebios_summary{sfx}.json").write_text(json.dumps({
+        "date": d.isoformat(), "sources": len(pairs), "retained": sum(p["retained"] for p in pairs), "danger": [p["name"] for p in danger],
+        "risks": [{k: r[k] for k in ("id", "name", "g", "v", "lvl", "g2", "v2", "lvl2", "owner")} for r in risks],
+        "measures": len(plan), "open": sum(m["due"] != "-" for m in plan)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     bad = sum(r["lvl"] == t("Unacceptable", "Inacceptable") for r in risks)
     bad2 = sum(r["lvl2"] == t("Unacceptable", "Inacceptable") for r in risks)

@@ -28,7 +28,11 @@ FRAMEWORKS = {"nis2_to_iso27001.csv": ("NIS2", "nis2_ref"),
               "soc2_to_iso27001.csv": ("SOC 2", "tsc_ref")}
 VERDICT = {"Implemented": "Yes", "In progress": "Partially", "Missing": "Not yet", "Not applicable": "Not applicable"}
 CLOSE_CALL = 0.02
-ASKS_FOR_NUMBER = re.compile(r"\b(how often|how long|how quickly|how fast|how many|within what time|for how long)\b", re.I)
+# Below this similarity the client has no evidence for the question, and the tool says so instead of answering.
+# One limit per model, set on the tuning half of tests/trust/ only (see tests/trust/README.md).
+MIN_SCORE = {"BAAI/bge-base-en-v1.5": 0.65, "ollama:bge-m3": 0.535, "sentence-transformers/paraphrase-multilingual-mpnet-base-v2": 0.56}
+ASKS_FOR_NUMBER = re.compile(r"\b(how often|how long|how quickly|how fast|how many|within what time|for how long|what (?:share|percentage)"
+                             r"|combien|à quelle fréquence|(?:sous|dans) quel délai|quel pourcentage|quand)\b", re.I)
 HAS_NUMBER = re.compile(r"\d|\b(daily|weekly|monthly|quarterly|yearly|annual|every)\b", re.I)
 
 
@@ -109,6 +113,14 @@ def documents(ws):
     return docs
 
 
+def index_text(doc):
+    """What is compared with the question: control, topics and evidence. Owner, dates and framework references
+    are left out because they make every document look alike."""
+    d = _parse(doc)
+    title = d.get("Control", "").replace("ISO/IEC 27001:2022 ", "").partition(" ")[2]
+    return f"{title}. {d.get('Customers ask about', '')}. {d.get('Evidence', '')}"
+
+
 def _collection(ws, rebuild, model_name=MODEL):
     import chromadb
     from chromadb.config import Settings
@@ -130,7 +142,7 @@ def _index(ws, model, col):
     docs = documents(ws)
     ids = list(docs)
     texts = [docs[i] for i in ids]
-    col.add(ids=ids, documents=texts, embeddings=model.encode(texts).tolist())
+    col.add(ids=ids, documents=texts, embeddings=model.encode([index_text(t) for t in texts]).tolist())
     return ids
 
 
@@ -144,17 +156,22 @@ def _parse(text):
     return dict(line.partition(": ")[::2] for line in text.splitlines())
 
 
-def _draft(question, hits):
+def _draft(question, hits, limit=None):
+    """One draft answer. limit = lowest similarity that counts as evidence (None = not measured for this model)."""
     (best_text, best_score), runner = hits[0], hits[1] if len(hits) > 1 else None
     best = _parse(best_text)
     status = best.get("Status", "")
     control = best.get("Control", "").replace("ISO/IEC 27001:2022 ", "")
-    flags = []
+    if limit is not None and best_score < limit:
+        return {"verdict": "No evidence", "answer": f"No evidence. Nothing recorded for this client answers the question. Closest control: {control}.",
+                "control": control, "score": f"{best_score:.2f}", "needs_review": "yes",
+                "review_reason": "no evidence recorded: ask the client, do not answer from the closest control"}
+    flags = [] if limit is not None else ["no evidence limit measured for this embedding model: check every answer"]
     if status != "Implemented":
         flags.append(f"control is {status.lower()}: confirm wording with the owner")
     if ASKS_FOR_NUMBER.search(question) and not HAS_NUMBER.search(best.get("Evidence", "")):
         flags.append("question asks for a time or frequency; the evidence gives none")
-    if runner and best_score - runner[1] < CLOSE_CALL and _parse(runner[0]).get("Status") != status:
+    if runner and best_score - runner[1] < CLOSE_CALL:
         flags.append("close call with " + _parse(runner[0]).get("Control", "").replace("ISO/IEC 27001:2022 ", ""))
     verdict = VERDICT.get(status, "Unknown")
     answer = (f"{verdict}. {best.get('Evidence', '')}. Control: {control}. "
@@ -167,7 +184,7 @@ def ready_collection(ws, model_name=MODEL):
     import hashlib
     model, col = _collection(ws, rebuild=False, model_name=model_name)
     stamp = _store(ws, model_name) / "docs_hash.txt"
-    digest = hashlib.sha256(repr(sorted(documents(ws).items())).encode()).hexdigest()
+    digest = hashlib.sha256(repr(sorted((k, v, index_text(v)) for k, v in documents(ws).items())).encode()).hexdigest()
     if col.count() == 0 or not stamp.exists() or stamp.read_text() != digest:
         if col.count():
             col.delete(ids=col.get()["ids"])  # evidence changed: re-index in place (Windows cannot delete an open store)
@@ -180,7 +197,7 @@ def draft_all(ws, questions, model_name=MODEL):
     """Draft one answer per question text, using the given embedding model."""
     model, col = ready_collection(ws, model_name)
     res = col.query(query_embeddings=model.encode(questions).tolist(), n_results=2)
-    return [_draft(q, [(d, 1 - dist) for d, dist in zip(docs, dists)])
+    return [_draft(q, [(d, 1 - dist) for d, dist in zip(docs, dists)], MIN_SCORE.get(model_name))
             for q, docs, dists in zip(questions, res["documents"], res["distances"])]
 
 

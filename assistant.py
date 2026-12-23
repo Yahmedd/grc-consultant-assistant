@@ -24,7 +24,7 @@
   py assistant.py fill <slug> <questionnaire.xlsx>       fill the customer's own Excel file (copy in output/)
   py assistant.py ask <slug> "question"                  find the controls and evidence that answer a question
 
-Every client lives in workspaces/<slug>/. Only the fictional demo (velmora) is
+Every client lives in workspaces/<slug>/. Only the two fictional demos (velmora and brightlane) are
 published; other workspaces are ignored by git and never leave this machine.
 """
 import sys

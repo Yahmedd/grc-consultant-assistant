@@ -1,4 +1,4 @@
-# Real client workspaces never leave this machine. Only the fictional demo is published.
+# Real client workspaces never leave this machine. Only the two fictional demos are published.
 workspaces/*
 !workspaces/velmora/
 !workspaces/brightlane/
