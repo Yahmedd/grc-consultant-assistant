@@ -151,18 +151,18 @@ French questions use `bge-m3` through the local Ollama (`ollama pull bge-m3`). O
 
 ## Can you trust the answers?
 
-I tested what matters most: does the tool ever say "Yes" without proof? 60 questions per language, 20 of which the client has no evidence for. The first run was bad, so I fixed the matching and measured again on questions I had not used for the fix.
+The worst mistake this tool can make is to say "Yes" to a customer without proof. I tested it on 60 questions per language, including 20 that the client has no evidence for. The first results were bad: it always answered from the closest control. I fixed the matching, then measured again on the half of the questions that the fix never used.
 
-| Questions never used for tuning (30 per language) | Before | After |
+| 30 held-out questions per language | Before | After |
 |---|---|---|
 | English: drafts marked ready but wrong or unproven | 12 | 2 |
 | French: drafts marked ready but wrong or unproven | 8 | 3 |
 | English: admits there is no evidence | 1/10 | 9/10 |
 | French: admits there is no evidence | 4/10 | 9/10 |
 
-It is not zero, so a person still reads every draft. The price is a few refusals when evidence does exist (3 of 20 in English, 2 of 20 in French). Method, limits and every result: [`tests/trust`](tests/trust/README.md).
+Some mistakes remain, so a person still reads every draft. The tool also refuses a few questions it could have answered (3 of 20 in English, 2 of 20 in French). The method, its limits and every result are in [`tests/trust`](tests/trust/README.md).
 
-These checks run on GitHub at every change, with 45 fast tests of the rules above (`python -m pytest tests`). The French test on GitHub uses the fallback model, because Ollama is not installed there.
+GitHub runs this test at every change, along with 45 fast checks of the rules above (`python -m pytest tests`). For French it uses the fallback model, because Ollama is not installed there.
 
 ## Questionnaire accuracy
 
@@ -209,7 +209,7 @@ Author: Ahmed Mejbri, Security Engineer (ISO 27001 GRC and infrastructure securi
 
 ## How it was built
 
-Built with Claude Code as a coding assistant. The design, GRC method, test sets and evaluation are mine.
+Built with Claude Code as a coding assistant. The design, GRC method, questionnaire test sets and evaluation are mine. Claude Code drafted the 120 trust-test questions.
 
 ## License
 
