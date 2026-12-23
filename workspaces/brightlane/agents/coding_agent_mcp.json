@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "issues": {
+      "command": "npx",
+      "args": ["-y", "@fictional/issues-mcp@2.4.1"],
+      "env": {"ISSUES_TOKEN": "${ISSUES_TOKEN}"}
+    },
+    "internal-docs": {
+      "url": "http://docs.brightlane.example/mcp",
+      "headers": {"Authorization": "Bearer fictional-demo-value"}
+    },
+    "database": {
+      "command": "npx",
+      "args": ["-y", "@fictional/database-mcp"]
+    }
+  }
+}

@@ -17,6 +17,7 @@ A command-line assistant for day-to-day GRC work: ISO 27001 maturity reports, su
 | `py assistant.py kb velmora` | Builds the client's knowledge base: one document per Annex A control with its evidence and the NIS2, DORA and SOC 2 requirements it answers |
 | `py assistant.py answer velmora customer_questionnaire.csv` | Draft answers to a customer security questionnaire, with flags for a human reviewer |
 | `py assistant.py ask velmora "Do you encrypt backups?"` | The controls and evidence that answer a question |
+| `py assistant.py agents brightlane` | AI agent register: risks per agent and questions for each owner |
 | `py assistant.py new acme "Acme Ltd"` | A new private client workspace |
 
 Reports go to `workspaces/<client>/output/`. See [`workspaces/velmora/output`](workspaces/velmora/output) and [`workspaces/brightlane/output`](workspaces/brightlane/output) for the demos.
@@ -126,6 +127,28 @@ Demo on Brightlane AI (fictional), 7 systems chosen to hit every rule: 1 prohibi
 
 This is a first screening to confirm with legal counsel, not legal advice.
 
+## AI agent register and risk checks
+
+```
+py assistant.py agents brightlane init          # ai_agents.csv (one row per agent) and an agents/ folder
+py assistant.py agents brightlane 2027-01-15    # add --fr for French
+```
+
+The register records who created each agent, who is responsible for it, who can use it, what it can access and whether it is approved. The client exports the agents' instructions and MCP configuration files into `agents/`, and the command checks:
+
+- access: public or company-wide agents, and rights to change, send, delete or run commands with no written reason;
+- data leak path: an agent that reads outside content, sees private data and can send it out with no human check, because a hidden instruction in an email could then leak that data;
+- files: passwords, keys and personal data written in instructions, and invisible characters that can hide instructions;
+- MCP connections: secrets in the configuration, unencrypted addresses, no visible authentication, packages installed without a fixed version;
+- ownership: unused for 90 days, creator gone, nobody responsible, refused but still used;
+- gaps: configuration files and connections that nobody declared.
+
+Each finding gives a severity, an action and its reference in the OWASP Top 10 for Agentic Applications 2026 (or the 2025 list for LLM applications), ISO/IEC 42001 and ISO/IEC 27001. The ISO mapping is my own reading. The command also drafts the questions to send to each owner. A blank answer is reported as unknown and added to those questions. Reports name the file and line of a secret and never copy it.
+
+Limits: it reads what the client declares and exports, and does not scan their systems. An agent that nobody mentions and that left no file stays invisible. The file checks use text patterns, so they can miss a secret or flag a harmless line.
+
+Demo on Brightlane AI (fictional): 8 agents and 17 findings (9 high, 8 medium). One agent is clean, and one has four unanswered questions. See [the report](workspaces/brightlane/output/agents_report.md).
+
 ## Fill the customer's own Excel questionnaire
 
 Customers send questionnaires as Excel files with their own layout. `fill` works on a copy of that file:
@@ -162,7 +185,7 @@ The worst mistake this tool can make is to say "Yes" to a customer without proof
 
 Some mistakes remain, so a person still reads every draft. The tool also refuses a few questions it could have answered (3 of 20 in English, 2 of 20 in French). The method, its limits and every result are in [`tests/trust`](tests/trust/README.md).
 
-GitHub runs this test at every change, along with 45 fast checks of the rules above (`python -m pytest tests`). For French it uses the fallback model, because Ollama is not installed there.
+GitHub runs this test at every change, along with 104 fast checks of the rules above (`python -m pytest tests`). For French it uses the fallback model, because Ollama is not installed there.
 
 ## Questionnaire accuracy
 

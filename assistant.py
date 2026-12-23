@@ -17,6 +17,8 @@
   py assistant.py gap <slug> [YYYY-MM-DD] [--fr]         score gap.csv: report, dated action plan, draft SoA
   py assistant.py ai <slug> init [--fr]                  AI Act + ISO 42001: inventory, gap template, interview sheet
   py assistant.py ai <slug> [YYYY-MM-DD] [--fr]          AI Act category and obligations per system, ISO 42001 gap
+  py assistant.py agents <slug> init                     AI agents: register template + folder for exported files
+  py assistant.py agents <slug> [YYYY-MM-DD] [--fr]      risks per AI agent, and questions to send to each owner
   py assistant.py ebios <slug> [YYYY-MM-DD] [--fr]       EBIOS RM risk analysis: the 5 workshops drafted, plus a workbook
   py assistant.py dashboard <slug> [YYYY-MM-DD] [--fr]   evidence register + one-page HTML dashboard for the client
   py assistant.py kb <slug>                              (re)build the client's knowledge base
@@ -96,9 +98,9 @@ def main(argv):
             print(intake.init(ws, lang, "--force" in args))
         else:
             print(intake.run(ws, lang))
-    elif cmd in ("evidence", "proposal", "calendar", "policy", "isms", "domain", "ciso", "watch", "scan", "audit", "continuity", "ebios"):
+    elif cmd in ("evidence", "proposal", "calendar", "policy", "isms", "domain", "ciso", "watch", "scan", "audit", "continuity", "ebios", "agents"):
         import importlib
-        mod = importlib.import_module(f"grc_assistant.{ {'evidence': 'evidence', 'proposal': 'proposal', 'calendar': 'calendar_', 'policy': 'policy', 'isms': 'isms', 'domain': 'domaincheck', 'ciso': 'ciso_export', 'watch': 'watch', 'scan': 'vulnscan', 'audit': 'audit_ready', 'continuity': 'continuity', 'ebios': 'ebios'}[cmd] }")
+        mod = importlib.import_module(f"grc_assistant.{ {'evidence': 'evidence', 'proposal': 'proposal', 'calendar': 'calendar_', 'policy': 'policy', 'isms': 'isms', 'domain': 'domaincheck', 'ciso': 'ciso_export', 'watch': 'watch', 'scan': 'vulnscan', 'audit': 'audit_ready', 'continuity': 'continuity', 'ebios': 'ebios', 'agents': 'agents'}[cmd] }")
         lang = "fr" if "--fr" in args else "en" if "--en" in args else None
         rest = [a for a in args[1:] if not a.startswith("--")]
         print(mod.run(ws, rest[0] if rest else None, lang, *([a for a in args if a.startswith("--") and a not in ("--fr", "--en")])))

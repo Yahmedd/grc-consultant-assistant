@@ -1,0 +1,9 @@
+id,name,platform,purpose,creator,creator_active,owner,audience,permissions,justification,reads_untrusted,private_data,human_check,connections,last_used,owner_confirmed,approval,instructions_file,config_file,notes
+AG-1,Support reply agent,Chatbot platform,Answers client emails,Support engineer,yes,Head of support,team,tickets:read; crm:read; mail:send,Replies to clients within the agreed time,yes,yes,no,none,2027-01-14,2027-01-05,approved,support_reply.md,,
+AG-2,Release notes writer,Code platform,Drafts release notes from merged changes,Developer,yes,CTO,team,code:read,,no,no,,none,2027-01-13,2027-01-05,approved,release_notes.md,,
+AG-3,CRM clean-up,Automation platform,Merges and deletes duplicate contacts,Former sales intern,no,,private,crm:read; crm:delete,,no,yes,,none,2027-01-10,,in review,,,
+AG-4,Invoice helper,Assistant builder,Answers questions about supplier invoices,Finance officer,yes,Finance officer,org,invoices:read,,yes,yes,,none,2027-01-12,,allowed,invoice_helper.md,,
+AG-5,Coding agent,Code editor,Writes and tests code,Developer,yes,CTO,team,code:read; code:write; terminal:execute,Runs in a container without production access,yes,no,,issues; internal-docs,2027-01-15,2027-01-05,approved,,coding_agent_mcp.json,
+AG-6,Meeting summariser,Meeting tool,Sends meeting notes,Office manager,yes,Office manager,org,calendar:read; notes:send,Notes go to the participants,no,yes,,none,2026-08-20,,allowed,,,
+AG-7,Browser assistant,Browser extension,Fills web forms,Sales manager,yes,Sales manager,private,browser:execute,,yes,yes,no,none,2027-01-11,,not permitted,,,
+AG-8,Candidate mailer,Automation platform,Writes to job applicants,HR lead,yes,HR lead,,,,,yes,,none,,,in review,,,Interview planned

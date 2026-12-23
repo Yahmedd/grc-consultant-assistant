@@ -1,0 +1,18 @@
+﻿gravité;id_agent;agent;contrôle;constat;action;responsable;owasp;iso42001;iso27001
+élevée;AG-1;Support reply agent;hijack;Lit du contenu extérieur, voit des données privées et peut les envoyer : des instructions cachées dans un document ou un email pourraient faire fuir des données;Supprimer l'un des trois (contenu extérieur, données privées, envoi), ou faire vérifier par une personne avant tout envoi;Head of support;ASI01;A.9.4;A.8.12
+élevée;AG-3;CRM clean-up;permissions;Droits sans raison écrite : suppression;Réduire à la lecture seule, ou faire écrire la raison par le responsable;;ASI02;A.9.4;A.8.2
+élevée;AG-3;CRM clean-up;orphan;Son créateur a quitté l'entreprise;Vérifier sous quel compte il tourne et le confier à un responsable présent;;ASI03;A.3.2;A.5.16
+élevée;AG-4;Invoice helper;secret;Secret possible dans invoice_helper.md, ligne 2;Révoquer le secret, en créer un nouveau et le garder dans un coffre;Finance officer;ASI03;A.6.2.3;A.5.17
+élevée;AG-5;Coding agent;secret;Secret possible dans coding_agent_mcp.json, champ « internal-docs.headers.Authorization »;Révoquer le secret, en créer un nouveau et le garder dans un coffre;CTO;ASI03;A.6.2.3;A.5.17
+élevée;AG-5;Coding agent;cleartext;La connexion « internal-docs » n'est pas chiffrée (http);Passer en HTTPS ou couper la connexion;CTO;ASI07;A.10.3;A.8.24
+élevée;AG-7;Browser assistant;hijack;Lit du contenu extérieur, voit des données privées et peut les envoyer : des instructions cachées dans un document ou un email pourraient faire fuir des données;Supprimer l'un des trois (contenu extérieur, données privées, envoi), ou faire vérifier par une personne avant tout envoi;Sales manager;ASI01;A.9.4;A.8.12
+élevée;AG-7;Browser assistant;permissions;Droits sans raison écrite : exécution;Réduire à la lecture seule, ou faire écrire la raison par le responsable;Sales manager;ASI02;A.9.4;A.8.2
+élevée;AG-7;Browser assistant;banned;Interdit, mais utilisé il y a 4 jours;L'arrêter et retirer ses accès;Sales manager;ASI10;A.9.2;A.5.10
+moyenne;AG-3;CRM clean-up;unapproved;Utilisé sans décision (en revue);Décider : approuver, autoriser ou refuser;;ASI10;A.9.2;A.5.10
+moyenne;AG-4;Invoice helper;personal;Numéro de compte bancaire dans invoice_helper.md, ligne 3;Confirmer s'il s'agit de données personnelles et les retirer du fichier;Finance officer;LLM02;A.4.3;A.5.34
+moyenne;AG-5;Coding agent;unpinned;La connexion « database » installe « @fictional/database-mcp » sans version fixée;Fixer la version exacte après avoir vérifié l'éditeur;CTO;ASI04;A.10.3;A.5.21
+moyenne;AG-5;Coding agent;undeclared;La connexion « database » est dans coding_agent_mcp.json mais pas dans le registre;Trouver qui l'utilise et l'ajouter au registre;CTO;ASI10;A.4.4;A.5.9
+moyenne;AG-6;Meeting summariser;open;Toute l'entreprise peut l'utiliser et il peut modifier ou envoyer des données;Limiter l'accès aux personnes qui en ont besoin;Office manager;ASI03;A.9.2;A.5.15
+moyenne;AG-6;Meeting summariser;dormant;Inutilisé depuis 148 jours mais garde ses accès;Retirer ses accès, ou faire confirmer son utilité par le responsable;Office manager;ASI03;A.6.2.6;A.5.18
+moyenne;-;(absent du registre);undeclared;marketing_mcp.json ne correspond à aucun agent du registre;Trouver qui l'utilise et l'ajouter au registre;;ASI10;A.4.4;A.5.9
+moyenne;-;(absent du registre);no_auth;Connexion « newsletter » : aucune authentification visible dans la configuration;"Confirmer comment le serveur authentifie ; l'exiger si ce n'est pas le cas";;ASI07;A.10.3;A.8.5
