@@ -92,7 +92,7 @@ def fill(ws_obj, source):
         for french, items in groups.items():
             if not items:
                 continue
-            model = questionnaire.MODEL_FR if french else questionnaire.MODEL
+            model = questionnaire.french_model() if french else questionnaire.MODEL
             drafts = questionnaire.draft_all(ws_obj, [t for _, t in items], model)
             for (r, t), d in zip(items, drafts):
                 total += 1

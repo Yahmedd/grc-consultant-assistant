@@ -28,7 +28,7 @@
     {
       "stage": 1,
       "ref": "6.1.2",
-      "what": "Méthode d'appréciation des risques",
+      "what": "Méthode d'appréciation des risques (méthode du SMSI ou EBIOS RM)",
       "ok": true,
       "level": "blocker",
       "fix": ""
@@ -36,10 +36,10 @@
     {
       "stage": 1,
       "ref": "6.1.3, 8.2, 8.3",
-      "what": "Registre des risques et plan de traitement",
+      "what": "Appréciation et plan de traitement des risques (EBIOS RM)",
       "ok": false,
       "level": "blocker",
-      "fix": "La faire approuver et noter l'approbation (ISMS-04) dans isms_records.csv"
+      "fix": "Faire approuver par la direction le traitement et les risques résiduels EBIOS RM (EBIOS-05), ou le registre des risques (ISMS-04), et noter l'approbation dans isms_records.csv"
     },
     {
       "stage": 1,

@@ -9,8 +9,9 @@ training, fresh proof, and no open problem an auditor would raise on day one?
 
 What the client did is recorded in workspaces/<client>/isms_records.csv:
   type,date,reference,by,notes
-  type = approval (reference = document ID: ISMS-01, POL-01, SOA...), internal_audit, management_review, training, exercise.
+  type = approval (reference = document ID: ISMS-01, POL-01, SOA, EBIOS-05...), internal_audit, management_review, training, exercise.
 Each check is a blocker (likely a major nonconformity) or a watch point (likely a minor one or an observation).
+An approved EBIOS RM analysis (assistant.py ebios, EBIOS-05) counts as the risk assessment and treatment plan.
 This is a self-check in our own words, not the certification body's checklist.
 """
 import csv
@@ -53,6 +54,11 @@ def _audit_date(ws, day):
         return date.today() + timedelta(days=90)
 
 
+def _written(path):
+    """True when the document exists in English or in French (name.md or name_fr.md)."""
+    return path.exists() or path.with_name(f"{path.stem}_fr{path.suffix}").exists()
+
+
 def check(ws, day=None, lang="en"):
     fr = lang == "fr"
     t = lambda en, f_: f_ if fr else en
@@ -69,37 +75,49 @@ def check(ws, day=None, lang="en"):
         out.append({"stage": stage, "ref": ref, "what": what, "ok": bool(ok), "level": "blocker" if block else "watch", "fix": "" if ok else fix})
 
     def doc(stage, ref, title, docid, key, path):
-        have = path.exists()
+        have = _written(path)
         add(stage, ref, title, have and docid in approved, True,
             t(f"Approve it and record the approval ({docid}) in isms_records.csv", f"La faire approuver et noter l'approbation ({docid}) dans isms_records.csv")
             if have else t(f"Write it: assistant.py {key} {ws.slug}", f"La rédiger : assistant.py {key} {ws.slug}"))
 
     # ---- Stage 1: documents
     doc(1, "4.3", t("ISMS scope", "Périmètre du SMSI"), "ISMS-01", "isms", isms / "01_scope.md")
-    add(1, "4.1, 4.2", t("Context and interested parties", "Contexte et parties intéressées"), (isms / "02_context.md").exists(), True,
+    add(1, "4.1, 4.2", t("Context and interested parties", "Contexte et parties intéressées"), _written(isms / "02_context.md"), True,
         t(f"Run assistant.py isms {ws.slug}", f"Lancer assistant.py isms {ws.slug}"))
     doc(1, "5.2", t("Information security policy", "Politique de sécurité (PSSI)"), "POL-01", "policy", pol / "security.md")
-    add(1, "6.1.2", t("Risk assessment method", "Méthode d'appréciation des risques"), (isms / "03_risk_method.md").exists(), True,
-        t(f"Run assistant.py isms {ws.slug}", f"Lancer assistant.py isms {ws.slug}"))
-    doc(1, "6.1.3, 8.2, 8.3", t("Risk register and treatment plan", "Registre des risques et plan de traitement"), "ISMS-04", "isms", isms / "04_risk_register.md")
-    soa = any(ws.output.glob("soa_draft*.csv")) or (isms / "11_soa.md").exists()
+    # an EBIOS RM analysis (output/ebios/, EBIOS-01 to 05) is accepted as the risk assessment and treatment plan
+    ebios = ws.output / "ebios"
+    has_ebios = _written(ebios / "01_scope_baseline.md") and _written(ebios / "05_risk_treatment.md")
+    add(1, "6.1.2", t("Risk assessment method (ISMS method or EBIOS RM)", "Méthode d'appréciation des risques (méthode du SMSI ou EBIOS RM)"),
+        _written(isms / "03_risk_method.md") or has_ebios, True,
+        t(f"Run assistant.py isms {ws.slug} (or assistant.py ebios {ws.slug})", f"Lancer assistant.py isms {ws.slug} (ou assistant.py ebios {ws.slug})"))
+    if has_ebios and "EBIOS-05" in approved:
+        add(1, "6.1.3, 8.2, 8.3", t("Risk assessment and treatment plan (EBIOS RM, EBIOS-05 approved)", "Appréciation et plan de traitement des risques (EBIOS RM, EBIOS-05 approuvé)"),
+            True, True, "")
+    elif has_ebios and "ISMS-04" not in approved:
+        add(1, "6.1.3, 8.2, 8.3", t("Risk assessment and treatment plan (EBIOS RM)", "Appréciation et plan de traitement des risques (EBIOS RM)"), False, True,
+            t("Have management approve the EBIOS RM treatment and residual risks (EBIOS-05), or the ISMS risk register (ISMS-04), and record it in isms_records.csv",
+              "Faire approuver par la direction le traitement et les risques résiduels EBIOS RM (EBIOS-05), ou le registre des risques (ISMS-04), et noter l'approbation dans isms_records.csv"))
+    else:
+        doc(1, "6.1.3, 8.2, 8.3", t("Risk register and treatment plan", "Registre des risques et plan de traitement"), "ISMS-04", "isms", isms / "04_risk_register.md")
+    soa = any(ws.output.glob("soa_draft*.csv")) or _written(isms / "11_soa.md")
     nojust = [r["id"] for r in iso if r["status"] == "n/a" and not (r.get("justification") or "").strip()]
     add(1, "6.1.3 d", t("Statement of Applicability", "Déclaration d'applicabilité"), soa and "SOA" in approved and not nojust, True,
         t(f"Run assistant.py isms {ws.slug}", f"Lancer assistant.py isms {ws.slug}") if not soa else
         t(f"Justify why these controls do not apply: {', '.join(nojust[:6])}", f"Justifier pourquoi ces mesures ne s'appliquent pas : {', '.join(nojust[:6])}") if nojust else
         t("Approve it and record the approval (SOA) in isms_records.csv", "La faire approuver et noter l'approbation (SOA) dans isms_records.csv"))
-    add(1, "6.2", t("Security objectives", "Objectifs de sécurité"), (isms / "05_objectives.md").exists(), False,
+    add(1, "6.2", t("Security objectives", "Objectifs de sécurité"), _written(isms / "05_objectives.md"), False,
         t(f"Run assistant.py isms {ws.slug}", f"Lancer assistant.py isms {ws.slug}"))
-    add(1, "7.5", t("Document register and version control", "Registre des documents et gestion des versions"), (isms / "00_document_register.md").exists(), False,
+    add(1, "7.5", t("Document register and version control", "Registre des documents et gestion des versions"), _written(isms / "00_document_register.md"), False,
         t(f"Run assistant.py isms {ws.slug}", f"Lancer assistant.py isms {ws.slug}"))
     for kind, ref, en, f_ in [("incident", "A.5.24-A.5.26", "Incident procedure", "Procédure incidents"),
                               ("access", "A.5.15-A.5.18", "Access control policy", "Politique de contrôle d'accès"),
                               ("supplier", "A.5.19-A.5.22", "Supplier security policy", "Politique fournisseurs")]:
-        add(1, ref, t(en, f_), (pol / f"{kind}.md").exists(), False, t(f"Run assistant.py policy {ws.slug} {kind}", f"Lancer assistant.py policy {ws.slug} {kind}"))
+        add(1, ref, t(en, f_), _written(pol / f"{kind}.md"), False, t(f"Run assistant.py policy {ws.slug} {kind}", f"Lancer assistant.py policy {ws.slug} {kind}"))
     add(1, "A.5.9", t("Asset inventory", "Inventaire des actifs"), (ws.dir / "assets.csv").exists(), False,
         t(f"Run assistant.py isms {ws.slug} and review assets.csv", f"Lancer assistant.py isms {ws.slug} et relire assets.csv"))
     add(1, "A.5.29, A.5.30", t("Continuity plan and IT recovery plan", "Plan de continuité et plan de reprise informatique"),
-        (ws.output / "continuity" / "03_continuity_plan.md").exists() and (ws.output / "continuity" / "04_it_recovery_plan.md").exists(), False,
+        _written(ws.output / "continuity" / "03_continuity_plan.md") and _written(ws.output / "continuity" / "04_it_recovery_plan.md"), False,
         t(f"Run assistant.py continuity {ws.slug} and hold the BIA workshop", f"Lancer assistant.py continuity {ws.slug} et tenir l'atelier BIA"))
     todo = 0
     for folder in (isms, pol):

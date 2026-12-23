@@ -28,7 +28,7 @@
     {
       "stage": 1,
       "ref": "6.1.2",
-      "what": "Méthode d'appréciation des risques",
+      "what": "Méthode d'appréciation des risques (méthode du SMSI ou EBIOS RM)",
       "ok": true,
       "level": "blocker",
       "fix": ""

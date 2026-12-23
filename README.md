@@ -4,7 +4,7 @@
 
 A command-line assistant for day-to-day GRC work: ISO 27001 maturity reports, supplier assessments, and draft answers to customer security questionnaires. It brings my earlier portfolio projects together in one tool, with one folder per client.
 
-**Velmora Payments is a fictional company.** It is the only client published here. All evidence, scores and answers are invented and do not describe any real organisation.
+**Velmora Payments and Brightlane AI are fictional companies.** They are the only two clients published here. All evidence, scores and answers are invented and do not describe any real organisation.
 
 ## What it does
 
@@ -17,13 +17,13 @@ A command-line assistant for day-to-day GRC work: ISO 27001 maturity reports, su
 | `py assistant.py ask velmora "Do you encrypt backups?"` | The controls and evidence that answer a question |
 | `py assistant.py new acme "Acme Ltd"` | A new private client workspace |
 
-Reports go to `workspaces/<client>/output/`. See [`workspaces/velmora/output`](workspaces/velmora/output) for the demo.
+Reports go to `workspaces/<client>/output/`. See [`workspaces/velmora/output`](workspaces/velmora/output) and [`workspaces/brightlane/output`](workspaces/brightlane/output) for the demos.
 
 ## How client data is protected
 
 - **One folder per client.** Everything about a client lives in `workspaces/<client>/`.
-- **Only the fictional demo is published.** `.gitignore` excludes every workspace except `velmora`, so a real client folder cannot be pushed by mistake.
-- **Nothing leaves the machine.** Embeddings run locally (`BAAI/bge-base-en-v1.5`) and the vector store sits inside the client folder. No cloud API is called.
+- **Only the two fictional demos are published.** `.gitignore` excludes every workspace except `velmora` and `brightlane`, so a real client folder cannot be pushed by mistake.
+- **Nothing leaves the machine.** Embeddings run locally (`BAAI/bge-base-en-v1.5`, and `bge-m3` in Ollama on 127.0.0.1 for French) and the vector store sits inside the client folder. No cloud API is called.
 - **Answers come from evidence only.** No language model writes the answers, so the assistant cannot claim a control the client does not have. It answers "Yes", "Partially" or "Not yet" from the recorded status and flags anything not fully implemented, close calls, and questions that ask for a number the evidence does not give.
 - **A human reviews before anything is sent.** Flagged answers are listed for review in every output.
 
@@ -61,6 +61,7 @@ py assistant.py policy velmora all [--polish]           # draft policies from th
 - **Threat watch:** `py assistant.py watch velmora` (default: last 7 days, so it can run weekly) reads public official alerts, the CISA list of flaws attackers are using now and the CERT-FR alerts and advisories, and matches them against the products in the client's `tech_stack.csv` (drafted from the intake). Each match gets a fix-within deadline: 3 days if exploited and reachable from the internet, 7 if exploited, 14 if internet-facing, 30 otherwise. It writes a short report and a dated JSON record (proof for ISO 27001 A.5.7 and A.8.8), and when exploited flaws are found the ISMS risk register raises the likelihood of "a known flaw is exploited before it is patched". Nothing touches the client's systems: it says what to check first, and a vulnerability scan confirms. Feeds are cached once a day in `workspaces/_feeds/` and the last copy is used offline.
 - **Scan import:** `py assistant.py scan velmora scans/openvas_2026-12-18.csv` reads an OpenVAS/Greenbone or Nessus CSV export (columns found by name), groups findings per vulnerability with the hosts it hits, and checks every CVE against the whole CISA exploited list. Deadlines: 3 days for an exploited flaw that is critical or used by ransomware, 7 for any exploited flaw, then 14 / 30 / 90 days by severity. Each import is compared with the previous one (new, still open, fixed), so a weekly scan becomes a trend the client can show an auditor (ISO 27001 A.8.8). Exploited flaws found on the client's own hosts raise the ISMS risk "a known flaw is exploited" by two levels. The tool only reads the export; the scan itself runs under the client's written authorisation. The demo scans are fictional (private IPs, `.example` names) with real public CVE IDs.
 - **Business continuity pack** (separate module, `grc_assistant/continuity/`): `py assistant.py continuity velmora` drafts a BIA per business activity from the sector and asset list (`bia.csv`: maximum downtime, recovery target, data loss accepted, four impact scores, dependencies, degraded mode), then writes six documents: the BIA, continuity strategies with the gaps to close, the business continuity plan (activation, recovery order, who to tell and by when, using the same regulator clocks as incident mode), the IT recovery plan (systems in recovery order, backups, recovery steps), crisis management (crisis cell, outside contacts, first hour, decision log) and a tabletop exercise built from the client's own risks, with its evaluation sheet. Plus a workbook. Gaps it finds: recovery targets longer than the downtime allowed, draft figures not yet confirmed, critical activities with no minimum staff, suppliers whose contracts must state a recovery time, and data that needs continuous replication. The audit readiness check now looks for the plans (Stage 1) and an exercise in the last 12 months (Stage 2). Covers ISO 27001 A.5.29-A.5.30, the ISO 22301 BIA/strategy/plan/exercise steps and DORA Art. 11-12, in my own wording.
+- **EBIOS Risk Manager analysis** (separate module, `grc_assistant/ebios/`): `py assistant.py ebios velmora [date] [--fr]` drafts the five workshops of the French risk method (ANSSI's EBIOS RM) from files the other modules already keep, and writes EBIOS-01 to EBIOS-05 plus a workbook. Workshop 1: missions, business values (the BIA activities and the key information) with their supporting assets from `assets.csv`, feared events scored 1 to 4 (the sector template, raised by the BIA impacts and the ISMS risk register), and the security baseline from the ISO 27001 register. Workshop 2: risk sources and what they are after (`ebios_sources.csv`: motivation, resources, activity; a pair scoring 8/12 or more is retained, the client can override). Workshop 3: the ecosystem map from the suppliers and `tech_stack.csv`, each stakeholder scored on dependency, penetration, maturity and trust, the most dangerous flagged, then the strategic scenarios and the measures for the risky stakeholders. Workshop 4: attack sequences in four phases mapped to MITRE ATT&CK techniques, with likelihood V1 to V4; exploited flaws in the latest scan or threat watch raise it, the same way as in the ISMS risk register. Workshop 5: risk maps before and after treatment, a treatment plan whose measures are linked to Annex A controls and their current status, and the residual risks with an owner and a line for acceptance. The drafts fit the sector: a payment institution gets fraud, cybercrime groups and card data; an AI SaaS gets model and data theft and the software supply chain. Every drafted value is marked "[TO CONFIRM in workshop]". The audit readiness check accepts an approved EBIOS analysis (EBIOS-05) as the risk assessment and treatment plan. My own wording, not the ANSSI guide's.
 - **Certification audit readiness:** `py assistant.py audit velmora` gives a Ready / Not yet verdict for the ISO 27001 Stage 1 audit (documents written, complete and approved, including the Statement of Applicability) and Stage 2 (ISMS running 3+ months, internal audit, management review after it, training, fresh proof, no expired exception, no overdue P1 action, no exploited flaw left open). Each gap is a blocker (likely major nonconformity) or a watch point, with what to do. Approvals, audits, reviews and training are recorded in `isms_records.csv`. The dashboard overview shows both stages. A self-check in my own words, not a certification body's checklist.
 - **Statement of Applicability:** the ISMS pack now includes it (document 11 and a sheet): all 93 Annex A controls, applicable or not, each justified by the risks it treats or by why it is left out, with status and proof.
 - **Vulnerabilities on the dashboard:** when a scan or threat watch exists, the dashboard gets a Vulnerabilities section: flaws attackers use now, what to fix within 7 days, what was fixed since the last scan, open vulnerabilities per scan, the fix list, and the latest threat-watch alerts. The summary opens with the exploited flaws found.
@@ -142,9 +143,9 @@ Test on a fictional bank questionnaire (one French sheet, one English sheet, `te
 | Sheet | Correct control |
 |---|---|
 | English (20 questions) | 19/20 |
-| French (10 questions) | 8/10 |
+| French (10 questions) | 10/10 |
 
-The two French misses: data encryption matched information transfer (A.5.14 instead of A.8.24), and central logs matched event reporting (A.6.8 instead of A.8.15). Both land in yellow for review because French answers always need a translation check of the English evidence.
+French questions use `bge-m3` through the local Ollama (`ollama pull bge-m3`). On the same 10 questions, Qwen3-Embedding-0.6B got 9 and the previous multilingual model got 8; that one stays as the fallback when Ollama is off. Ten questions is a small test, so treat it as a comparison between models, not an accuracy guarantee. French answers always land in yellow for review because the English evidence needs a translation check.
 
 ## Questionnaire accuracy
 
@@ -177,7 +178,7 @@ py -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-`maturity` and `supplier` need only Python. The questionnaire commands download the embedding model (about 440 MB) on first use.
+`maturity` and `supplier` need only Python. The questionnaire commands download the embedding model (about 440 MB) on first use. For French questions, `ollama pull bge-m3` (1.2 GB) is recommended.
 
 ## How I work
 

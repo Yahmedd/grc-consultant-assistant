@@ -1,0 +1,6 @@
+id,risk_source,target_objective,motivation,resources,activity,retained,confirmed
+SR1,Competitor or industrial spy,Steal trained models and know-how,3,3,2,,no
+SR2,Organised cybercrime group,Extort money with ransomware or a data leak,4,3,4,,no
+SR3,Supply chain attacker,Reach the company's customers through its product,3,3,3,,no
+SR4,Departing employee,Take models and code to a new job,3,2,3,,no
+SR5,Opportunistic attacker,Use the cloud account to mine cryptocurrency,2,1,3,,no

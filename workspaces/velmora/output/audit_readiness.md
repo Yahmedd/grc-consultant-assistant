@@ -14,7 +14,7 @@ _ISO 27001 · planned audit date 2027-06-01 · self-check, not the certification
 | ✅ | 4.3 | ISMS scope |  |
 | ✅ | 4.1, 4.2 | Context and interested parties |  |
 | ✅ | 5.2 | Information security policy |  |
-| ✅ | 6.1.2 | Risk assessment method |  |
+| ✅ | 6.1.2 | Risk assessment method (ISMS method or EBIOS RM) |  |
 | ✅ | 6.1.3, 8.2, 8.3 | Risk register and treatment plan |  |
 | ✅ | 6.1.3 d | Statement of Applicability |  |
 | ✅ | 6.2 | Security objectives |  |

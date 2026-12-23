@@ -289,10 +289,15 @@ def _polish(text, lang, model):
               "Rewrite this policy in clear, professional English. Keep every heading, name, number, deadline and table exactly. "
               "Do not add any obligation. Reply with the text only.\n\n") + text
     req = urllib.request.Request("http://127.0.0.1:11434/api/generate", method="POST",
-                                 data=json.dumps({"model": model, "prompt": prompt, "stream": False}).encode(),
+                                 data=json.dumps({"model": model, "prompt": prompt, "stream": False,
+                                                  "think": False, "options": {"num_ctx": 8192}}).encode(),
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=600) as r:
-        return json.loads(r.read())["response"].strip()
+        res = json.loads(r.read())
+    out = res["response"].strip()
+    if not out or res.get("done_reason") == "length":
+        raise ValueError("empty or cut-off answer")
+    return out
 
 
 # What each policy covers, and the record an auditor will ask for to see that it is applied (my own wording).
@@ -352,6 +357,8 @@ def run(ws, kind=None, lang=None, *flags):
             polished = _polish(text, lang, model)
             (folder / f"{kind}{gap._sfx(lang)}_polished.md").write_text(polished + "\n", encoding="utf-8")
             msg += f"; polished by {model} (local) in {kind}{gap._sfx(lang)}_polished.md, compare before use"
+        except ValueError:
+            msg += f"; --polish skipped: {model} gave an empty or cut-off answer"
         except OSError:
             msg += "; --polish skipped: Ollama is not running on 127.0.0.1:11434"
     return msg

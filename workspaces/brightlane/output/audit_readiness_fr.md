@@ -14,8 +14,8 @@ _ISO 27001 · date d'audit prévue 2027-09-01 · autocontrôle, pas la grille de
 | ⛔ | 4.3 | Périmètre du SMSI | La faire approuver et noter l'approbation (ISMS-01) dans isms_records.csv |
 | ✅ | 4.1, 4.2 | Contexte et parties intéressées |  |
 | ⛔ | 5.2 | Politique de sécurité (PSSI) | La faire approuver et noter l'approbation (POL-01) dans isms_records.csv |
-| ✅ | 6.1.2 | Méthode d'appréciation des risques |  |
-| ⛔ | 6.1.3, 8.2, 8.3 | Registre des risques et plan de traitement | La faire approuver et noter l'approbation (ISMS-04) dans isms_records.csv |
+| ✅ | 6.1.2 | Méthode d'appréciation des risques (méthode du SMSI ou EBIOS RM) |  |
+| ⛔ | 6.1.3, 8.2, 8.3 | Appréciation et plan de traitement des risques (EBIOS RM) | Faire approuver par la direction le traitement et les risques résiduels EBIOS RM (EBIOS-05), ou le registre des risques (ISMS-04), et noter l'approbation dans isms_records.csv |
 | ⛔ | 6.1.3 d | Déclaration d'applicabilité | Justifier pourquoi ces mesures ne s'appliquent pas : A.8.30 |
 | ✅ | 6.2 | Objectifs de sécurité |  |
 | ✅ | 7.5 | Registre des documents et gestion des versions |  |

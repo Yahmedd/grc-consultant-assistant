@@ -14,8 +14,8 @@ _ISO 27001 · planned audit date 2027-09-01 · self-check, not the certification
 | ⛔ | 4.3 | ISMS scope | Approve it and record the approval (ISMS-01) in isms_records.csv |
 | ✅ | 4.1, 4.2 | Context and interested parties |  |
 | ⛔ | 5.2 | Information security policy | Approve it and record the approval (POL-01) in isms_records.csv |
-| ✅ | 6.1.2 | Risk assessment method |  |
-| ⛔ | 6.1.3, 8.2, 8.3 | Risk register and treatment plan | Approve it and record the approval (ISMS-04) in isms_records.csv |
+| ✅ | 6.1.2 | Risk assessment method (ISMS method or EBIOS RM) |  |
+| ⛔ | 6.1.3, 8.2, 8.3 | Risk assessment and treatment plan (EBIOS RM) | Have management approve the EBIOS RM treatment and residual risks (EBIOS-05), or the ISMS risk register (ISMS-04), and record it in isms_records.csv |
 | ⛔ | 6.1.3 d | Statement of Applicability | Justify why these controls do not apply: A.8.30 |
 | ✅ | 6.2 | Security objectives |  |
 | ✅ | 7.5 | Document register and version control |  |

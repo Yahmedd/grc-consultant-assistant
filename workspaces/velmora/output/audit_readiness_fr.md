@@ -14,7 +14,7 @@ _ISO 27001 · date d'audit prévue 2027-06-01 · autocontrôle, pas la grille de
 | ✅ | 4.3 | Périmètre du SMSI |  |
 | ✅ | 4.1, 4.2 | Contexte et parties intéressées |  |
 | ✅ | 5.2 | Politique de sécurité (PSSI) |  |
-| ✅ | 6.1.2 | Méthode d'appréciation des risques |  |
+| ✅ | 6.1.2 | Méthode d'appréciation des risques (méthode du SMSI ou EBIOS RM) |  |
 | ✅ | 6.1.3, 8.2, 8.3 | Registre des risques et plan de traitement |  |
 | ✅ | 6.1.3 d | Déclaration d'applicabilité |  |
 | ✅ | 6.2 | Objectifs de sécurité |  |

@@ -18,8 +18,11 @@ from collections import defaultdict
 from .workspace import KNOWLEDGE
 
 MODEL = os.environ.get("KB_MODEL", "BAAI/bge-base-en-v1.5")
-# English-only model above; French questions use this multilingual one.
-MODEL_FR = os.environ.get("KB_MODEL_FR", "sentence-transformers/paraphrase-multilingual-mpnet-base-v2")
+# English-only model above; French questions use a multilingual one: bge-m3 served by the local Ollama,
+# or the sentence-transformers model below when Ollama is off or bge-m3 is not pulled.
+MODEL_FR = os.environ.get("KB_MODEL_FR", "ollama:bge-m3")
+MODEL_FR_FALLBACK = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+OLLAMA = "http://127.0.0.1:11434"  # this machine only
 FRAMEWORKS = {"nis2_to_iso27001.csv": ("NIS2", "nis2_ref"),
               "dora_to_iso27001.csv": ("DORA", "dora_ref"),
               "soc2_to_iso27001.csv": ("SOC 2", "tsc_ref")}
@@ -27,6 +30,41 @@ VERDICT = {"Implemented": "Yes", "In progress": "Partially", "Missing": "Not yet
 CLOSE_CALL = 0.02
 ASKS_FOR_NUMBER = re.compile(r"\b(how often|how long|how quickly|how fast|how many|within what time|for how long)\b", re.I)
 HAS_NUMBER = re.compile(r"\d|\b(daily|weekly|monthly|quarterly|yearly|annual|every)\b", re.I)
+
+
+class _OllamaModel:
+    """Embeddings from the local Ollama, with the same encode() as sentence-transformers."""
+
+    def __init__(self, name):
+        self.name = name
+
+    def encode(self, texts):
+        import json
+        import urllib.request
+        import numpy as np
+        req = urllib.request.Request(f"{OLLAMA}/api/embed", method="POST", headers={"Content-Type": "application/json"},
+                                     data=json.dumps({"model": self.name, "input": list(texts)}).encode())
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return np.array(json.loads(r.read())["embeddings"])
+
+
+def french_model():
+    """MODEL_FR, or the fallback when it needs an Ollama model that is not available."""
+    if not MODEL_FR.startswith("ollama:"):
+        return MODEL_FR
+    import json
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"{OLLAMA}/api/tags", timeout=5) as r:
+            names = [m["name"] for m in json.loads(r.read())["models"]]
+    except (OSError, ValueError, KeyError):
+        return MODEL_FR_FALLBACK
+    want = MODEL_FR.removeprefix("ollama:")
+    return MODEL_FR if want in names or f"{want}:latest" in names else MODEL_FR_FALLBACK
+
+
+def _store(ws, model_name):
+    return ws.dir / "chroma_db" / model_name.replace("/", "__").replace(":", "__")
 
 
 def _read(path):
@@ -74,12 +112,15 @@ def documents(ws):
 def _collection(ws, rebuild, model_name=MODEL):
     import chromadb
     from chromadb.config import Settings
-    from sentence_transformers import SentenceTransformer
 
-    db = ws.dir / "chroma_db" / model_name.replace("/", "__")
+    db = _store(ws, model_name)
     if rebuild and db.exists():
         shutil.rmtree(db)
-    model = SentenceTransformer(model_name)
+    if model_name.startswith("ollama:"):
+        model = _OllamaModel(model_name.removeprefix("ollama:"))
+    else:
+        from sentence_transformers import SentenceTransformer
+        model = SentenceTransformer(model_name)
     client = chromadb.PersistentClient(path=str(db), settings=Settings(anonymized_telemetry=False))
     col = client.get_or_create_collection("controls", metadata={"hnsw:space": "cosine"})
     return model, col
@@ -125,7 +166,7 @@ def _draft(question, hits):
 def ready_collection(ws, model_name=MODEL):
     import hashlib
     model, col = _collection(ws, rebuild=False, model_name=model_name)
-    stamp = ws.dir / "chroma_db" / model_name.replace("/", "__") / "docs_hash.txt"
+    stamp = _store(ws, model_name) / "docs_hash.txt"
     digest = hashlib.sha256(repr(sorted(documents(ws).items())).encode()).hexdigest()
     if col.count() == 0 or not stamp.exists() or stamp.read_text() != digest:
         if col.count():
