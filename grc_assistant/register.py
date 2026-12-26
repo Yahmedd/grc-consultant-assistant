@@ -17,7 +17,8 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 
 from . import gap
-from .workspace import KNOWLEDGE
+from .workspace import KNOWLEDGE, inside
+from . import safecells
 
 OLD_STATUS = {"implemented": "implemented", "in progress": "in progress", "missing": "not started"}
 TO_QUESTIONNAIRE = {"evidenced": "Implemented", "implemented": "Implemented", "documented": "In progress",
@@ -192,9 +193,9 @@ def suppliers(ws):
     for s in _read(path):
         score, tier = supplier.tier(s)
         slug = s["supplier"].lower().replace(" ", "-")
-        risks = ws.dir / "suppliers" / "risks" / f"{slug}.csv"
+        risks = inside(ws.dir / "suppliers" / "risks", f"{slug}.csv")  # None: the name points to another folder
         levels, residual, items = Counter(), Counter(), []
-        if risks.exists():
+        if risks and risks.exists():
             for r in _read(risks):
                 levels[supplier.level(int(r["likelihood"]), int(r["impact"]))] += 1
                 residual[supplier.level(int(r["residual_likelihood"]), int(r["residual_impact"]))] += 1
@@ -260,7 +261,7 @@ def build(ws, start=None, lang="en"):
             for c in item["controls"]:
                 links[c].append(f"{fw} {item['ref']}")
     with open(ws.dir / "register.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
+        w = safecells.writer(f)
         w.writerow(["framework", "id", "requirement", "status", "evidence", "owner", "also_covers", "source"])
         for r in lines:
             also = "; ".join(links.get(r["id"], [])) if r["framework"] == "ISO 27001" else \

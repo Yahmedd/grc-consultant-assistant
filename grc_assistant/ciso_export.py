@@ -11,6 +11,7 @@ import json
 from datetime import date, timedelta
 
 from . import gap, register
+from . import safecells
 
 RESULT = {"evidenced": "compliant", "implemented": "partially_compliant", "documented": "partially_compliant",
           "in progress": "partially_compliant", "not started": "non_compliant", "n/a": "not_applicable",
@@ -21,7 +22,7 @@ PROGRESS = {"evidenced": "done", "implemented": "in_review", "documented": "in_p
 
 def _write(path, head, rows):
     with path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
+        w = safecells.writer(f)
         w.writerow(head)
         w.writerows(rows)
     return len(rows)

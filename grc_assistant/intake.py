@@ -10,6 +10,7 @@ why it applies; anything marked "check" needs confirmation with the client or le
 import json
 
 from . import gap
+from . import safecells
 
 YES, NO = ("yes", "Yes", "Oui"), ("no", "No", "Non")
 YN = [YES, NO]
@@ -164,6 +165,7 @@ def init(ws, lang=None, force=False):
     for letter, w in (("B", 22), ("C", 62), ("D", 38), ("E", 34)):
         s.column_dimensions[letter].width = w
     s.freeze_panes = "C5"
+    safecells.as_text(wb)
     wb.save(path)
     return (f"{ws.label}: intake.xlsx written to the client folder ({len(QUESTIONS)} questions, {'French' if fr else 'English'}). "
             f"Send it to the client, put the answered file back in the same place, then run: assistant.py intake {ws.slug}")

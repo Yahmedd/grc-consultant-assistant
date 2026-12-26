@@ -16,6 +16,7 @@ import shutil
 from collections import defaultdict
 
 from .workspace import KNOWLEDGE
+from . import safecells
 
 MODEL = os.environ.get("KB_MODEL", "BAAI/bge-base-en-v1.5")
 # English-only model above; French questions use a multilingual one: bge-m3 served by the local Ollama,
@@ -210,8 +211,8 @@ def answer(ws, questionnaire_name):
     rows = [{"id": q["id"], "question": q["question"], **d} for q, d in zip(questions, drafts)]
 
     stem = path.stem.replace("questionnaire", "answers")
-    with open(ws.output / f"{stem}.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+    with open(ws.output / f"{stem}.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = safecells.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
     flagged = sum(r["needs_review"] == "yes" for r in rows)

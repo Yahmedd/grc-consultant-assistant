@@ -9,6 +9,7 @@ import json
 
 from . import gap, register
 from .workspace import KNOWLEDGE
+from . import safecells
 
 STATUS = {"en": ["To send", "Sent", "Not available", "Not applicable", "Received"],
           "fr": ["À envoyer", "Envoyé", "Indisponible", "Non applicable", "Reçu"]}
@@ -112,6 +113,7 @@ def run(ws, start=None, lang=None):
     for letter, w in zip("ABCDEFGHI", (8, 9, 44, 24, 48, 12, 20, 14, 36)):
         s.column_dimensions[letter].width = w
     s.freeze_panes = "C5"
+    safecells.as_text(wb)
     wb.save(path)
 
     md = [f"# {'Liste des documents demandés' if fr else 'Evidence request list'}: {ws.name}", "",

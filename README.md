@@ -185,7 +185,21 @@ The worst mistake this tool can make is to say "Yes" to a customer without proof
 
 Some mistakes remain, so a person still reads every draft. The tool also refuses a few questions it could have answered (3 of 20 in English, 2 of 20 in French). The method, its limits and every result are in [`tests/trust`](tests/trust/README.md).
 
-GitHub runs this test at every change, along with 104 fast checks of the rules above (`python -m pytest tests`). For French it uses the fallback model, because Ollama is not installed there.
+GitHub runs this test at every change, along with 126 fast checks of the rules above (`python -m pytest tests`). For French it uses the fallback model, because Ollama is not installed there.
+
+## Security test
+
+In December 2026 I tested what a booby-trapped client file could do to this tool, on a separate copy with the fictional clients. Three weaknesses came out, and all three are fixed:
+
+| What a client's file could do | Severity | Now |
+|---|---|---|
+| One line in a scan file left the dashboard empty | Low | The page opens and shows the line as text |
+| A question starting with `=` ran as a formula when the answers file was opened in Excel | Medium | Excel shows it as text |
+| A file path written as a supplier name or an agent's file name brought another client's data into the report or dashboard | Medium | Names that lead outside the client's folder are refused |
+
+A fourth attack, code hidden in a scan file to run in the browser, was already blocked. Each attack was repeated after its fix, and 22 new checks cover the third one.
+
+I chose the first attacks and gave every verdict and severity. Claude chose and built the attack on client folders, prepared the test files and wrote the fixes. This is a test of my own project, so it does not replace an independent audit. I did not test Excel set to split CSV files on semicolons, or writing into another client's folder.
 
 ## Questionnaire accuracy
 

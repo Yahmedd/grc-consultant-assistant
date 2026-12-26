@@ -17,6 +17,7 @@ from email.utils import parsedate_to_datetime
 
 from . import gap
 from .workspace import WORKSPACES
+from . import safecells
 
 KEV = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 CERTFR = {"alerte": "https://www.cert.ssi.gouv.fr/alerte/feed/", "avis": "https://www.cert.ssi.gouv.fr/avis/feed/"}
@@ -52,7 +53,7 @@ def _stack(ws):
         prof = json.loads((ws.dir / "profile.json").read_text(encoding="utf-8")) if (ws.dir / "profile.json").exists() else {"answers": {}}
         hosting = [h.strip() for h in (prof["answers"].get("hosting") or "").split(",") if h.strip()]
         with p.open("w", encoding="utf-8", newline="") as f:
-            w = csv.writer(f)
+            w = safecells.writer(f)
             w.writerow(STACK_COLS)
             for h in hosting:
                 w.writerow([h.split()[0], h, "", "yes", "", "from the intake: check the exact services used"])

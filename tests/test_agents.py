@@ -144,6 +144,36 @@ def test_languages_and_mapping_are_complete():
     assert all(c[1] in aims and c[2] in isms for c in agents.CHECKS.values())
 
 
+OUTSIDE = ["../ai_agents.csv", "..\\ai_agents.csv", "../../velmora/profile.json", "sub/../../ai_agents.csv", "/x.json", "C:/x.json", "C:x.json",
+           "//server/share/x.json", "\\\\server\\share\\x.json", "x.json:hidden"]
+
+
+@pytest.mark.parametrize("name", OUTSIDE)
+@pytest.mark.parametrize("field", ["instructions_file", "config_file"])
+def test_register_cannot_name_a_file_of_another_client(demo, field, name):
+    with pytest.raises(SystemExit, match="outside this client's agents/ folder"):
+        agents.check([SAFE | {field: name}], demo.dir / "agents", TODAY)
+
+
+def test_files_inside_the_client_folder_still_open(tmp_path):
+    (tmp_path / "sub").mkdir()
+    (tmp_path / "sub" / "a b.md").write_text("x", encoding="utf-8")
+    for name in ("sub/a b.md", "sub\\a b.md", "./sub/a b.md"):
+        assert workspace.inside(tmp_path, name).read_text(encoding="utf-8") == "x"
+
+
+def test_supplier_name_cannot_load_the_risks_of_another_client(demo):
+    from grc_assistant import register
+    risks = "risk_id,scenario,likelihood,impact,residual_likelihood,residual_impact\nR-1,Private scenario,2,4,1,4\n"
+    for client in ("brightlane", "other"):
+        (demo.dir.parent / client / "suppliers" / "risks").mkdir(parents=True, exist_ok=True)
+        (demo.dir.parent / client / "suppliers" / "risks" / "acme.csv").write_text(risks, encoding="utf-8")
+    head = "supplier,service,data_sensitivity,access_level,business_impact,critical_function,business_owner,status,account_data\n"
+    rows = "".join(f"{n},Service,1,1,1,No,CTO,,No\n" for n in ("Acme", "../../../other/suppliers/risks/acme"))
+    (demo.dir / "suppliers" / "suppliers.csv").write_text(head + rows, encoding="utf-8")
+    assert [s["risks"] for s in register.suppliers(demo)] == [1, 0]
+
+
 def test_init_never_overwrites(demo):
     with pytest.raises(SystemExit, match="already exists"):
         agents.run(demo, "init")

@@ -21,6 +21,7 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 
 from .workspace import KNOWLEDGE
+from . import safecells
 
 SCORE = {"not started": 0, "in progress": 25, "documented": 50, "implemented": 75, "evidenced": 100}
 STATUSES = list(SCORE) + ["n/a"]
@@ -144,7 +145,7 @@ def init(ws, lang=None):
         raise SystemExit(f"{path} already exists; edit it or delete it first.")
     reqs = requirements()
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w = safecells.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows({"id": r["id"], "requirement": _field(r, "requirement", lang),
                      "status": t["status"]["not started"]} for r in reqs)
@@ -187,7 +188,7 @@ def _label(ws, lang):
 
 
 def _csv(f, lang):
-    return csv.writer(f, delimiter=";" if lang == "fr" else ",")  # French Excel expects semicolons
+    return safecells.writer(f, delimiter=";" if lang == "fr" else ",")  # French Excel expects semicolons
 
 
 def _num(x, lang):

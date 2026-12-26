@@ -18,6 +18,8 @@ from datetime import date
 from urllib.parse import urlsplit
 
 from . import gap
+from .workspace import inside
+from . import safecells
 
 FIELDS = ["id", "name", "platform", "purpose", "creator", "creator_active", "owner", "audience", "permissions",
           "justification", "reads_untrusted", "private_data", "human_check", "connections", "last_used", "owner_confirmed",
@@ -326,7 +328,9 @@ def check(rows, folder, today, lang="en"):
 
 
 def _file(folder, name, row):
-    p = folder / name
+    p = inside(folder, name)
+    if p is None:
+        raise SystemExit(f"{row['id'] if row else name}: '{name}' is outside this client's agents/ folder. Nothing was read.")
     if not p.is_file():
         raise SystemExit(f"{row['id'] if row else name}: agents/{name} not found.")
     return p
@@ -341,7 +345,7 @@ def init(ws):
     if path.exists():
         raise SystemExit(f"{path} already exists; edit it or delete it first.")
     with open(path, "w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerow(FIELDS)
+        safecells.writer(f).writerow(FIELDS)
     (ws.dir / "agents").mkdir(exist_ok=True)
     return ("Created ai_agents.csv (one row per agent) and agents/ (put exported instructions and MCP configuration files there).\n"
             f"audience: {', '.join(AUDIENCE)}. approval: {', '.join(APPROVAL)}. Yes/no: creator_active, reads_untrusted, private_data, human_check (a person checks before anything is sent).\n"

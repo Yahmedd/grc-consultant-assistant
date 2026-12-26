@@ -19,6 +19,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 from . import docmeta, gap
 from .intake import tr
+from . import safecells
 
 KNOW = Path(__file__).resolve().parent.parent / "knowledge"
 
@@ -89,7 +90,7 @@ def _assets(ws, ans, leads, fr):
     drafted = not p.exists()
     if drafted:
         with p.open("w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=ASSET_COLS)
+            w = safecells.DictWriter(f, fieldnames=ASSET_COLS)
             w.writeheader()
             w.writerows(_draft_assets(ans, leads[0], False))
     with p.open(encoding="utf-8-sig") as f:
@@ -433,7 +434,7 @@ def build(ws, day, lang):
     from . import register as _reg
     if not (ws.dir / "exceptions.csv").exists():
         with (ws.dir / "exceptions.csv").open("w", encoding="utf-8", newline="") as f:
-            csv.writer(f).writerow(_reg.EXC_COLS)
+            safecells.writer(f).writerow(_reg.EXC_COLS)
     exc = _reg.exceptions(ws, day)
     stw = {"expired": t("Expired", "Expirée"), "soon": t("Ends within 30 days", "Fin sous 30 jours"), "active": t("Active", "Active"), "closed": t("Closed", "Close")}
     ehead = [t("ID", "ID"), t("Control", "Mesure"), t("Rule not met", "Règle non respectée"), t("Why", "Pourquoi"), t("Compensating measure", "Mesure compensatoire"),
@@ -526,6 +527,7 @@ def _xlsx(path, sheets):
             sh.add_data_validation(v)
             letter = sh.cell(1, col + 1).column_letter
             v.add(f"{letter}2:{letter}{max(200, len(rows) + 50)}")
+    safecells.as_text(wb)
     wb.save(path)
 
 

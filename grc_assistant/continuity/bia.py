@@ -7,6 +7,7 @@ Terms: MTPD = maximum tolerable period of disruption (DMIA in French), RTO = rec
 Impacts are scored 1 (minor) to 4 (severe) on four axes. Wording is my own, not ISO 22301's text.
 """
 import csv
+from .. import safecells
 
 COLS = ["id", "activity", "owner", "mtpd_hours", "rto_hours", "rpo_hours", "impact_financial", "impact_customers",
         "impact_legal", "impact_reputation", "dependencies", "workaround", "min_staff", "confirmed"]
@@ -70,7 +71,7 @@ def draft(ws, prof, lead):
         deps += [a["id"] for a in assets if a["key"] == "supplier" and any(s.lower() in a["name"].lower() for s in sups)]
         rows.append([aid, en, lead, mtpd, max(1, mtpd // 2) if mtpd > 2 else 1, rpo, *imp, ";".join(dict.fromkeys(deps)), wen, "", "no"])
     with p.open("w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
+        w = safecells.writer(f)
         w.writerow(COLS)
         w.writerows(rows)
     return True

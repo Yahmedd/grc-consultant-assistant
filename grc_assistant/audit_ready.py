@@ -20,6 +20,7 @@ from datetime import date, timedelta
 
 from . import gap, register
 from .dashboard import _freshness
+from . import safecells
 
 REC_COLS = ["type", "date", "reference", "by", "notes"]
 
@@ -28,7 +29,7 @@ def _records(ws):
     p = ws.dir / "isms_records.csv"
     if not p.exists():
         with p.open("w", encoding="utf-8", newline="") as f:
-            csv.writer(f).writerow(REC_COLS)
+            safecells.writer(f).writerow(REC_COLS)
         return []
     out = []
     with p.open(encoding="utf-8-sig") as f:

@@ -18,6 +18,7 @@ from datetime import date, timedelta
 
 from . import gap
 from .workspace import KNOWLEDGE
+from . import safecells
 
 INVENTORY = ["id", "name", "description", "role", "prohibited_practice", "annex_i_product", "annex_iii_area",
              "art6_3_exception", "profiles_people", "interacts_with_people", "generates_synthetic_content",
@@ -199,11 +200,11 @@ def init(ws, lang=None):
         if (ws.dir / name).exists():
             raise SystemExit(f"{ws.dir / name} already exists; edit it or delete it first.")
     with open(ws.dir / "ai_systems.csv", "w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerow(INVENTORY)
+        safecells.writer(f).writerow(INVENTORY)
     reqs = requirements()
     st = gap.TEXT[lang]["status"]
     with open(ws.dir / "aims_gap.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=gap.FIELDS)
+        w = safecells.DictWriter(f, fieldnames=gap.FIELDS)
         w.writeheader()
         w.writerows({"id": r["id"], "requirement": gap._field(r, "requirement", lang), "status": st["not started"]} for r in reqs)
     t = TEXT[lang]

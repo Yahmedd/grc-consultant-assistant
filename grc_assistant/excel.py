@@ -12,6 +12,7 @@ import shutil
 from pathlib import Path
 
 from . import questionnaire
+from . import safecells
 
 QUESTION_HEADER = re.compile(r"question|exigence|requirement|contr[oô]le|control|item|point", re.I)
 ANSWER_HEADER = re.compile(r"r[ée]ponse|answer|response|reply", re.I)
@@ -105,15 +106,15 @@ def fill(ws_obj, source):
                     reason = "customer or earlier answer kept as is; compare with the evidence"
                     needs = True
                 else:
-                    cell.value = _wording(d, french)
+                    safecells.put(cell, _wording(d, french))
                     reason, needs = d["review_reason"], d["needs_review"] == "yes"
                 if french and not needs:
                     reason, needs = "evidence text is in English: translate before sending", True
                 flagged += needs
                 cell.fill = PatternFill("solid", fgColor=YELLOW if needs else GREEN)
-                sheet.cell(r, extra[0], d["control"])
+                safecells.put(sheet.cell(r, extra[0]), d["control"])
                 sheet.cell(r, extra[1], d["verdict"])
-                sheet.cell(r, extra[2], reason or "ready")
+                safecells.put(sheet.cell(r, extra[2]), reason or "ready")
         lines.append(f"- {sheet.title}: {len(rows)} questions (question column {q_col}, answers in column {a_col})")
 
     wb.save(out)

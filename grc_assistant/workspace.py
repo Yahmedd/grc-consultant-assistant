@@ -4,11 +4,23 @@ Only the two fictional demos (velmora, brightlane) are published. Every other wo
 is ignored by git, so real client data stays on this machine.
 """
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKSPACES = ROOT / "workspaces"
 KNOWLEDGE = ROOT / "knowledge"
+
+
+def inside(folder, name):
+    """Path of a file named in a client's file, or None if it would leave the folder.
+
+    The name is checked as text first, so a network path is never even contacted.
+    """
+    p = PureWindowsPath(name)  # understands both slash directions, on every system
+    if p.drive or p.root or ".." in p.parts or ":" in name:
+        return None
+    path = folder.joinpath(*p.parts)
+    return path if path.resolve().is_relative_to(folder.resolve()) else None
 
 
 class Workspace:

@@ -8,6 +8,7 @@ import html
 import json
 
 from . import gap, register
+from . import safecells
 
 STR = {
     "en": {
@@ -233,7 +234,7 @@ def _history(ws, day, view):
                                                       "actions": len(view["actions"])}]
     rows.sort(key=lambda r: r["date"])
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, cols)
+        w = safecells.DictWriter(f, cols)
         w.writeheader()
         w.writerows({c: r.get(c, "") for c in cols} for r in rows)
     num = lambda v: float(v) if v not in ("", None) else None
@@ -380,7 +381,8 @@ def build(ws, start=None, lang=None):
         if nxt:
             nxt["state"], nxt["next"] = "next", True
 
-    payload = json.dumps(view, ensure_ascii=False).replace("</", "<\\/")
+    # "<" only occurs inside JSON strings; escaped, no client text can open or close a tag or comment in the page
+    payload = json.dumps(view, ensure_ascii=False).replace("<", "\\u003c")
     title = f"{html.escape(data['client'])} · {s['title']}"
     page = TEMPLATE.replace("__LANG__", lang).replace("__TITLE__", title).replace("__DATA__", payload)
     out = ws.output / f"dashboard{gap._sfx(lang)}.html"

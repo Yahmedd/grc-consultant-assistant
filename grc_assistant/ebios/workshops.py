@@ -8,6 +8,7 @@ import csv
 from datetime import date, timedelta
 
 from . import data as D
+from .. import safecells
 
 SRC_COLS = ["id", "risk_source", "target_objective", "motivation", "resources", "activity", "retained", "confirmed"]
 
@@ -110,7 +111,7 @@ def sources(ws, sec, fr):
     drafted = not p.exists()
     if drafted:
         with p.open("w", encoding="utf-8", newline="") as f:
-            w = csv.writer(f)
+            w = safecells.writer(f)
             w.writerow(SRC_COLS)
             for sid, sen, _sf, oen, _of, m, r, a in D.SROV[sec]:
                 w.writerow([sid, sen, oen, m, r, a, "", "no"])
