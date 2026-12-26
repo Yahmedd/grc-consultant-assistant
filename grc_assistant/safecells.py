@@ -1,12 +1,18 @@
 """Spreadsheet output: text taken from client files must never run as a formula."""
 import csv
+import re
+
+# Excel splits a CSV on the separator of the PC (";" in France), so a formula can also hide in the middle of a text.
+INNER = re.compile(r"(?<=[;,\t\r\n])(?=[=+\-@])")
 
 
 def safe(value):
-    """A leading apostrophe makes Excel read the CSV cell as text."""
-    if isinstance(value, str) and len(value) > 1 and value[0] in "=+-@\t\r":
-        return "'" + value
-    return value
+    """A leading apostrophe makes Excel read the CSV cell as text; after a separator or a line break, a space does."""
+    if not isinstance(value, str):
+        return value
+    if len(value) > 1 and value[0] in "=+-@\t\r":
+        value = "'" + value
+    return INNER.sub(" ", value)
 
 
 class _Safe:
